@@ -55,7 +55,7 @@
 
 /* v3: 금융상품 검색 CSS(.pfn-asset 안)와 함께 쓰는 보정 */
 #tpAsset{background:transparent}
-#tpAsset #universeView{height:calc(100vh - 230px);min-height:520px}
+#tpAsset #universeView{display:flex;flex-direction:column;height:calc(100vh - 230px);min-height:520px}
 #tpAsset .tp-status{font-size:12px;color:#5f564a;margin:0 0 8px}#tpAsset .tp-status b{color:#2c2619}#tpAsset .tp-status .ok{color:#18a077;font-weight:700}
 #tpAsset .tp-link{margin-left:auto;font-size:12px;color:#287fc4;text-decoration:none;font-weight:700;white-space:nowrap}
 #tpAsset #universeGrid{flex:1;min-height:0;width:100%}

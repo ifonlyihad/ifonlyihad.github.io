@@ -192,7 +192,11 @@ if (window.I18N) I18N.load(["onb"]);
         if (applied === null && lsGet(FLAG) === '1') {   // 예전 방식으로 이미 받은 사람: 기록만 남기고 알리지 않는다
           lsSet(KEY_APPLIED, key); return;
         }
-        showPopup(t, key, names);
+        // 팝업은 띄우지 않는다. 이 브라우저에 샘플 포트폴리오만 있으면 새 버전으로 바꾸고, 직접 넣은 데이터가 있으면 건드리지 않는다.
+        var tplNames = (t.portfolios || []).map(function (p) { return p.name; });
+        var onlySample = names.every(function (n) { return tplNames.indexOf(n) >= 0; });
+        if (!onlySample) { lsSet(KEY_APPLIED, key); return; }
+        return clearLocal().then(function () { return applyTemplate(t, false); }).then(function () { lsSet(KEY_APPLIED, key); location.reload(); });
       });
     }).catch(function (e) { /* 실패하면 다음 접속 때 다시 시도 */ if (window.console) { console.warn((__T('onb.k012', '[초기 셋업]')), e && e.message ? e.message : e); } });
   }
