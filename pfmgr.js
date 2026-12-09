@@ -24,7 +24,7 @@ window.__T = window.__T || function (k, ko, p) { var s = (window.I18N && I18N.ha
   function scopeSel(sel) { return splitTop(sel).map(function (x) { x = x.trim(); if (/^:root/.test(x)) return x.replace(/^:root/, 'body'); if (/^body\.theme-/.test(x)) return x; if (/^(html|body)(?![\w-])/.test(x)) return x.replace(/^(html|body)/, '.pfn-asset'); return '.pfn-asset ' + x; }).join(','); }
   function rulesText(rules) { var out = ''; Array.prototype.forEach.call(rules, function (r) { if (r.type === 1) out += scopeSel(r.selectorText) + '{' + r.style.cssText + '}'; else if (r.type === 4) out += '@media ' + r.conditionText + '{' + rulesText(r.cssRules) + '}'; else if (r.type === 12) out += '@supports ' + r.conditionText + '{' + rulesText(r.cssRules) + '}'; else out += r.cssText; }); return out; }
   function scopeCss(t) { try { var sh = new CSSStyleSheet(); sh.replaceSync(String(t)); return rulesText(sh.cssRules); } catch (e) { return ''; } }
-  function loadOriginalCss() { return Promise.resolve(); } // lite_v2: 금융상품 검색 화면이 없어 그 CSS 를 빌려오지 않는다(templates.css 만으로 표시)
+  function loadOriginalCss() { return Promise.resolve(); } // 금융상품 검색 화면이 없어 그 CSS 를 빌려오지 않는다(templates.css 만으로 표시)
   function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error((__T('pfmgr.k026', '스크립트를 불러오지 못했습니다')))); }; document.head.appendChild(s); }); }
   function api(url, method, body) {
     return fetch(url, { method: method || 'GET', credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined }).then(function (r) {

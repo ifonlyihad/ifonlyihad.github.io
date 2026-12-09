@@ -76,7 +76,9 @@
   function setLang(l) { if (LANGS.indexOf(l) < 0 || l === lang) return; store('ifo_lang', l); var u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.toString(); }
   /* 언어 전환 버튼(오른쪽 위). 상단 바가 있으면 거기에, 없으면 화면 모서리에 둔다. */
   function mountSwitch() {
-    if (!document.body || document.getElementById('ifoLang')) return;
+    if (!document.body) return;
+    var old = document.getElementById('ifoLang');
+    if (old) { var bar = document.querySelector('.ifo-topright'); if (bar && old.parentNode === document.body) { old.style.cssText = ''; bar.insertBefore(old, bar.firstChild); } return; } /* 상단 바가 늦게 생기면 모서리의 선택 상자를 옮긴다 */
     var sel = document.createElement('select'); sel.id = 'ifoLang'; sel.setAttribute('aria-label', 'Language'); sel.className = 'ifo-lang';
     LANGS.forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = NAMES[l]; if (l === lang) o.selected = true; sel.appendChild(o); });
     sel.addEventListener('change', function () { setLang(sel.value); });
