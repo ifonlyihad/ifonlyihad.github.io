@@ -1,0 +1,14 @@
+{
+ "k001": "A new initial setup version is available",
+ "k002": "\" version of the portfolio is available. What would you like to do?",
+ "k003": "Add",
+ "k004": ": Adds only new portfolios with different names. Your current portfolios stay as they are.",
+ "k005": "Replace",
+ "k006": ": Deletes all current portfolios, accounts and holdings and replaces them with the new version.",
+ "k007": "Later",
+ "k008": "There are no new portfolios to add.",
+ "k009": "Could not add:",
+ "k010": "All current portfolios, accounts and holdings will be deleted. This cannot be undone. Continue?",
+ "k011": "Could not replace:",
+ "k012": "[Initial setup]"
+}

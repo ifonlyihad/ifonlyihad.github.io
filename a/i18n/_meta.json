@@ -1,0 +1,18 @@
+{
+ "langs": [
+  {
+   "code": "ko",
+   "name": "한국어",
+   "default": true
+  },
+  {
+   "code": "en",
+   "name": "English"
+  },
+  {
+   "code": "ja",
+   "name": "日本語"
+  }
+ ],
+ "fallback": "ko"
+}

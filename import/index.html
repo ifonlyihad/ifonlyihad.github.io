@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><script>if(location.pathname.length>1&&location.pathname.endsWith('/'))history.replaceState(null,'',location.pathname.slice(0,-1)+location.search+location.hash)</script><script src="/a/lite_data.js"></script><script src="/a/i18n.js?v=4" data-page="import"></script><script src="/a/theme.js?v=5"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>거래내역 가져오기 · IFOnlyI</title><link rel="stylesheet" href="/a/local.css"><link rel="stylesheet" href="/a/whatif_hidden.css">
+<link rel="stylesheet" href="/a/app-shell.css?v=20261122d"><link rel="stylesheet" href="/a/cashflow.css?v=2">
+<style>
+.im-tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#fff}
+.im-tag-buy{background:#d64545}.im-tag-sell{background:#2f6fd6}.im-tag-div{background:#2e9e6b}
+.im-scroll{max-height:460px;overflow:auto}.im-scroll thead th{position:sticky;top:0;background:var(--panel,#fff);z-index:1}
+.im-bulk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.im-bulk button{padding:4px 10px}
+#imMsg a{margin-left:6px}
+</style></head>
+<body data-theme="ifonlyi" data-page="pf_import">
+<header><div><b>IFOnlyI · IMPORT</b><h1 data-i18n="import.k110">거래내역 가져오기</h1><p data-i18n="import.k111">증권사에서 내려받은 보유잔고·거래내역 CSV·엑셀 또는 PDF(거래내역증명서 등)를 올리면 매수·매도·분배금을 날짜와 함께 모두 보여 드립니다. 원하는 거래만 고른 뒤 [가져오기]를 눌러야 저장됩니다.</p></div><div class="badges"><span id="imBadge" data-i18n="import.k112">불러오는 중</span></div></header>
+<main>
+<section class="panel"><div class="section-head"><h2 data-i18n="import.k113">1. 저장할 계좌와 파일</h2></div>
+<div class="toolbar"><label><span data-i18n="import.k114">계좌</span><select id="imAcc"></select></label><label><span data-i18n="import.k115">파일 종류</span><select id="imMode"><option value="hold" data-i18n="import.k116">보유잔고 (종목·수량·평균단가)</option><option value="trade" data-i18n="import.k117">거래내역 (매수/매도/분배금)</option></select></label><label><span data-i18n="import.k118">CSV/엑셀/PDF 파일</span><input type="file" id="imFile" accept=".csv,.txt,.tsv,.xls,.xlsx,.pdf,application/pdf"></label></div>
+<p class="muted-small" data-i18n="import.k119">PDF는 글자가 들어 있는 파일만 읽으며(스캔 이미지 불가), 암호가 있으면 물어봅니다. 엑셀(.xls·.xlsx)은 첫 번째 시트를 읽습니다. 파일은 서버로 전송하지 않고 이 브라우저에서만 읽습니다.</p></section>
+<section class="panel" id="imMapPanel" hidden><div class="section-head"><h2 data-i18n="import.k120">2. 열 연결 확인</h2><span class="muted-small" data-i18n="import.k121">자동으로 맞춰 둡니다. 틀린 열이 있을 때만 고치고 [미리보기 만들기]를 다시 누르세요.</span></div><div class="toolbar" id="imMap"></div></section>
+<section class="panel" id="imPrevPanel" hidden><div class="section-head"><h2 data-i18n="import.k122">3. 거래 내역 (매수·매도·분배금)</h2><span class="tag alt" id="imSum"></span></div>
+<div class="im-bulk"><button type="button" data-bulk="all" data-i18n="import.k123">전체 선택</button><button type="button" data-bulk="none" data-i18n="import.k124">전체 해제</button><button type="button" data-bulk="buy" data-i18n="import.k125">매수만 선택</button><button type="button" data-bulk="sell" data-i18n="import.k126">매도만 선택</button><button type="button" data-bulk="div" data-i18n="import.k127">분배금만 선택</button></div>
+<div class="cf-tablewrap im-scroll"><table class="cf-table" id="imEv"></table></div>
+<p class="muted-small" data-i18n="import.k128">체크한 매수·매도로 현재 보유 수량과 평단을 계산합니다. 매도는 계좌의 매도 내역(실현손익)으로 저장하고 수량에서도 뺍니다. 매수는 종목별 보유 수량·평단으로 합쳐 보유종목에 저장합니다. 분배금은 받은 내역으로 기록합니다(예수금 잔액은 바뀌지 않음).</p></section>
+<section class="panel" id="imHoldPanel" hidden><div class="section-head"><h2 data-i18n="import.k129">4. 보유종목으로 저장될 내용</h2></div>
+<div class="im-bulk"><button type="button" data-bulkhold="on" data-i18n="import.k130">새 종목 전체 선택</button><button type="button" data-bulkhold="off" data-i18n="import.k124">전체 해제</button></div>
+<div class="cf-tablewrap"><table class="cf-table" id="imPrev"></table></div>
+<div class="toolbar" style="margin-top:10px"><button id="imGo" type="button" data-i18n="import.k131">가져오기 (선택한 내용 저장)</button><span id="imMsg" class="muted-small"></span></div></section>
+</main>
+<script src="/a/import.js?v=7"></script><script src="/a/sync-pill.js?v=4"></script><script src="/a/app-shell.js?v=20261240"></script><script src="/a/backup.js"></script></body></html>

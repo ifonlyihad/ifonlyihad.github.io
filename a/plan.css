@@ -1,0 +1,100 @@
+.plan-extra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.plan-extra select{width:260px}
+.plan-dhead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(128,128,128,.3)}
+.plan-dhead h2{flex:1;margin:0;font-size:18px}
+.plan-dbody{overflow:auto;padding:12px 16px}
+.plan-dfoot{display:flex;gap:8px;justify-content:flex-end;padding:10px 16px;border-top:1px solid rgba(128,128,128,.3)}
+.plan-dbody table{width:100%;border-collapse:collapse}
+.plan-dbody th,.plan-dbody td{padding:7px 10px;border-bottom:1px solid rgba(128,128,128,.25);text-align:right}
+.plan-dbody th:first-child,.plan-dbody td:first-child{text-align:left}
+.plan-chart{height:300px;margin:10px 0}
+.plan-ytable{max-height:300px;overflow:auto}
+.plan-bad{font-weight:700}
+@media print{.ifo-sidebar,.ifo-topbar,.ifo-page-intro,#condPanel,.muted-small.disc{display:none!important}.plan-dhead button,.plan-dfoot{display:none}}
+.plan-dtools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid rgba(128,128,128,.3)}
+.plan-dsel label{display:flex;align-items:center;gap:8px}
+.plan-dsel select{width:auto}
+.plan-dtools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:center}
+.plan-dsel{grid-template-columns:repeat(2,1fr)}
+.plan-dsel label{justify-content:space-between}
+.plan-dsel select{width:60%}
+.plan-dtools button{width:100%}
+.plan-dtools .muted-small,.plan-dtools .status{grid-column:1/-1}
+
+/* v2: 슬라이더 · 접는 조건 · 작은 템플릿 도구 · 화면 아래 결과 */
+.plan-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px;margin-top:6px}
+.plan-sl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;font-size:12.5px;margin-bottom:2px}
+.plan-sl output{font-weight:800;font-variant-numeric:tabular-nums}
+.plan-sl input[type=range]{width:100%;accent-color:#c9a86a}
+.plan-more{margin-top:12px;border-top:1px dashed rgba(128,128,128,.35);padding-top:8px}
+.plan-more>summary{cursor:pointer;font-weight:600;font-size:13px;padding:4px 0}
+.plan-more[open]>summary{margin-bottom:8px}
+.plan-tpl{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.plan-tpl select{width:150px;height:26px;font-size:11.5px;padding:0 6px}
+.plan-tpl button{height:26px;padding:0 8px;font-size:11.5px;line-height:1}
+.plan-res .plan-dhead{border-bottom:1px solid rgba(128,128,128,.3);padding:0 0 10px}
+.plan-res .plan-dbody{overflow:visible;padding:12px 0}
+.plan-res .plan-dfoot{padding:10px 0 0}
+#condPanel .section-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* v3: 결과 한 화면 · 4×4 표 · TradingView 차트 */
+.plan-sec{margin:0 0 18px;min-width:0}
+.plan-sec h3{margin:0 0 8px;font-size:15px}
+.plan-grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:1000px){.plan-grid2{grid-template-columns:1fr}}
+.plan-dbody table.plan-t44{width:100%;table-layout:fixed}
+.plan-t44 th{text-align:left;font-weight:600;background:rgba(201,168,106,.14);width:19%}
+.plan-t44 td{text-align:right;font-weight:700;width:31%}
+.plan-dbody .plan-t44 th:first-child,.plan-dbody .plan-t44 td:first-child{text-align:left}
+.plan-chartwrap{position:relative}
+.plan-tv{width:100%}
+.plan-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:0 0 4px}
+.plan-legend i,.plan-tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.plan-legend i.ln,.plan-tip i.ln{height:3px;vertical-align:3px}
+.plan-tip{position:absolute;z-index:5;background:#fffdf8;color:#3b3226;border:1px solid #e0d6c2;border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.55;box-shadow:0 4px 14px rgba(90,70,40,.2);pointer-events:none;white-space:nowrap}
+.plan-tip[hidden]{display:none}
+.plan-res .plan-ytable{max-height:340px}
+/* 차트 내부는 table/td 로 만들어져 있어 표 스타일(여백·밑줄)이 번지지 않게 되돌림 */
+.plan-dbody .plan-tv td,.plan-dbody .plan-tv th{padding:0!important;border:0!important;text-align:left}
+.plan-dbody .plan-tv table{width:auto}
+
+/* v4: 은퇴 나이·생활비 표 */
+.plan-target{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:12.5px}
+.plan-target select{width:90px}
+table.plan-grid td{text-align:center;line-height:1.35;white-space:nowrap}
+table.plan-grid th{text-align:center;white-space:nowrap}
+.plan-grid td.g-ok{background:rgba(143,188,163,.35)}
+.plan-grid td.g-bad{background:rgba(217,153,137,.28)}
+.plan-grid td.g-cur{outline:2px solid #6b5528;outline-offset:-2px}
+.plan-grid small{font-size:11px;opacity:.8}
+#planGrid .plan-ytable{max-height:none}
+
+/* v5: 상단 그래프 2개 · 결과 요약 한 줄 */
+.plan-h{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:0 0 6px;flex-wrap:wrap}
+.plan-h h3{margin:0}
+.plan-h label{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.plan-h select{width:100px}
+#planGrid .plan-sec{margin-bottom:6px}
+.plan-sum{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 12px;font-size:13px}
+.plan-sum span{white-space:nowrap}
+.plan-target{flex-wrap:wrap;gap:6px 14px}
+.plan-target label{display:flex;align-items:center;gap:6px}
+.plan-target select{width:96px}
+.plan-tv td,.plan-tv th{padding:0!important;border:0!important;text-align:left}
+.plan-tv table{width:auto}
+#planGrid .plan-tv td,#planGrid .plan-tv th,.panel .plan-tv td,.panel .plan-tv th{padding:0!important;border:0!important;text-align:left}
+.plan-tabs{display:flex;gap:4px}
+.plan-tabs button{height:30px;padding:0 14px;font-size:13px;background:transparent;color:inherit;border:1px solid rgba(128,128,128,.4);border-radius:8px;cursor:pointer}
+.plan-tabs button.on{background:#c9a86a;color:#2f2616;border-color:#c9a86a;font-weight:700}
+.plan-sliders{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.plan-tabs button:not(.on){background:transparent!important;color:inherit!important;box-shadow:none!important}
+.plan-tabs button.on{background:#c9a86a!important;color:#2f2616!important}
+.plan-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.plan-row>.panel{min-width:0;margin:0}
+@media(max-width:1000px){.plan-row{grid-template-columns:1fr}}
+#planGrid .section-head{flex-wrap:wrap;gap:6px 10px}
+#planGrid .section-head h2,#monthPanel .section-head h2{font-size:16px}
+.plan-goal{margin:0 0 14px;padding:12px 16px;border-radius:10px;font-size:14px;line-height:1.6;border:1px solid transparent}
+.plan-goal[hidden]{display:none}
+.plan-goal.ok{background:rgba(143,188,163,.28);border-color:rgba(143,188,163,.6)}
+.plan-goal.bad{background:rgba(217,153,137,.28);border-color:rgba(217,153,137,.7)}

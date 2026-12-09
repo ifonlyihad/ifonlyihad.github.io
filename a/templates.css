@@ -1,0 +1,79 @@
+/* 템플릿 관리: 금융상품 검색 화면과 같은 구성(상태줄 · 도구줄 · 표). */
+.tp-wrap{background:#fcfbf8;border:1px solid #e6dac4;border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.tp-status{font-size:12px;color:#5f564a;margin:0 0 10px}.tp-status b{color:#2c2619}.tp-status .ok{color:#18a077;font-weight:700}
+.tp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.tp-bar select,.tp-bar input{height:38px;border:1px solid #ddd3c0;border-radius:10px;background:#fff;padding:0 12px;font-size:14px;color:#2c2619;min-width:0}
+.tp-bar select{min-width:170px}.tp-bar input{flex:1 1 220px;max-width:340px}
+.tp-chip{height:34px;border:1px solid #ddd3c0;border-radius:999px;background:#f3ece0;color:#3d3426;font-size:12px;font-weight:700;padding:0 14px;cursor:pointer}
+.tp-count{font-size:12px;color:#8a7f6a}.tp-link{margin-left:auto;font-size:12px;color:#287fc4;text-decoration:none;font-weight:700}
+.tp-scroll{overflow-x:auto;border:1px solid #e6e1d6;border-radius:10px;background:#fff}
+.tp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:980px}
+.tp-table th{background:#efece6;color:#5f564a;font-weight:700;font-size:12px;padding:12px 10px;text-align:center;border-bottom:1px solid #ddd8cc;white-space:nowrap}
+.tp-table td{padding:11px 10px;border-bottom:1px solid #f0ece3;text-align:center;vertical-align:middle;color:#2c2619}
+.tp-table .l{text-align:left}.tp-table .r{text-align:right}
+.tp-row{cursor:pointer}.tp-row:hover td{background:#fbf7ee}
+.tp-row.open td{background:#f6efe3}
+.tp-name b{display:block;font-size:14px}.tp-name small{display:block;color:#8a7f6a;font-size:11.5px;margin-top:2px;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-tag{display:inline-block;font-size:11px;background:#f3ece0;border-radius:999px;padding:2px 8px;margin:1px;color:#6b5528;white-space:nowrap}
+.tp-top{color:#5f564a;font-size:12px}
+.tp-act{white-space:nowrap}
+.tp-btn{height:30px;border:1px solid #b79a5e;border-radius:8px;background:#fff;color:#6b5528;font-size:12px;font-weight:700;padding:0 10px;cursor:pointer;margin:0 2px}
+.tp-btn.on{background:#8a6d3b;color:#fff;border-color:#8a6d3b}.tp-btn.del{border-color:#d9b1ab;color:#b0473b}
+.tp-empty{padding:40px 10px!important;color:#8a7f6a}
+.tp-detail td{background:#fffdf8!important;text-align:left;padding:12px 16px}
+.tp-acc{margin:0 0 12px}.tp-acc h4{margin:0 0 6px;font-size:13px;color:#2c2619}.tp-acc h4 span{font-weight:400;color:#8a7f6a;margin-left:6px}
+.tp-inner{width:100%;border-collapse:collapse;font-size:12.5px;min-width:0}
+.tp-inner th{background:#f3efe6;font-size:11.5px;padding:7px 8px}.tp-inner td{padding:7px 8px;border-bottom:1px solid #f0ece3}
+.tp-noh{font-size:12px;color:#8a7f6a;padding:4px 0}
+.tp-note{font-size:11.5px;color:#8a7f6a;margin:10px 2px 0;line-height:1.5}
+.tp-modal{position:fixed;inset:0;background:rgba(40,34,22,.45);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}.tp-modal[hidden]{display:none}
+.tp-dialog{background:#fffdf8;border-radius:14px;padding:18px 20px;width:min(440px,100%);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.tp-dialog h3{margin:0 0 6px;font-size:16px}.tp-dialog p{margin:0 0 10px;font-size:12.5px;color:#5f564a;line-height:1.5}
+.tp-dialog input{width:100%;box-sizing:border-box;height:38px;border:1px solid #ddd3c0;border-radius:10px;padding:0 12px;font-size:14px}
+.tp-dialog .err{color:#b0473b;font-size:12px;min-height:16px;margin:6px 0}
+.tp-dialog .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.tp-toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 32px);bottom:28px;background:#2c2619;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:1100}.tp-toast[hidden]{display:none}.tp-toast a{color:#ffd98a;margin-left:8px}
+/* 전역 button·select 스타일보다 우선 */
+.tp-wrap .tp-bar select{width:auto;min-width:170px}
+.tp-wrap .tp-btn,.tp-dialog .tp-btn{height:30px;border:1px solid #b79a5e!important;border-radius:8px;background:#fff!important;color:#6b5528!important;font-size:12px;font-weight:700;padding:0 10px;cursor:pointer;margin:0 2px;box-shadow:none}
+.tp-wrap .tp-btn.on,.tp-dialog .tp-btn.on{background:#8a6d3b!important;color:#fff!important;border-color:#8a6d3b!important}
+.tp-wrap .tp-btn.del,.tp-dialog .tp-btn.del{border-color:#d9b1ab!important;color:#b0473b!important}
+.tp-wrap .tp-chip{background:#f3ece0!important;color:#3d3426!important;border:1px solid #ddd3c0!important;box-shadow:none}
+/* ag-grid 영역(금융상품 검색과 같은 모양: 머리글 가운데, 줄바꿈 없음) */
+#tpGrid{width:100%;border:1px solid #e7e5e4;border-radius:10px;overflow:hidden}
+#tpGrid .ag-center-cols-viewport{overflow-x:auto!important}
+#tpGrid .ag-header-cell-label{width:100%;justify-content:center;white-space:nowrap}
+#tpGrid .ag-header-cell[col-id="title"] .ag-header-cell-label{justify-content:flex-start}
+#tpGrid .ag-cell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tpGrid .ag-row{cursor:pointer}
+.tp-dialog.wide{width:min(760px,100%);max-height:86vh;overflow:auto}
+.tp-dialog select{width:100%;box-sizing:border-box;height:38px;border:1px solid #ddd3c0;border-radius:10px;padding:0 10px;font-size:14px;background:#fff}
+.tp-dialog .tp-inner{width:100%;border-collapse:collapse;font-size:12.5px;background:#f4f1ed}
+.tp-dialog .tp-inner th{background:#e7e5e4;color:#a8a29e;padding:8px;text-align:center}.tp-dialog .tp-inner td{padding:8px;text-align:center;border-bottom:1px solid #e7e5e4}
+.tp-dialog .tp-inner tbody tr:nth-child(odd) td{background:#eae6e1}
+.tp-dialog .tp-inner .l{text-align:left}.tp-dialog .tp-inner .r{text-align:right}
+
+/* v3: 금융상품 검색 CSS(.pfn-asset 안)와 함께 쓰는 보정 */
+#tpAsset{background:transparent}
+#tpAsset #universeView{height:calc(100vh - 230px);min-height:520px}
+#tpAsset .tp-status{font-size:12px;color:#5f564a;margin:0 0 8px}#tpAsset .tp-status b{color:#2c2619}#tpAsset .tp-status .ok{color:#18a077;font-weight:700}
+#tpAsset .tp-link{margin-left:auto;font-size:12px;color:#287fc4;text-decoration:none;font-weight:700;white-space:nowrap}
+#tpAsset #universeGrid{flex:1;min-height:0;width:100%}
+#tpAsset #universeGrid .ag-center-cols-container{min-width:0!important}
+#tpAsset #universeGrid .ag-cell{overflow:visible;text-overflow:clip;white-space:normal}
+#tpAsset #universeGrid .ag-cell-wrapper,#tpAsset #universeGrid .ag-cell-value{max-width:none;overflow:visible}
+#tpAsset #universeGrid .ag-header-cell.tp-hl .ag-header-cell-label{justify-content:flex-start}
+#tpAsset #universeGrid .ag-header-cell[col-id="title"] .ag-header-cell-label{justify-content:flex-start}
+#tpAsset .tp-sub{font-size:12px;color:#8a7f6a;margin-top:2px;white-space:normal}
+#tpAsset .tp-btn{height:30px;border:1px solid #b79a5e;border-radius:8px;background:#fff;color:#6b5528;font-size:12px;font-weight:700;padding:0 10px;cursor:pointer;margin:0 2px;box-shadow:none}
+#tpAsset .tp-btn.on{background:#8a6d3b;color:#fff;border-color:#8a6d3b}#tpAsset .tp-btn.del{border-color:#d9b1ab;color:#b0473b}
+#tpAsset .tp-note{font-size:11.5px;color:#8a7f6a;margin:10px 2px 0;line-height:1.5}
+
+/* v4: 포트폴리오·계좌·거래내역·배당내역 화면(pfmgr)과 업로드 팝업 */
+.tp-dialog .pm-f{display:block;margin:0 0 10px}.tp-dialog .pm-f span{display:block;font-size:12px;color:#5f564a;margin:0 0 4px;font-weight:600}
+.tp-dialog.xl{width:min(1120px,100%);max-height:90vh;overflow:auto}
+#tpAsset .grid-search-bar [hidden]{display:none!important}
+#tpAsset .grid-search-bar .dash3-sort-btn{white-space:nowrap}
+#imHost .panel{margin:0 0 12px}
+
+/* v5: 알림 말풍선에 transform 을 쓰면 아래 표(ag-grid)가 예전 모습으로 덧그려져 깨져 보여서 transform 없이 가운데 정렬 */

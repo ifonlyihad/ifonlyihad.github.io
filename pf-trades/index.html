@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><script>if(location.pathname.length>1&&location.pathname.endsWith('/'))history.replaceState(null,'',location.pathname.slice(0,-1)+location.search+location.hash)</script><script src="/a/lite_data.js"></script><script src="/a/i18n.js?v=4" data-page="pfmgr"></script><script src="/a/theme.js?v=5"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포트폴리오 관리 · IFOnlyI</title><link rel="stylesheet" href="/a/local.css"><link rel="stylesheet" href="/a/whatif_hidden.css">
+<link rel="stylesheet" href="/a/app-shell.css?v=20261122d"><link rel="stylesheet" href="/a/cashflow.css?v=2"><link rel="stylesheet" href="/a/templates.css?v=5"></head>
+<body data-theme="ifonlyi" data-page="pf_mgr">
+<header><div><b>IFOnlyI · PORTFOLIO</b><h1 id="pageTitle" data-i18n="pfmgr.k006">포트폴리오 관리</h1><p id="pageDesc"></p></div></header>
+<main>
+<div class="pfn-asset" id="tpAsset" style="visibility:hidden">
+<div id="universeView">
+ <div class="tp-status" id="tpStatus" data-i18n="pfmgr.k103">IFOnlyI · 불러오는 중…</div>
+ <div class="grid-search-bar">
+  <select id="tpScope" class="grid-market-select" aria-label="필터" data-i18n-attr="aria-label:pfmgr.k104"></select>
+  <input id="tpQ" class="grid-search-input" type="text" placeholder="검색..." aria-label="검색" data-i18n-attr="aria-label:pfmgr.k105;placeholder:pfmgr.k106">
+  <button type="button" id="tpAdd" class="dash3-sort-btn" data-i18n="pfmgr.k107">+ 추가</button>
+  <button type="button" id="tpUpload" class="dash3-sort-btn" hidden data-i18n="pfmgr.k042">거래내역 업로드</button>
+  <span class="grid-search-count" id="tpCount"></span>
+ </div>
+ <div id="universeGrid"></div>
+</div>
+<p class="tp-note" data-i18n="pfmgr.k108">입력하신 내용은 로그인하셨으면 내 계정에, 아니면 이 브라우저(Local)에 저장됩니다. 참고용 정보이며 투자 권유가 아닙니다.</p>
+</div>
+</main>
+<div class="tp-modal" id="tpModal" hidden><div class="tp-dialog" role="dialog" aria-modal="true"><div id="tpModalBody"></div></div></div>
+<div class="tp-toast" id="tpToast" hidden></div>
+<script src="/static/dash/dashboard/static/ag-grid-community.min.js?v=36.0.0"></script><script src="/a/sync-pill.js?v=4"></script><script src="/a/app-shell.js?v=20261240"></script><script src="/a/pfmgr.js?v=8"></script><script src="/a/backup.js"></script></body></html>

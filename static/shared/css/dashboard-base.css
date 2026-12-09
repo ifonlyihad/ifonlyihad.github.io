@@ -1,0 +1,21 @@
+/* MARKET-V33-DASHBOARD-HTML-CSS-FONT-FIX-20260806 */
+:root {
+  font-family: Arial, "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html { min-width: 0; min-height: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body, button, input, select, textarea, table, .ag-root-wrapper, .ag-theme-quartz {
+  font-family: inherit;
+}
+body { min-width: 0; min-height: 100vh; margin: 0; }
+button, input, select, textarea { font-size: inherit; line-height: 1.35; }
+button { cursor: pointer; }
+img, svg, canvas { display: block; max-width: 100%; }
+[hidden], .hidden { display: none !important; }
+nav, main, section, article, aside, header, footer { min-width: 0; }
+.market-line, .dash3-market-strip, #marketSummary { font-variant-numeric: tabular-nums; }
+.ag-root-wrapper { border-radius: inherit; }

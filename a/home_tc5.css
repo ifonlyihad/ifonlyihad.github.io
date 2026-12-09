@@ -1,0 +1,70 @@
+/* 홈 2번 영역(소득세와 건보료 박스 안): 대표 사례 그래프 1개 (막대 7개, 축 한 쌍) */
+:root { --tc5-rest: #b9d3c2; --tc5-health: #e4b8ab; --tc5-tax: #ecd6a8; }
+#tc5Root { flex: 0 0 auto; min-width: 0; width: 100%; margin-top: 12px; }
+.tc5-caption { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.tc5-caption b { font-size: 12px; color: #374151; }
+.tc5-caption span { font-size: 11px; color: #6b7280; }
+
+/* 틀: 기존 차트 박스(#chartbox)와 같은 배경과 둥근 모서리, 테두리 없음 */
+.tc5-frame { position: relative; height: 250px; background: #f6efe3; border-radius: 18px; box-sizing: border-box; }
+.tc5-yl, .tc5-yr { position: absolute; top: 14px; bottom: 30px; width: 44px; font-size: 12px; color: #3b3226; pointer-events: none; }
+.tc5-yl { left: 10px; }
+.tc5-yr { right: 10px; width: 46px; text-align: right; }
+.tc5-yl span, .tc5-yr span { position: absolute; transform: translateY(50%); white-space: nowrap; }
+.tc5-yl span { left: 0; }
+.tc5-yr span { right: 0; }
+.tc5-plot { position: absolute; top: 14px; bottom: 30px; left: 124px; right: 62px; border-bottom: 1px solid rgba(255, 255, 255, .9); }
+/* 금액 라인: 흰색 얇은 가로선 */
+.tc5-gl { position: absolute; left: 0; right: 0; height: 1px; background: #ffffff; pointer-events: none; }
+.tc5-col { position: absolute; top: 0; bottom: 0; }
+/* 막대: 칸 사이 간격을 줄이려고 폭을 넓힘 */
+.tc5-bar { position: absolute; top: 0; bottom: 0; left: 14%; width: 66%; }
+.tc5-seg { position: absolute; left: 0; right: 0; cursor: pointer; transition: filter .12s; }
+.tc5-seg:hover { filter: brightness(.94); }
+.tc5-seg.is-on { outline: 2px solid #1f2937; outline-offset: -1px; z-index: 2; }
+.tc5-s-rest { background: var(--tc5-rest); }
+.tc5-s-tax { background: var(--tc5-tax); }
+.tc5-s-health { background: var(--tc5-health); }
+/* 막대 끝 둥글게 */
+.tc5-seg.tc5-top { border-radius: 8px 8px 0 0; }
+.tc5-seg.tc5-bot { border-radius: 0 0 8px 8px; }
+
+/* 옆으로 뺀 라벨과 지시선: 막대 오른쪽 여백에 두 줄, 잘리지 않게 */
+.tc5-ld-l { position: absolute; left: 0; width: 14%; border-top: 1px solid #8a7e6b; pointer-events: none; }
+.tc5-lt-l { position: absolute; left: -68px; width: 60px; text-align: right; transform: translateY(50%); font-size: 11px; line-height: 1.25; color: #3b3226; white-space: nowrap; pointer-events: none; }
+.tc5-lt span { white-space: nowrap; }
+
+.tc5-xl { position: absolute; left: 124px; right: 62px; bottom: 6px; height: 20px; display: flex; font-size: 11px; color: #3b3226; }
+.tc5-xl span { flex: 1; text-align: center; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 툴팁: 기존 차트 툴팁(p27-tip) 모양을 그대로 쓰고, 위치만 커서 옆 */
+.tc5-tip { position: absolute; z-index: 6; pointer-events: none; }
+.tc5-tip[hidden] { display: none; }
+
+/* 왼쪽 안내문 카드: "건강보험료(월)" 카드(p27-kpi)와 같은 배경·테두리·여백·글자 */
+.tc5-note-card { margin-top: 0; }
+.tc5-note-card[hidden] { display: none; }
+.tc5-note-title { font-size: 12px; font-weight: 700; color: rgb(41, 45, 53); margin-bottom: 4px; }
+.tc5-note-body { font-size: 11px; line-height: 1.5; color: rgb(122, 111, 92); }
+
+/* 차트 박스는 줄지 않게 고정: 세로 흐름에 그래프가 들어와도 기존 차트가 0px로 눌리지 않게 */
+.p27-sub > #chartbox, .p27-sub > #xlabels { flex: 0 0 auto; }
+html body.v2-home:not(.v2-fees) #page-home #homeTab-tax > .p27-cond > .p27-sub { min-height: auto; }
+html body.v2-home:not(.v2-fees) #page-home #chartbox { flex: 0 0 auto !important; height: 232px !important; min-height: 232px !important; max-height: none !important; aspect-ratio: auto !important; }
+/* 위쪽 기존 그래프(#chartbox, #xlabels)는 삭제하지 않고 숨김: 대신 tc5 그래프가 보임 */
+html body.v2-home:not(.v2-fees) #page-home #chartbox, html body.v2-home:not(.v2-fees) #page-home #xlabels { display: none !important; }
+/* 모바일(600px 이하): 막대 7개가 좁아서 x축 항목명을 기울여 전부 보이게 */
+@media (max-width: 600px) {
+  .tc5-frame { height: 300px; }
+  .tc5-yl, .tc5-yr { bottom: 58px; }
+  .tc5-yl { width: 40px; font-size: 11px; }
+  .tc5-yr { width: 42px; font-size: 11px; }
+  .tc5-plot { left: 66px; right: 52px; bottom: 58px; }
+  .tc5-bar { left: 30%; width: 68%; }
+  .tc5-ld-l { width: 30%; }
+  .tc5-lt-l { left: calc(30% - 58px); width: 52px; font-size: 10px; }
+  .tc5-xl { left: 66px; right: 52px; height: 50px; bottom: 4px; }
+  .tc5-xl span { flex: 1 1 0; min-width: 0; padding-left: 6px; text-align: left; line-height: 14px; font-size: 10px; overflow: visible; text-overflow: clip; white-space: nowrap; transform-origin: 0 0; transform: rotate(45deg); }
+}
+/* 세금 박스 높이: 마지막 행을 내용 높이로 (그래프가 박스 안에 다 들어가도록) */
+html body.v2-home:not(.v2-fees) #page-home .investment-home { grid-template-rows: repeat(6, auto) auto !important; }

@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script src="/a/lite_data.js"></script><script src="/a/theme.js?v=5"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFOnlyI V2 | 홈</title>
+<style>
+:root{--bg:#f3eee5;--paper:#fffdf8;--paper2:#faf6ee;--ink:#292d35;--muted:#777b82;--line:#e9e1d5;--blue:#526d91;--blue2:#e9eff6;--purple:#8072a5;--purple2:#f0edf7;--gold:#b58b53;--gold2:#f5eddf;--green:#668778;--shadow:0 12px 34px rgba(64,52,35,.07);--r:19px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#f8f4ec;border-right:1px solid var(--line);padding:25px 17px;z-index:5;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center;padding:0 10px 27px}.mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#647e9d,#8275a8);display:grid;place-items:center;color:white;font-weight:800;font-size:14px;letter-spacing:-.5px}.brand b{font-size:20px;letter-spacing:-.7px}.brand small{display:block;font-size:9px;letter-spacing:1.6px;color:#888}
+.navlabel{font-size:10px;letter-spacing:1.5px;color:#a09a90;padding:7px 12px 9px;font-weight:800}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#646872;text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:11px;font-size:12px;font-weight:650}.nav button:hover{background:#eee8dd}.nav button.active{background:#e8edf3;color:#405c7f}.ico{width:20px;text-align:center;font-size:15px}.navsep{height:1px;background:var(--line);margin:15px 8px}.sidefoot{margin-top:auto;padding:14px;border-radius:14px;background:#eee8dd;color:#77736c;font-size:10px}.sidefoot b{display:block;color:#45484e;font-size:11px;margin-bottom:4px}
+.main{margin:0 auto;padding:0 32px 50px;width:100%;max-width:1600px;box-sizing:border-box}.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(220,211,198,.8);margin-bottom:27px}.crumb{font-size:11px;color:#89877f}.topright{display:flex;align-items:center;gap:12px}.topright button{border:0;background:transparent;color:#777;font-size:11px}.avatar{width:32px;height:32px;border-radius:50%;background:#ded8eb;color:#665b86;display:grid;place-items:center;font-size:11px;font-weight:800}
+.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;color:var(--gold);letter-spacing:1.7px;font-weight:800;margin-bottom:8px}.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}.pagehead h1{font-size:29px;letter-spacing:-1.2px;margin:0 0 7px}.pagehead p{font-size:12px;color:var(--muted);margin:0}.headnote{font-size:10px;color:#827b70;background:#fffaf1;border:1px solid var(--line);padding:10px 13px;border-radius:11px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}.pad{padding:22px}.grid{display:grid;gap:15px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+h2{font-size:17px;letter-spacing:-.4px;margin:0 0 5px}h3{font-size:13px;margin:0 0 6px}.muted{font-size:11px;color:var(--muted)}.tiny{font-size:9px;color:#9a958b}.sectiontitle{display:flex;justify-content:space-between;align-items:flex-end;margin:25px 0 12px}.sectiontitle h2{margin:0}.sectiontitle p{font-size:10px;color:var(--muted);margin:3px 0 0}
+.btn{border:0;border-radius:9px;padding:10px 15px;font-size:11px;font-weight:750}.primary{background:var(--blue);color:#fff}.primary:hover{background:#435e82}.soft{background:#f0ece4;color:#68655f}.outline{background:#fffdf8;border:1px solid var(--line);color:#626a77}.purplebtn{background:var(--purple);color:white}.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-top:15px}.field label{display:block;font-size:11px;font-weight:750;margin-bottom:7px}.field input,.field select{width:100%;padding:10px 11px;border:1px solid #e4ddd2;border-radius:9px;background:#fffefa;color:#42464d;font-size:11px;outline:none}.field input:focus,.field select:focus{border-color:#9baac0}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid #e6dfd4;background:#fffefa;color:#686b72;border-radius:9px;padding:8px 11px;font-size:10px}.chip.on{background:var(--blue2);border-color:#9eafc4;color:#405d80;font-weight:750}
+.stat{padding:17px 18px}.stat small{font-size:10px;color:#85827b}.stat strong{display:block;font-size:23px;letter-spacing:-.8px;margin:3px 0}.stat em{font-style:normal;font-size:10px;color:var(--green)}
+.table{width:100%;border-collapse:collapse;font-size:10px}.table th{text-align:left;color:#969188;font-weight:650;padding:10px 8px;border-bottom:1px solid var(--line)}.table td{padding:11px 8px;border-bottom:1px solid #f1ede6}.table tr:last-child td{border:0}.table td:last-child{text-align:right;font-weight:750;color:#4d6586}
+.callout{padding:14px 16px;border-radius:12px;background:#f1eee8;color:#777168;font-size:10px;line-height:1.6}.bluebox{background:#edf1f6}.purplebox{background:#f1eef7}.goldbox{background:#f7f0e4}
+.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:13px}.toolbar input{max-width:270px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fffdf8;font-size:10px}
+.tile{padding:17px;transition:.16s}.tile:hover{transform:translateY(-2px);border-color:#d2c7b6}.tile .tag{display:inline-block;font-size:9px;padding:4px 7px;border-radius:6px;background:var(--gold2);color:#987544;margin-bottom:10px}.tile h3{font-size:13px}.tile p{font-size:10px;color:#85858a;min-height:31px;margin:4px 0 12px}.tilefoot{border-top:1px solid #f0ebe3;padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#999}.linkbtn{border:0;background:none;color:var(--blue);font-size:10px;font-weight:750;padding:0}
+.hero{padding:25px 27px;border-radius:19px;background:linear-gradient(115deg,#e9edf2,#f1edf5);border:1px solid #e1e3e8;margin-bottom:17px}.hero h2{font-size:22px}.hero p{font-size:11px;color:#747986;margin:7px 0 14px}
+.footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#a09a90;font-size:9px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#303641;color:#fff;padding:10px 16px;border-radius:9px;font-size:11px;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modalback{position:fixed;inset:0;background:#252a3280;display:none;align-items:center;justify-content:center;padding:20px;z-index:15}.modalback.show{display:flex}.modal{width:min(650px,100%);max-height:85vh;overflow:auto;background:var(--paper);border-radius:18px;padding:24px;box-shadow:0 20px 60px #0003}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.x{border:0;background:#eee9df;border-radius:8px;padding:6px 10px}
+@media(max-width:1100px){.sidebar{width:210px}.main{margin:0 auto;padding:0 24px 40px;width:100%;max-width:1600px;box-sizing:border-box}.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{position:static;width:auto;padding:12px 14px;display:block;border:0;border-bottom:1px solid var(--line)}.brand{padding:0}.navlabel,.navsep,.sidefoot{display:none}.nav{display:flex;overflow:auto;margin-top:10px}.nav button{white-space:nowrap;padding:8px 10px;font-size:10px}.ico{display:none}.main{margin:0 auto;padding:0 16px 30px;width:100%;max-width:1600px;box-sizing:border-box}.topbar{height:50px;margin-bottom:20px}.pagehead{display:block}.headnote{display:inline-block;margin-top:12px}.g2,.g3,.g4{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin:4px 0}}
+</style><link rel="stylesheet" href="/a/home.css?v=wide5"><link rel="stylesheet" href="/a/plan27.css?v=24"><link rel="stylesheet" href="/a/home_tc5.css?v=18"><link rel="stylesheet" href="/a/v3.css?v=24"></head>
+<body data-run-mode="local" class="ifo-noanim ifo-v3">
+<aside class="ifo-sidebar sidebar" aria-label="주요 메뉴">
+ <a class="ifo-brand brand" href="/"><span class="ifo-mark mark">IF</span><span><b>IFonly</b><small>금융 시뮬레이션 노트</small></span></a>
+ <p class="ifo-navlabel">대시보드</p><nav class="ifo-nav nav" aria-label="대시보드">
+  <a class="ifo-navlink active" aria-current="page" href="/" data-page="home"><span class="ico">⌂</span><span>오늘의 요약<small>3줄로 먼저 보기</small></span></a>
+  <a class="ifo-navlink" href="/portfolio" data-page="portfolio"><span class="ico">▣</span><span>포트폴리오 관리<small>계좌·보유자산 정리</small></span></a>
+  <a class="ifo-navlink" href="/fees" data-page="fees"><span class="ico">₩</span><span>수수료·연보수<small>보유 비용·거래 비용</small></span></a>
+  <a class="ifo-navlink" href="/templates" data-page="tpl"><span class="ico">▤</span><span>포트폴리오 템플릿<small>구성 둘러보고 가져오기</small></span></a>
+  <a class="ifo-navlink" href="/assets" data-page="assets"><span class="ico">◔</span><span>자산 현황<small>어디에 얼마</small></span></a>
+  <a class="ifo-navlink" href="/performance" data-page="perf"><span class="ico">⌁</span><span>포트폴리오 성과<small>시장과 비교</small></span></a>
+  <a class="ifo-navlink" href="/tax" data-page="tax"><span class="ico">▧</span><span>세금·건강보험<small>얼마나 빠지나</small></span></a>
+  <a class="ifo-navlink" href="/plan27" data-page="plan27"><span class="ico">▣</span><span>27년 절세계획<small>연간 소득 비교</small></span></a>
+  <a class="ifo-navlink" href="/simulate" data-page="simulate"><span class="ico">✳</span><span>절세 시뮬레이션<small>바꾸면 얼마</small></span></a>
+  <a class="ifo-navlink" href="/easy-tax" data-page="easy_tax"><span class="ico">▦</span><span>간편 은퇴 계산<small>수익률별 자산 흐름</small></span></a>
+  <a class="ifo-navlink" href="/retire" data-page="retire"><span class="ico">⌂</span><span>은퇴 생활비 계획<small>몇 살까지 준비될까</small></span></a>
+ </nav>
+ <p class="ifo-navlabel">도구</p><nav class="ifo-nav nav" aria-label="도구">
+  <a class="ifo-navlink" href="/data" data-page="data"><span class="ico">✓</span><span>데이터 입력 5단계</span></a>
+  <a class="ifo-navlink" href="/settings" data-page="my"><span class="ico">○</span><span>내 프로필</span></a>
+  <a class="ifo-navlink" href="/account" data-page="account"><span class="ico">⚙</span><span>로그인·계정</span></a>
+  <a class="ifo-navlink" href="/glossary" data-page="glossary"><span class="ico">?</span><span>용어 사전</span></a>
+ </nav>
+ <div class="ifo-sidenote">모든 세금·건보료 숫자는 추정치입니다. 로그인하지 않으면 이 브라우저(Local)에 저장됩니다.</div>
+</aside>
+<main class="main">
+ <header class="topbar ifo-topbar"><details class="ifo-mobnav"><summary aria-label="메뉴 열기">☰</summary><nav class="ifo-mobmenu" aria-label="모바일 메뉴"><a class="active" href="/">오늘의 요약</a><a class="" href="/portfolio">포트폴리오 관리</a><a class="" href="/fees">수수료·연보수</a><a class="" href="/templates">포트폴리오 템플릿</a><a class="" href="/assets">자산 현황</a><a class="" href="/performance">포트폴리오 성과</a><a class="" href="/tax">세금·건강보험</a><a class="" href="/plan27">27년 절세계획</a><a class="" href="/simulate">절세 시뮬레이션</a><a class="" href="/easy-tax">간편 은퇴 계산</a><a class="" href="/retire">은퇴 생활비 계획</a><a class="" href="/data">데이터 입력 5단계</a><a class="" href="/settings">내 프로필</a><a class="" href="/account">로그인·계정</a><a class="" href="/glossary">용어 사전</a></nav></details><div class="crumb ifo-crumb" id="crumb">홈 / 나의 금융 시뮬레이션</div><div class="topright"><button type="button" class="ifo-login" onclick="location.href='/#login'">로그인</button><div class="avatar">MY</div></div></header>
+<!-- HOME -->
+<section class="page active" id="page-home">
+ <div class="investment-home">
+  <div class="investment-heading">
+   <div class="investment-heading-title"><p class="v3-eyebrow">IFonly · Monthly overview</p><h1 id="v3HomeTitle">내 금융, 이번 달은 이렇게 흐르고 있어요.</h1><p class="v3-lead" id="v3HomeLead">자산 → 세금 → 다음 행동 순서로 정리했어요. 모든 세금·건보료 숫자는 추정치입니다.</p></div>
+   <div class="investment-heading-meta"><span class="demo-label" id="investmentDataStatus">기존 포트폴리오 데이터 연결 중</span></div>
+  </div>
+  <section class="home-onboarding-detail" id="homeOnboardingDetail" aria-live="polite" hidden>
+   <div class="home-onboarding-detail-copy">
+    <span class="home-onboarding-kicker" id="homeOnboardingKicker">IFONLYI 시작하기</span>
+    <h2 id="homeOnboardingTitle">어떤 방식으로 시작할까요?</h2>
+    <p id="homeOnboardingText">아래 카드 중 하나를 선택하면 이 영역이 선택한 시작 방식으로 바뀝니다.</p>
+    <div class="home-onboarding-stage" id="homeOnboardingStage">
+     <div class="home-stage-intro"><b>내 상황에 맞는 방법을 선택하세요</b><span>로그인 없이 먼저 둘러보거나 내 자산 등록을 시작할 수 있습니다.</span></div>
+    </div>
+   </div>
+   <button class="btn primary" id="homeOnboardingAction" type="button" disabled>아래에서 선택하세요</button>
+  </section>
+  <nav class="home-tabs" id="homeTabs" role="tablist" aria-label="홈 구분" hidden style="display:none">
+   <button type="button" role="tab" class="home-tab on" data-tab="assets" aria-selected="true">자산</button>
+   <button type="button" role="tab" class="home-tab" data-tab="tax" aria-selected="false">세금</button>
+   <button type="button" role="tab" class="home-tab" data-tab="extra" aria-selected="false">연보수</button>
+   <button type="button" role="tab" class="home-tab" data-tab="health" aria-selected="false">건강보험</button>
+   <button type="button" role="tab" class="home-tab" data-tab="cost" aria-selected="false">수수료</button>
+  </nav>
+  <div class="home-tabpane" id="homeTab-assets">
+  <div class="today-strip" id="todayStrip" hidden></div>
+  <div class="home-unified" id="homeUnified">
+  <section class="hs-panel" id="homeStatus" aria-label="포트폴리오 자산 현황" hidden style="display:none">
+   <div class="hs-head"><h2 id="hsTitle">포트폴리오 자산 현황</h2><select id="hsSel" aria-label="포트폴리오 선택"></select></div>
+   <div id="hsBody"><div class="home-account-empty">포트폴리오 자산 현황을 불러오는 중</div></div>
+   <div class="hs-note">합계는 활성 계좌만 더합니다. 간단 포트폴리오는 입력한 투자금액 기준입니다.</div>
+  </section>
+  <div class="investment-dashboard-layout">
+   <section class="investment-main-panel" aria-label="투자 가치 비교 차트">
+    <div class="chart-explain" data-tip="• 포트폴리오별 수익률 비교입니다. 원가(매입금액)를 0%로 두고 예수금은 제외하며, 선 끝 숫자가 현재 수익률입니다.&#10;&#10;• 시작(세로 점선): 포트폴리오를 시작한 날입니다.&#10;&#10;• 0%(가로선): 원가와 같은 수준입니다. 위는 원가보다 오른 구간, 아래는 내린 구간입니다.&#10;&#10;• 실선은 시작일 이후 기록, 얇은 선은 시작일 이전(지금 보유한 종목을 그때도 갖고 있었다고 가정한 값)입니다.&#10;&#10;• 오른쪽 ···은 아직 값이 없는 오늘 이후 구간입니다.&#10;&#10;• 기간 버튼은 보여줄 기간만 고르며, 수익률 기준은 항상 원가입니다.&#10;&#10;• 과거 수익률 비교이며 투자 권유나 자문이 아닙니다."><b>포트폴리오별 수익률 비교</b><span>각 포트폴리오의 원가(매입금액)를 0%로 두고, 평가금액이 원가 대비 몇 %인지 보여줍니다(예수금 제외). 선 끝 숫자가 현재 수익률입니다.</span></div>
+    <section class="home-hero" id="homeHero" aria-label="포트폴리오 비교 요약" data-tip="• 포트폴리오별 수익률 비교입니다. 원가(매입금액)를 0%로 두고 예수금은 제외하며, 선 끝 숫자가 현재 수익률입니다.&#10;&#10;• 시작(세로 점선): 포트폴리오를 시작한 날입니다.&#10;&#10;• 0%(가로선): 원가와 같은 수준입니다. 위는 원가보다 오른 구간, 아래는 내린 구간입니다.&#10;&#10;• 실선은 시작일 이후 기록, 얇은 선은 시작일 이전(지금 보유한 종목을 그때도 갖고 있었다고 가정한 값)입니다.&#10;&#10;• 오른쪽 ···은 아직 값이 없는 오늘 이후 구간입니다.&#10;&#10;• 기간 버튼은 보여줄 기간만 고르며, 수익률 기준은 항상 원가입니다.&#10;&#10;• 과거 수익률 비교이며 투자 권유나 자문이 아닙니다.">
+     <h2 class="hero-catch">내 포트폴리오 비교 <a href="/local/portfolio?v=pflist" class="hero-link">만들기·지정 ›</a><span class="chart-periods" id="chartPeriods" role="group" aria-label="비교 기간"><button type="button" data-period="1">1개월</button><button type="button" data-period="3">3개월</button><button type="button" data-period="6">6개월</button><button type="button" data-period="12">1년</button><button type="button" data-period="all" class="on">전체</button></span></h2>
+     <div class="hero-chips" id="heroChips" hidden></div>
+     <p class="hero-note">실제 포트폴리오 1개를 지정하고, 비교용 포트폴리오(예: 공격형·수비형·배당형)를 만들어 같은 기준으로 수익률을 나란히 봅니다. <a href="/local/portfolio?v=pflist">포트폴리오 만들기·지정 ›</a><br>입력하신 정보 기준의 과거 수익률 비교이며, 투자 권유나 자문이 아닙니다. 아래 포트폴리오를 누르면 그래프와 자산 현황이 함께 바뀝니다.</p>
+    </section>
+    <div class="investment-panel-head">
+     <div class="investment-legend" id="investmentLegend"><button class="legend-item active" data-investment="all"><i class="legend-swatch all-swatch"></i>전체 비교</button></div>
+    </div>
+    <div class="main-chart-wrap">
+     <div class="chart-hover-readout" id="chartHoverReadout" aria-live="polite"></div>
+     <div class="chart-canvas-wrap"><div id="investmentChart" class="main-investment-chart" role="img" aria-label="투자 가치 비교 차트"></div><div class="chart-start-overlay"><span>시작</span></div><div class="chart-today-overlay"><span>오늘</span></div><div class="chart-future-overlay">···</div></div>
+    </div>
+    <div class="main-chart-foot"><span>기준: <b>각 포트폴리오의 시작일 = 0%</b></span><span><b class="foot-solid">실선</b> 시작일 이후 기록 구간</span><span><b class="foot-dash">얇은 실선</b> 시작일 이전(지금 보유한 종목을 그때도 갖고 있었다고 가정한 값)</span><span>오른쪽 <b>···</b> 아직 값이 없는 오늘 이후</span></div>
+    <div id="investmentMiniList" class="investment-mini-list" aria-hidden="true" hidden></div>
+   </section>
+   <aside class="investment-side-column" aria-label="투자 요약 그래프">
+    <section class="home-insight-card" aria-labelledby="homeAllocationTitle">
+     <div class="home-insight-head"><div><h2 id="homeAllocationTitle">자산 구성</h2><p id="homeAllocationBasis">평가금액 기준</p></div><span class="home-insight-icon">◉</span></div>
+     <div class="home-allocation-body"><div class="home-donut" id="homeAllocationDonut"><div class="home-donut-hole"><strong id="homeAllocationTotal">—</strong><span>종목</span></div></div><div class="home-allocation-legend" id="homeAllocationLegend"><span class="home-insight-empty">포트폴리오를 불러오는 중</span></div></div>
+    </section>
+    <section class="home-insight-card" aria-labelledby="homeIncomeTitle" data-tipsrc="#homeIncomeNote">
+     <div class="home-insight-head"><div><h2 id="homeIncomeTitle">소득 기준 확인</h2><p>금융소득 종합과세 기준</p></div><span class="home-insight-icon">₩</span></div>
+     <div class="home-threshold-value"><strong id="homeIncomeCurrent">—</strong><span>/ 2,000만 원</span></div>
+     <div class="home-threshold-value home-threshold-health" id="homeHealthLine"><em class="hl-label">건보료 기준</em><strong id="homeHealthCurrent">—</strong><span id="homeHealthLabel">/ 1,000만 원</span></div>
+     <div class="home-threshold-track"><i id="homeIncomeProgress"></i></div>
+     <div class="home-threshold-foot"><span id="homeIncomeStatus">계산 자료 확인 중</span><b id="homeIncomeRemain">—</b></div>
+     <p class="home-insight-note" id="homeIncomeNote">올해 금융소득 입력·보유 자료 기준 추정</p>
+    </section>
+   </aside>
+  </div>
+  </div>
+  <section class="home-start-options" id="homeStartOptions" hidden aria-labelledby="homeStartTitle">
+   <div class="home-start-heading"><div><h2 id="homeStartTitle">처음 방문하셨나요?</h2><p>원하는 방식으로 시작하세요. 카드를 선택하면 위쪽 안내가 바뀝니다.</p></div></div>
+   <div class="home-start-option-grid">
+    <button type="button" class="home-start-option" data-start-option="preview"><span class="home-start-number">01 · 둘러보기</span><strong>먼저 둘러보기</strong><span>내 자산을 입력하기 전에 시뮬레이션과 결과 화면을 살펴봅니다.</span><i>기능 미리 보기 ↗</i></button>
+    <button type="button" class="home-start-option" data-start-option="input"><span class="home-start-number">02 · 직접 입력</span><strong>내 자산 입력하기</strong><span>계좌와 보유 종목을 등록해 나의 투자 화면을 시작합니다.</span><i>계좌 등록하기 ↗</i></button>
+    <button type="button" class="home-start-option" data-start-option="template"><span class="home-start-number">03 · 템플릿</span><strong>투자 구성 선택하기</strong><span>준비된 템플릿을 살펴보고 나에게 맞게 수정해 시작합니다.</span><i>템플릿 살펴보기 ↗</i></button>
+   </div>
+  </section>
+  </div>
+  <div class="home-tabpane" id="homeTab-tax">
+<div class="v2-taxhead"><h2>소득세와 건보료</h2><a href="/local/plan27">자세히 ›</a><button type="button" class="v2-taxbtn v2-condbtn" id="v2CondBtn" aria-expanded="false">조건 입력</button><span class="v2-taxbtns"><button type="button" class="v2-taxbtn" id="v2TaxFinBtn">금융소득</button><button type="button" class="v2-taxbtn" id="v2TaxCmpBtn">상세비교</button></span></div>
+<div class="v2-taxcards" id="v2TaxCards"></div>
+<div id="v2Kpis"></div>
+<section class="panel p27-cond">
+  <details class="v2-cond"><summary>조건 입력</summary>
+  <div class="p27-head"><h2>조건 입력</h2>
+  <div class="p27-toggle" role="group" aria-label="가입자 구분"><button id="mLocal" class="p27-on" type="button">지역가입자</button><button id="mEmp" class="secondary" type="button">직장가입자</button></div>
+  <span class="tag">금액은 연 기준 · 만원 단위</span><span id="status" class="status"></span>
+  <div class="p27-picks"><div class="p27-pick" id="finWrap"><button id="finBtn" type="button">절세 조합 찾기</button><div id="fin" class="p27-pop p27-fin" hidden></div></div><div class="p27-pick" id="pickWrap"><button id="pickBtn" type="button" aria-haspopup="true" aria-expanded="false"></button><div id="pop" class="p27-pop" hidden></div></div></div></div>
+  <div class="p27-sliders" id="sliders"></div>
+  </details>
+  <div class="p27-badges" id="alerts"></div>
+  <div id="changes"></div>
+  <div class="p27-sub">
+  <div class="p27-sub-h"><h2 data-tip="세로축: 현재설정 총수입 = 100% · 금액&#10;1년 총수입(세금·건보료 내기 전) 중 실수령액·소득세·건강보험료가 차지하는 비중입니다. 조각에 마우스를 올려 보세요." data-tipsrc="#selNote,#notes">수입 대비 세금 비중</h2><span class="tag alt">세로축: 현재설정 총수입 = 100% · 금액</span><label class="p27-only"><input type="checkbox" id="onlySame" checked> 선택한 가입자 유형만 보기</label></div>
+  <div class="p27-selnote" id="selNote"></div>
+  <p class="muted-small" style="margin:0 0 6px">1년 총수입(세금·건보료 내기 전) 중 실수령액·소득세·건강보험료가 차지하는 비중입니다. 조각에 마우스를 올려 보세요.</p>
+  <div class="p27-box" id="chartbox"><div id="chart" class="p27-chart"></div><div id="seglabels" class="p27-ov"></div><div id="tip" class="p27-tip" hidden></div></div>
+  <div id="xlabels" class="p27-xlabels"></div>
+  <div id="tc5Root"></div>
+  </div>
+  </section>
+  <span id="ruleBadge" hidden></span>
+<div class="v2-taxpop" id="v2TaxPop"><div class="v2-taxpop-bar"><b id="v2TaxPopTitle">금융소득</b><button type="button" id="v2TaxPopClose">닫기 ✕</button></div>
+<section class="panel" id="v2AreaSec"><div class="section-head"><h2 id="areaTitle">금융소득이 달라지면</h2><span class="tag alt">영역 그래프 · 지금 설정 기준 2027</span></div>
+<div class="toolbar"><label style="max-width:240px">가로축으로 볼 항목<select id="axisSel"></select></label><span class="muted-small">그래프를 클릭하면 그 값으로 슬라이더가 이동합니다. 파선은 세금·건보료가 급격히 달라지는 기준선입니다.</span></div>
+<div class="p27-legend"><span><i style="background:#b9d3c2"></i>실수령액</span><span><i style="background:#ecd6a8"></i>소득세</span><span><i style="background:#e4b8ab"></i>건강보험료</span><span class="muted-small">세로축: 1년 금액</span></div>
+<div class="p27-box" id="areabox"><div id="area" class="p27-chart"></div><div id="areaov" class="p27-ov"></div><div id="atip" class="p27-tip" hidden></div></div>
+<div id="axlabels" class="p27-xlabels s"></div></section>
+<section class="panel" id="v2CmpSec"><div class="section-head"><h2>상세 비교</h2></div><div class="p27-tablewrap"><table class="p27-table" id="cmp"></table></div><p class="muted-small" id="ruleNote"></p></section>
+</div>
+<p class="muted-small" id="notes"></p>
+  </div>
+  <div class="home-tabpane" id="homeTab-extra">
+  <section class="panel cost-panel" id="costFees">
+   <div class="section-head"><h2 data-tip="종목별 공시 총보수 × 평가금액 · 추정치&#10;두 값의 크기 차이가 커서 축을 나눴습니다. 막대에 마우스를 올리면 금액이 보입니다." data-tipsrc="#costNote">4. 보유종목 총보수</h2><span class="tag">종목별 공시 총보수 × 평가금액 · 추정치</span><button type="button" class="v2-taxbtn" id="v2CostBtn">자세히</button></div>
+   <div class="cost-tiles" id="costTiles"><span class="muted-small">보유 종목 보수를 불러오는 중</span></div>
+   <div class="cost-chart" id="costChart" hidden>
+    <div class="p27-legend"><span><i style="background:#b9d3c2"></i>평가금액 (왼쪽 축)</span><span><i style="background:#e4b8ab"></i>월 보수 (오른쪽 축)</span><span class="muted-small">두 값의 크기 차이가 커서 축을 나눴습니다. 막대에 마우스를 올리면 금액이 보입니다.</span></div>
+    <div class="cost-chart-box" id="costChartBox"></div>
+   </div>
+   <div class="p27-tablewrap"><table class="p27-table cost-table" id="costTable"></table></div>
+   <div class="v2h-foot"><a href="/local/portfolio?v=holdings">more ›</a></div>
+   <p class="muted-small" id="costNote"></p>
+  </section>
+  </div>
+  <div class="home-tabpane" id="homeTab-health">
+   <div class="health-beige">
+  <section class="retire-live" id="retireOptimizer" aria-label="은퇴 수령액 비교">
+   <div class="retire-live-controls">
+    <div class="retire-health-status" aria-label="건강보험 유형">건강보험 <strong>지역가입자</strong></div>
+    <label title="예적금 예치금액"><span>예적금</span><select id="retireDeposit" aria-label="예적금 예치금액"><option value="500000000">5억</option><option value="1000000000">10억</option><option value="1500000000">15억</option></select></label>
+    <label title="예금 연 이자율"><span>이자율</span><select id="retireInterest" aria-label="예금 연 이자율"><option value="3">3%</option><option value="3.5">3.5%</option><option value="4">4%</option></select></label>
+    <label title="국민연금·기타연금 월 수령액"><span>공적연금</span><select id="retirePublic" aria-label="국민연금·기타연금 월 수령액"><option value="1000000">100만</option><option value="3000000">300만</option><option value="5000000">500만</option></select></label>
+    <label title="일반계좌 배당금 월 수령액"><span>배당</span><select id="retireDividend" aria-label="일반계좌 배당금 월 수령액"><option value="1800000">180만</option><option value="5000000">500만</option><option value="10000000">1,000만</option></select></label>
+    <label title="개인연금·퇴직연금 월 수령액"><span>사적연금</span><select id="retirePrivate" aria-label="개인연금·퇴직연금 월 수령액"><option value="1200000">120만</option><option value="2400000">240만</option></select></label>
+    <label title="주택 시세. 20억 이상은 20억을 하한값으로 계산"><span>주택</span><select id="retireHouse" aria-label="주택 시세"><option value="1000000000">10억</option><option value="1500000000">15억</option><option value="2000000000">20억+</option></select></label>
+    <label title="기타소득 월 수령액"><span>기타소득</span><select id="retireOther" aria-label="기타소득 월 수령액"><option value="1000000">100만</option><option value="2000000">200만</option><option value="5000000">500만</option></select></label>
+   </div>
+   <div class="retire-live-status" id="retireOptimizerStatus" aria-live="polite"></div>
+   <div class="retire-target-grid" id="retireTargetCharts">
+    <section class="retire-target-card" data-target-index="0" data-target-value="2000000"><h3 class="retire-target-title">200<span>만원</span></h3><div class="retire-set-grid"></div></section>
+    <section class="retire-target-card" data-target-index="1" data-target-value="3000000"><h3 class="retire-target-title">300<span>만원</span></h3><div class="retire-set-grid"></div></section>
+    <section class="retire-target-card" data-target-index="2" data-target-value="5000000"><h3 class="retire-target-title">500<span>만원</span></h3><div class="retire-set-grid"></div></section>
+   </div>
+   <div class="retire-live-foot" title="세금·건강보험료는 기존 계산엔진의 해당 연도 기준표로 계산합니다. 주택 공시가격은 2026년 전국 공동주택 현실화율 기준 환산 추정치입니다.">ⓘ</div>
+  </section>
+   </div>
+  </div>
+  <div class="home-tabpane" id="homeTab-cost">
+  <section class="panel cost-panel" id="costEvent">
+   <div class="section-head"><h2>이벤트 수수료 입력</h2><span class="tag alt">증권사별 이벤트·우대 요율을 입력해 저장하면 아래 계좌 계산에 적용할 수 있습니다</span></div>
+   <div class="cost-form ev-form">
+    <label>증권사<select id="evBroker"></select></label>
+    <label>국내 주식·ETF 이벤트 수수료율(%)<input id="evKr" type="number" step="0.0001" min="0" placeholder="예: 0.0036"></label>
+    <label>미국 주식·ETF 이벤트 수수료율(%)<input id="evUs" type="number" step="0.0001" min="0" placeholder="예: 0.07"></label>
+    <label>메모(기간·조건)<input id="evNote" placeholder="예: 신규 3개월"></label>
+    <label>&nbsp;<button type="button" id="evSave">저장</button></label>
+   </div>
+   <div id="evList" class="muted-small"></div>
+  </section>
+  <section class="panel cost-panel" id="costAcct">
+   <div class="section-head"><h2>내 계좌별 거래 수수료(왕복 추정)</h2><span class="tag">계좌 보유 주식 전체를 한 번 사고 한 번 파는 비용(수수료율 × 평가금액 × 2)</span></div>
+   <div class="p27-tablewrap"><table class="p27-table cost-table acct-table" id="costAcctTable"><tbody><tr><td class="muted-small">계좌를 불러오는 중</td></tr></tbody></table></div>
+   <p class="muted-small" id="costAcctNote"></p>
+  </section>
+  <section class="panel cost-panel" id="costTrade">
+   <div class="section-head"><h2>거래 비용 계산기</h2><span class="tag alt">공시 표준 수수료 · 이벤트·협의 우대 미반영</span></div>
+   <div class="cost-form">
+    <label>증권사<select id="ctBroker"></select></label>
+    <label>시장<select id="ctClass"></select></label>
+    <label>요율 종류<select id="ctKind"><option value="ONLINE">기본 요율</option><option value="EVENT">이벤트·우대</option></select></label>
+    <label>거래금액(만원)<input id="ctAmt" type="number" min="0" step="10" value="1000"></label>
+   </div>
+   <div class="cost-result" id="ctResult"><span class="muted-small">증권사 수수료 정보를 불러오는 중</span></div>
+   <p class="muted-small" id="ctNote"></p>
+   <details class="fee-edit" id="feeEdit"><summary>수수료 표 보기·직접 수정</summary>
+    <p class="muted-small">값은 증권사 공시·블로그·기사에서 모은 것이며 [공식]/[2차]로 출처 수준을 설명 칸에 표시했습니다. 수정하면 직접 입력(MANUAL)으로 저장되어 자동 수집이 덮어쓰지 않습니다. 로그인하지 않아도 수정·삭제할 수 있으며, 이 경우 이 브라우저에만 저장됩니다(로그인하면 서버 표에 저장).</p>
+    <div class="p27-tablewrap"><table class="p27-table cost-table fee-table" id="feeTable"></table></div>
+    <div class="fee-add" id="feeAdd">
+     <input id="faBroker" placeholder="증권사" list="faBrokers"><datalist id="faBrokers"></datalist>
+     <select id="faClass"><option value="KR_STOCK_ETF">국내 주식·ETF</option><option value="US_STOCK_ETF">미국 주식·ETF</option><option value="HK_STOCK_ETF">홍콩 주식·ETF</option><option value="JP_STOCK_ETF">일본 주식·ETF</option></select>
+     <select id="faKind"><option value="ONLINE">기본 요율</option><option value="EVENT">이벤트·우대</option></select>
+     <input id="faRate" type="number" step="0.0001" min="0" placeholder="수수료율(%)">
+     <input id="faMin" type="number" step="1" min="0" placeholder="최소수수료">
+     <input id="faCcy" placeholder="통화" size="4">
+     <input id="faNote" placeholder="설명·조건·출처">
+     <button type="button" id="faSave">추가·저장</button>
+    </div>
+    <span class="muted-small" id="feeMsg"></span>
+   </details>
+  </section>
+  </div>
+ </div>
+</section>
+<!-- WHAT IF -->
+<section class="page" id="page-whatif">
+ <div class="pagehead"><div><div class="eyebrow">WHAT IF SIMULATION</div><h1>만약에...</h1><p>조건을 바꾸면 내 현금흐름과 자산이 어떻게 달라지는지 비교해 보세요.</p></div><div class="headnote">가정값을 바꾸며 여러 경우를 비교합니다.</div></div>
+ <div class="grid g3" style="margin-bottom:16px">
+  <button class="card tile" onclick="whatTab('retire',this)"><span class="tag">RETIREMENT</span><h3>은퇴 후 월급</h3><p>연금과 금융자산으로 매월 생활비 마련하기</p></button>
+  <button class="card tile" onclick="whatTab('expense',this)"><span class="tag" style="background:var(--blue2);color:var(--blue)">LIVING COST</span><h3>생활비 변화</h3><p>생활비가 늘거나 줄면 자산에 미치는 영향</p></button>
+  <button class="card tile" onclick="whatTab('return',this)"><span class="tag" style="background:var(--purple2);color:var(--purple)">INVESTMENT</span><h3>투자수익 변화</h3><p>수익률 가정에 따른 자산 변화 비교</p></button>
+ </div>
+ <div class="grid g2">
+  <div class="card pad"><div class="eyebrow">SCENARIO INPUT</div><h2 id="whatTitle">은퇴 후 월급 시뮬레이터</h2><p class="muted" id="whatDesc">연금과 금융자산 인출액을 조합해 월 생활비 충당 구조를 살펴봅니다.</p>
+   <div class="field"><label>현재 금융자산 (원)</label><input id="wAsset" type="number" value="400000000" step="1000000"></div>
+   <div class="field"><label>월 목표 생활비 (원)</label><input id="wCost" type="number" value="3000000" step="100000"></div>
+   <div class="field"><label>월 연금 수령액 (원)</label><input id="wPension" type="number" value="1000000" step="100000"></div>
+   <div class="field"><label>연간 투자수익률 가정 (%)</label><input id="wRate" type="number" value="3" step=".5"></div>
+   <div class="field"><label>분석 기간 (년)</label><select id="wYears"><option>10</option><option selected>20</option><option>25</option><option>30</option></select></div>
+   <div class="btnrow" style="margin-top:18px"><button class="btn primary" onclick="runWhat()">조건으로 계산하기</button><button class="btn soft" onclick="toast('현재 조건을 임시 시나리오로 저장하는 기능은 실제 서비스 연결 단계에서 적용됩니다.')">시나리오 저장</button></div>
+  </div>
+  <div class="card pad"><div class="eyebrow" style="color:var(--purple)">SIMULATION RESULT</div><h2>예상 현금흐름</h2><p class="muted">단순 모델 결과이며 세금·건보료·물가상승 등은 별도 반영이 필요합니다.</p>
+   <div class="grid g2" style="margin:16px 0"><div class="stat card"><small>월 자산 인출 필요액</small><strong id="wGap">200만 원</strong><em>생활비 - 연금</em></div><div class="stat card"><small>단순 자산 소진 기간</small><strong id="wDeplete">16.7년</strong><em>수익률 미반영</em></div></div>
+   <table class="table"><tbody id="whatRows"><tr><td>연간 생활비</td><td>3,600만 원</td></tr><tr><td>연간 연금수입</td><td>1,200만 원</td></tr><tr><td>연간 자산 인출액</td><td>2,400만 원</td></tr></tbody></table>
+   <div class="callout" style="margin-top:15px">정밀 분석에서는 연금 종류, 과세 방식, 금융소득, 건강보험 유형과 투자자산의 세금 분류를 추가로 반영합니다.</div>
+  </div>
+ </div>
+</section>
+
+<!-- ETF -->
+<section class="page" id="page-etf">
+ <div class="pagehead"><div><div class="eyebrow">AFTER-TAX ETF LAB</div><h1>ETF 세후 분석</h1><p>표면적인 수익률이 아니라 세금과 비용을 반영한 결과를 비교합니다.</p></div><div class="headnote">상품 선택과 세금 결과 비교를 구분합니다.</div></div>
+ <div class="grid g2">
+  <div class="card pad"><div class="eyebrow">COMPARE CONDITIONS</div><h2>비교 조건 설정</h2><p class="muted">비교할 상품과 투자 조건을 입력하세요.</p>
+   <div class="field"><label>투자금액 (원)</label><input id="etfPrincipal" type="number" value="100000000"></div>
+   <div class="field"><label>투자 기간</label><select id="etfPeriod"><option>1년</option><option selected>3년</option><option>5년</option><option>10년</option></select></div>
+   <div class="field"><label>비교 유형</label><div class="chips" data-choice="etfmode"><button class="chip on">국내 상장 ETF</button><button class="chip">해외 상장 ETF</button><button class="chip">계좌별 비교</button></div></div>
+   <div class="field"><label>상품 A 이름 또는 유형</label><input value="국내 상장 미국지수 ETF" id="etfA"></div>
+   <div class="field"><label>상품 B 이름 또는 유형</label><input value="미국 상장 지수 ETF" id="etfB"></div>
+   <div class="field"><label>연평균 총수익률 가정 (%)</label><div class="grid g2"><input id="etfRateA" type="number" value="7"><input id="etfRateB" type="number" value="7"></div></div>
+   <div class="field"><label>연간 분배수익률 가정 (%)</label><div class="grid g2"><input id="etfDistA" type="number" value="2"><input id="etfDistB" type="number" value="2"></div></div>
+   <button class="btn primary" style="margin-top:18px" onclick="runEtf()">세후 결과 비교하기</button>
+  </div>
+  <div class="card pad"><div class="eyebrow" style="color:var(--purple)">AFTER-TAX COMPARISON</div><h2>비교 결과 미리보기</h2><p class="muted">아래는 임의의 세율을 적용하지 않은 수익 가정 예시입니다. 실제 세금은 상품 분류·계좌·소득 상황에 따라 달라집니다.</p>
+   <div class="grid g2" style="margin-top:15px"><div class="stat card"><small id="etfLabelA">상품 A · 예상 평가액</small><strong id="etfOutA">1억 2,250만</strong><em>세금 차감 전 예시</em></div><div class="stat card"><small id="etfLabelB">상품 B · 예상 평가액</small><strong id="etfOutB">1억 2,250만</strong><em>세금 차감 전 예시</em></div></div>
+   <div class="sectiontitle"><div><h2>세후 비교에 필요한 항목</h2><p>상품 유형을 확인한 뒤 해당 항목만 계산합니다.</p></div></div>
+   <table class="table"><tbody><tr><td>매매차익 과세 분류</td><td>확인 필요</td></tr><tr><td>분배금 과세 및 원천징수</td><td>확인 필요</td></tr><tr><td>외국납부세액 공제</td><td>해당 시 반영</td></tr><tr><td>금융소득 종합과세 영향</td><td>개인 소득정보 필요</td></tr><tr><td>건강보험료 영향</td><td>가입 유형 등 추가정보 필요</td></tr></tbody></table>
+   <div class="callout bluebox" style="margin-top:14px">IFOnlyI는 사용자가 선택한 상품과 조건의 세후 결과를 비교하는 도구입니다. 특정 ETF의 매수·매도를 권유하는 기능이 아닙니다.</div>
+  </div>
+ </div>
+</section>
+
+<!-- TAX -->
+<section class="page" id="page-tax">
+ <div class="pagehead"><div><div class="eyebrow">TAX & HEALTH INSURANCE</div><h1>세금·건보료 분석</h1><p>금융소득과 소득 유형에 따라 달라지는 세금·건강보험료를 살펴봅니다.</p></div><div class="headnote">정확한 결과에는 최신 규칙과 추가 입력이 필요합니다.</div></div>
+ <div class="grid g3" style="margin-bottom:15px">
+  <button class="card tile" onclick="taxTab('threshold',this)"><span class="tag">FINANCIAL INCOME</span><h3>금융소득 2,000만 원 경계선</h3><p>이자·배당소득 변화에 따른 과세 구간 살펴보기</p></button>
+  <button class="card tile" onclick="taxTab('health',this)"><span class="tag" style="background:var(--blue2);color:var(--blue)">HEALTH INSURANCE</span><h3>건강보험료 변화</h3><p>직장·지역·피부양자 유형별 부담 요인 확인</p></button>
+  <button class="card tile" onclick="taxTab('reverse',this)"><span class="tag" style="background:var(--purple2);color:var(--purple)">OPTIMIZATION</span><h3>세금·건보료 역산</h3><p>내가 정한 조건 범위에서 결과를 비교</p></button>
+ </div>
+ <div class="grid g2">
+  <div class="card pad"><div class="eyebrow">ANALYSIS INPUT</div><h2 id="taxTitle">금융소득 2,000만 원 경계선</h2><p class="muted" id="taxDesc">이자·배당 금융소득의 규모를 바꾸며 경계 구간을 확인합니다.</p>
+   <div class="field"><label>연간 이자소득 (원)</label><input id="interest" type="number" value="8000000"></div>
+   <div class="field"><label>연간 배당·분배금 (원)</label><input id="dividend" type="number" value="10000000"></div>
+   <div class="field"><label>건강보험 유형</label><select id="taxHealth"><option>직장가입자</option><option selected>지역가입자</option><option>피부양자</option><option>잘 모르겠음</option></select></div>
+   <div class="field"><label>연령대</label><select id="taxAge"><option>40대</option><option>50대</option><option selected>60대</option><option>65세 이상</option></select></div>
+   <button class="btn primary" style="margin-top:18px" onclick="runTax()">분석 결과 보기</button>
+  </div>
+  <div class="card pad"><div class="eyebrow" style="color:var(--purple)">ANALYSIS PREVIEW</div><h2>금융소득 분석</h2><p class="muted">입력한 이자·배당소득 합계와 기준선까지의 차이를 표시합니다.</p>
+   <div class="stat card" style="margin:15px 0"><small>연간 금융소득 합계</small><strong id="finTotal">1,800만 원</strong><em id="finState">2,000만 원 기준 미만 · 단순 합계</em></div>
+   <table class="table"><tbody><tr><td>금융소득 기준선</td><td>2,000만 원</td></tr><tr><td>기준선까지 남은 금액</td><td id="finRemain">200만 원</td></tr><tr><td>건강보험 영향</td><td>추가 조건 확인 필요</td></tr><tr><td>종합소득세 영향</td><td>소득·공제 정보 필요</td></tr></tbody></table>
+   <div class="callout goldbox" style="margin-top:14px">금융소득 합계만으로 최종 세금이나 건강보험료를 확정할 수 없습니다. 금융소득의 과세 구분과 다른 소득, 가입자 유형 등을 함께 확인해야 합니다.</div>
+  </div>
+ </div>
+</section>
+
+<!-- SCENARIO -->
+<section class="page" id="page-scenario">
+ <div class="pagehead"><div><div class="eyebrow">SCENARIO LIBRARY</div><h1>시나리오</h1><p>다른 사람의 계산 사례를 가져와 내 자산과 조건에 맞게 바꾸고 비교하세요.</p></div><button class="btn primary" onclick="openTemplate()">+ 템플릿 만들기</button></div>
+ <div class="grid g4" style="margin-bottom:16px">
+  <div class="stat card"><small>공개 시나리오</small><strong>1,284</strong><em>예시 화면 데이터</em></div><div class="stat card"><small>내 시나리오</small><strong id="myCount">12</strong><em>저장·복사한 분석</em></div><div class="stat card"><small>내 템플릿</small><strong>4</strong><em>반복 계산 양식</em></div><div class="stat card"><small>비교 목록</small><strong id="compareCount">2</strong><em>현재 비교에 담긴 항목</em></div>
+ </div>
+ <div class="card pad">
+  <div class="toolbar"><div class="chips" id="scenarioTabs"><button class="chip on" onclick="scenarioTab('library',this)">시나리오 도서관</button><button class="chip" onclick="scenarioTab('mine',this)">내 시나리오</button><button class="chip" onclick="scenarioTab('compare',this)">시나리오 비교</button><button class="chip" onclick="scenarioTab('templates',this)">템플릿</button></div><input id="scenarioSearch" placeholder="시나리오 검색..." oninput="filterScenarios()"></div>
+  <div id="scenarioContent" class="grid g3"></div>
+ </div>
+ <div class="callout bluebox" style="margin-top:14px">시나리오는 작성자가 설정한 입력값과 사례이고, 템플릿은 반복해서 사용할 수 있는 입력 구조입니다. 복사 후에는 내 조건으로 다시 계산한 결과를 원본 결과와 구분해 표시합니다.</div>
+</section>
+
+<!-- MY PAGE -->
+<section class="page" id="page-mypage">
+ <div class="pagehead"><div><div class="eyebrow">MY IFONLYI</div><h1>내 정보</h1><p>나의 기본 조건과 저장한 분석, 관심 시나리오를 관리합니다.</p></div><div class="headnote">로그인 연동 전 화면 시안</div></div>
+ <div class="grid g2">
+  <div class="card pad"><div class="eyebrow">MY PROFILE</div><h2>나의 기본 정보</h2><p class="muted">홈에서 입력한 정보를 기준으로 표시합니다.</p>
+   <div class="field"><label>연령대</label><select><option>40대 후반</option><option>50대 초반</option><option selected>50대 후반</option><option>60대 초반</option><option>60대 중반 이상</option></select></div>
+   <div class="field"><label>현재 상황</label><select><option>직장인</option><option>자영업</option><option selected>은퇴 준비</option><option>은퇴</option></select></div>
+   <div class="field"><label>건강보험 유형</label><select><option selected>직장가입자</option><option>지역가입자</option><option>피부양자</option><option>잘 모르겠음</option></select></div>
+   <button class="btn primary" style="margin-top:16px" onclick="toast('프로필 저장 기능은 로그인·DB 연결 단계에서 적용됩니다.')">정보 저장</button>
+  </div>
+  <div class="card pad"><div class="eyebrow" style="color:var(--purple)">MY WORKSPACE</div><h2>나의 분석 관리</h2><p class="muted">저장한 결과와 시나리오를 이어서 작업합니다.</p>
+   <div class="grid" style="margin-top:15px">
+    <div class="tile card"><h3>저장한 분석</h3><p>최근 계산한 ETF 세후 비교, 은퇴 현금흐름 분석</p><button class="linkbtn" onclick="go('scenario');scenarioTab('mine')">저장 목록 보기 →</button></div>
+    <div class="tile card"><h3>관심 시나리오</h3><p>나중에 내 조건으로 복사할 공개 사례</p><button class="linkbtn" onclick="go('scenario')">관심 목록 보기 →</button></div>
+    <div class="tile card"><h3>내 템플릿</h3><p>자주 사용하는 계산 항목과 기본값 관리</p><button class="linkbtn" onclick="go('scenario');scenarioTab('templates')">템플릿 관리 →</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="card pad" style="margin-top:15px"><h2>계정 및 환경 설정</h2><div class="grid g3"><div><b style="font-size:11px">알림 설정</b><p class="muted">시나리오 댓글·업데이트 알림</p></div><div><b style="font-size:11px">공개 범위</b><p class="muted">내 시나리오별 공개·비공개 설정</p></div><div><b style="font-size:11px">데이터 관리</b><p class="muted">저장 데이터 내보내기 및 삭제</p></div></div></div>
+</section>
+ <footer class="footer"><span>© 2026 IFOnlyI · 내 상황에 맞는 금융 시뮬레이션</span><span>화면 시안용 예시 데이터이며 실제 세금·건보료 계산 결과가 아닙니다.</span></footer>
+</main>
+
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><div><div class="eyebrow">SCENARIO DETAIL</div><h2 id="modalTitle">시나리오 상세</h2></div><button class="x" onclick="closeModal()">닫기 ✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const pages={home:'홈',whatif:'만약에...',etf:'투자 세금 계산기',tax:'세금·건보료 분석',scenario:'시나리오',mypage:'내 정보'};
+function go(id){const nb=document.querySelector('.nav button[data-page="'+id+'"]');if(nb&&nb.dataset.url){location.href=nb.dataset.url;return}const routes={pf_list:'/local/portfolio?v=pflist',pf_accounts:'/local/portfolio?v=pfaccounts',pf_main:'/local/portfolio?v=portfolio',pf_acc:'/local/portfolio?v=accounts',pf_hold:'/local/portfolio?v=holdings',pf_assets:'/local/portfolio?v=assets',pf_tx:'/local/portfolio?v=transactions',pf_inc:'/local/portfolio?v=incomes',pf_alloc:'/local/portfolio?v=allocation',whatif:'/local/whatif',plan:'/local/plan',etftax:'/local/etf-tax',th_fin:'/local/tax-health?v=fin',th_hp:'/local/tax-health?v=hp',th_rev:'/local/tax-health?v=rev',tpl_lib:'/local/scenarios?v=lib',tpl_new:'/local/scenarios?v=new',tpl_my:'/local/scenarios?v=my',tpl_cmp:'/local/scenarios?v=cmp',my_profile:'/local/my?v=profile',my_analyses:'/local/my?v=analyses',my_tpl:'/local/scenarios?v=my',my_fav:'/local/my?v=fav',my_data:'/local/my?v=data',my_account:'/local/my?v=account',etf:'/calculator',tax:'/local/hidden',scenario:'/local/workspace'};if(routes[id]){location.href=routes[id];return}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='scenario')renderScenarios();window.scrollTo({top:0})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('.nav button.grp').forEach(b=>b.onclick=()=>{const d=b.nextElementSibling;d.style.display=d.style.display==='none'?'grid':'none'});if(location.hash==='#mypage')go('mypage');
+document.querySelectorAll('[data-choice]').forEach(group=>group.onclick=e=>{let b=e.target.closest('.chip');if(!b)return;if(group.dataset.multi){b.classList.toggle('on')}else{group.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on')}});
+function selectedText(key){let g=document.querySelector(`[data-choice="${key}"]`);return g?.querySelector('.chip.on')?.textContent||''}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR')}
+function money(n){return fmt(n/10000)+'만 원'}
+function runWhat(silent=false){let a=+document.getElementById('wAsset').value||0,c=+document.getElementById('wCost').value||0,p=+document.getElementById('wPension').value||0,g=Math.max(0,c-p),r=+document.getElementById('wRate').value||0,y=+document.getElementById('wYears').value;document.getElementById('wGap').textContent=money(g);document.getElementById('wDeplete').textContent=g? (a/(g*12)).toFixed(1)+'년':'인출 없음';document.getElementById('whatRows').innerHTML=`<tr><td>연간 생활비</td><td>${money(c*12)}</td></tr><tr><td>연간 연금수입</td><td>${money(p*12)}</td></tr><tr><td>연간 자산 인출액</td><td>${money(g*12)}</td></tr><tr><td>분석 기간</td><td>${y}년</td></tr><tr><td>투자수익률 가정</td><td>${r}%</td></tr>`;if(!silent)toast('입력한 가정으로 단순 결과를 갱신했습니다.')}
+function runEtf(silent=false){let p=+document.getElementById('etfPrincipal').value||0,years=parseInt(document.getElementById('etfPeriod').value)||1,ra=(+document.getElementById('etfRateA').value||0)/100,rb=(+document.getElementById('etfRateB').value||0)/100;document.getElementById('etfLabelA').textContent=(document.getElementById('etfA').value||'상품 A')+' · 평가액';document.getElementById('etfLabelB').textContent=(document.getElementById('etfB').value||'상품 B')+' · 평가액';document.getElementById('etfOutA').textContent=money(p*Math.pow(1+ra,years));document.getElementById('etfOutB').textContent=money(p*Math.pow(1+rb,years));if(!silent)toast('세금 차감 전 복리 예시를 갱신했습니다. 세후 계산은 상품 분류 확인이 필요합니다.')}
+function runTax(silent=false){let sum=(+document.getElementById('interest').value||0)+(+document.getElementById('dividend').value||0),rem=2e7-sum;document.getElementById('finTotal').textContent=money(sum);document.getElementById('finRemain').textContent=rem>=0?money(rem):'초과 '+money(-rem);document.getElementById('finState').textContent=rem>=0?'2,000만 원 기준 미만 · 단순 합계':'2,000만 원 기준 초과 · 단순 합계';if(!silent)toast('금융소득 합계를 갱신했습니다. 최종 과세 판정은 추가 확인이 필요합니다.')}
+let whatMode='retire';function whatTab(mode,el){whatMode=mode;let data={retire:['은퇴 후 월급 시뮬레이터','연금과 금융자산 인출액을 조합해 월 생활비 충당 구조를 살펴봅니다.'],expense:['생활비 변화 시뮬레이터','생활비를 바꾸었을 때 금융자산에서 필요한 인출액을 비교합니다.'],return:['투자수익 변화 시뮬레이터','수익률 가정을 바꾸어 장기 자산 변화의 차이를 살펴봅니다.']}[mode];document.getElementById('whatTitle').textContent=data[0];document.getElementById('whatDesc').textContent=data[1];if(mode==='expense')document.getElementById('wCost').value=3500000;if(mode==='return')document.getElementById('wRate').value=5;runWhat()}
+function taxTab(mode,el){let data={threshold:['금융소득 2,000만 원 경계선','이자·배당 금융소득의 규모를 바꾸며 기준선까지의 차이를 확인합니다.'],health:['건강보험료 변화','가입 유형과 소득 정보를 기준으로 보험료에 영향을 주는 항목을 확인합니다.'],reverse:['세금·건보료 역산','목표 조건과 입력 범위를 바탕으로 가능한 조합을 비교하는 분석입니다.']}[mode];document.getElementById('taxTitle').textContent=data[0];document.getElementById('taxDesc').textContent=data[1];if(mode!=='threshold')toast('현재는 화면 구조 시안입니다. 해당 분석 입력 항목은 상세 설계 후 확정합니다.')}
+const scenarios=[
+ {id:1,tag:'은퇴 준비',title:'55세 은퇴 후 월 300만 원 생활하기',desc:'연금과 금융자산 인출을 함께 고려한 은퇴 현금흐름 사례',views:'1,284',kind:'시나리오',asset:'4억 원',cost:'월 300만 원',pension:'월 100만 원'},
+ {id:2,tag:'ETF 세금',title:'국내 ETF와 해외 ETF 세후 비교',desc:'같은 투자금액과 기간을 가정해 세금 항목을 비교하는 사례',views:'967',kind:'시나리오',asset:'1억 원',cost:'투자기간 5년',pension:'해당 없음'},
+ {id:3,tag:'건강보험',title:'직장가입자에서 지역가입자로 바뀐다면?',desc:'은퇴 전후 소득과 보험 유형 변화에 따른 부담 비교',views:'742',kind:'시나리오',asset:'3억 원',cost:'월 생활비 250만 원',pension:'월 120만 원'},
+ {id:4,tag:'금융소득',title:'금융소득 2,000만 원 전후 비교',desc:'이자·배당소득 조합을 바꾸어 과세 영향을 확인하는 사례',views:'623',kind:'시나리오',asset:'2억 원',cost:'연 금융소득 비교',pension:'해당 없음'},
+ {id:5,tag:'연금 설계',title:'연금 수령액과 금융자산 인출 조합',desc:'연금 수령액에 따라 자산 인출 규모가 어떻게 달라지는지 비교',views:'518',kind:'시나리오',asset:'5억 원',cost:'월 350만 원',pension:'월 150만 원'},
+ {id:6,tag:'절세 비교',title:'계좌 유형에 따른 ETF 세금 차이',desc:'일반계좌와 절세계좌의 과세 항목을 비교하는 사례',views:'406',kind:'템플릿',asset:'투자금 직접 입력',cost:'기간 직접 입력',pension:'계좌 유형 선택'}
+];
+let scenarioMode='library',compareSet=[1,2],myScenarios=[];
+function scenarioTab(mode,el){scenarioMode=mode;document.querySelectorAll('#scenarioTabs .chip').forEach(b=>b.classList.toggle('on',b.textContent.includes(({library:'시나리오 도서관',mine:'내 시나리오',compare:'시나리오 비교',templates:'템플릿'})[mode])));renderScenarios()}
+function filterScenarios(){renderScenarios()}
+function renderScenarios(){let box=document.getElementById('scenarioContent'),q=(document.getElementById('scenarioSearch').value||'').toLowerCase();if(scenarioMode==='compare'){let list=scenarios.filter(s=>compareSet.includes(s.id));box.innerHTML=`<div class="callout bluebox" style="grid-column:1/-1">선택한 시나리오를 같은 항목으로 나란히 비교합니다. 실제 계산 결과는 각 시나리오의 조건을 동일한 계산 규칙으로 다시 계산한 뒤 표시해야 합니다.</div><div class="card pad" style="grid-column:1/-1;overflow:auto"><table class="table"><thead><tr><th>비교 항목</th>${list.map(s=>`<th>${s.title}</th>`).join('')}</tr></thead><tbody><tr><td>금융자산</td>${list.map(s=>`<td>${s.asset}</td>`).join('')}</tr><tr><td>생활비·분석조건</td>${list.map(s=>`<td>${s.cost}</td>`).join('')}</tr><tr><td>연금</td>${list.map(s=>`<td>${s.pension}</td>`).join('')}</tr><tr><td>계산 결과</td>${list.map(s=>`<td>조건 재계산 필요</td>`).join('')}</tr></tbody></table></div><div style="grid-column:1/-1" class="btnrow"><button class="btn outline" onclick="scenarioTab('library')">도서관에서 더 추가하기</button><button class="btn primary" onclick="toast('비교 결과 저장 기능은 DB 연결 단계에서 적용됩니다.')">비교 결과 저장</button></div>`;return}
+ let list=scenarioMode==='mine'?myScenarios:scenarioMode==='templates'?scenarios.filter(s=>s.kind==='템플릿'):[...scenarios];list=list.filter(s=>(s.title+s.desc+s.tag).toLowerCase().includes(q));if(!list.length){box.innerHTML='<div class="callout" style="grid-column:1/-1">표시할 항목이 없습니다. 도서관에서 시나리오를 복사하거나 템플릿을 만들어 보세요.</div>';return}
+ box.innerHTML=list.map(s=>`<article class="card tile"><span class="tag">${s.tag}</span><h3>${s.title}</h3><p>${s.desc}</p><div class="tilefoot"><span>${s.kind} · 조회 ${s.views||'나만 보기'}</span><div class="btnrow"><button class="linkbtn" onclick="detailScenario(${s.id})">상세 보기</button><button class="linkbtn" onclick="copyScenario(${s.id})">복사 ↗</button></div></div>${scenarioMode==='library'?`<div style="margin-top:9px"><button class="chip ${compareSet.includes(s.id)?'on':''}" onclick="toggleCompare(${s.id})">${compareSet.includes(s.id)?'비교에 담김':'비교에 담기'}</button></div>`:''}</article>`).join('')}
+function detailScenario(id){let s=scenarios.find(x=>x.id===id)||myScenarios.find(x=>x.id===id);if(!s)return;document.getElementById('modalTitle').textContent=s.title;document.getElementById('modalBody').innerHTML=`<p class="muted">${s.desc}</p><table class="table"><tbody><tr><td>분류</td><td>${s.tag}</td></tr><tr><td>금융자산·기준</td><td>${s.asset}</td></tr><tr><td>생활비·분석조건</td><td>${s.cost}</td></tr><tr><td>연금</td><td>${s.pension}</td></tr><tr><td>계산 결과</td><td>내 조건으로 복사 후 다시 계산</td></tr></tbody></table><div class="callout bluebox" style="margin-top:13px">원본 작성자의 조건과 결과를 확인한 뒤, 내 조건으로 복사하여 별도 계산할 수 있습니다.</div><div class="btnrow" style="margin-top:16px"><button class="btn primary" onclick="copyScenario(${s.id});closeModal()">내 조건으로 복사</button><button class="btn soft" onclick="toggleCompare(${s.id});closeModal()">비교 목록에 담기</button></div>`;document.getElementById('modalback').classList.add('show')}
+function closeModal(){document.getElementById('modalback').classList.remove('show')}
+function copyScenario(id){let s=scenarios.find(x=>x.id===id)||myScenarios.find(x=>x.id===id);if(!s)return;let c={...s,id:Date.now(),title:s.title+' (내 복사본)',kind:'내 시나리오',views:'나만 보기'};myScenarios.unshift(c);document.getElementById('myCount').textContent=12+myScenarios.length;toast('시나리오를 내 작업공간에 복사했습니다. 예시 화면 상태이며 실제 저장은 로그인·DB 연결 후 가능합니다.');}
+function toggleCompare(id){if(compareSet.includes(id))compareSet=compareSet.filter(x=>x!==id);else if(compareSet.length<3)compareSet.push(id);else{toast('비교는 최대 3개까지 선택할 수 있습니다.');return}document.getElementById('compareCount').textContent=compareSet.length;renderScenarios()}
+function openTemplate(){document.getElementById('modalTitle').textContent='새 템플릿 만들기';document.getElementById('modalBody').innerHTML=`<p class="muted">반복해서 사용할 계산 양식의 목적과 입력 항목을 정합니다.</p><div class="field"><label>템플릿 이름</label><input id="tplName" placeholder="예: 은퇴 후 생활비 비교"></div><div class="field"><label>분석 분야</label><select id="tplCat"><option>은퇴 생활비</option><option>ETF 세후 비교</option><option>금융소득·세금</option><option>건강보험료</option><option>세금·건보료 역산</option></select></div><div class="field"><label>템플릿 설명</label><input id="tplDesc" placeholder="어떤 조건을 반복해서 비교할까요?"></div><div class="field"><label>기본 입력 항목</label><div class="chips"><span class="chip on">금융자산</span><span class="chip on">월 생활비</span><span class="chip">연금</span><span class="chip">건강보험 유형</span><span class="chip">투자수익률</span><span class="chip">계좌 유형</span></div></div><div class="btnrow" style="margin-top:17px"><button class="btn primary" onclick="saveTemplate()">템플릿 만들기</button><button class="btn soft" onclick="closeModal()">취소</button></div>`;document.getElementById('modalback').classList.add('show')}
+function saveTemplate(){let n=document.getElementById('tplName').value.trim();if(!n){toast('템플릿 이름을 입력해 주세요.');return}let s={id:Date.now(),tag:'내 템플릿',title:n,desc:document.getElementById('tplDesc').value||'내가 설정한 반복 계산 양식',views:'나만 보기',kind:'템플릿',asset:'입력 항목 설정',cost:'반복 사용',pension:'선택 항목'};scenarios.push(s);closeModal();scenarioMode='templates';renderScenarios();toast('템플릿 시안을 추가했습니다. 실제 저장은 DB 연결 단계에서 적용됩니다.')}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>e.classList.remove('show'),2800)}
+runWhat(true);runEtf(true);runTax(true);renderScenarios();
+</script>
+<script src="/static/dash/dashboard/static/lightweight-charts-5.2.0.standalone.production.js?v=5.2.0"></script>
+<script>
+(function(){
+ 'use strict';
+ const root=document.getElementById('page-home');
+ if(!root || root.dataset.chartReady==='1') return;
+ root.dataset.chartReady='1';
+ const host=root.querySelector('#investmentChart');
+ const readout=root.querySelector('#chartHoverReadout');
+ const status=root.querySelector('#investmentDataStatus');
+ const legend=root.querySelector('#investmentLegend');
+ const cardsHost=root.querySelector('#investmentMiniList'); // 메인 차트와 같은 데이터의 투자별 미니차트 4개
+ const L=window.LightweightCharts;
+ const palette=[
+  {line:'#287fc4',bg:'#f6efe3'},
+  {line:'#df824e',bg:'#fff0e5'},
+  {line:'#26977d',bg:'#e5f3ed'},
+  {line:'#8c69c8',bg:'#f0eafb'},
+  {line:'#b28a45',bg:'#f7f0df'},
+  {line:'#5d8c91',bg:'#e7f1f1'}
+ ];
+ const pad=n=>String(n).padStart(2,'0');
+ const dateStr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const today=dateStr(new Date());
+ const shiftDate=(str,months)=>{const d=new Date(str+'T12:00:00');d.setMonth(d.getMonth()+months);return dateStr(d);};
+ const shiftDays=(str,days)=>{const d=new Date(str+'T12:00:00');d.setDate(d.getDate()+days);return dateStr(d);};
+ let historyStart=shiftDate(today,-3), futureEnd=shiftDate(today,1), futureMark=shiftDays(today,14);
+ const pctText=n=>(n>=0?'+':'')+n.toFixed(1)+'%';
+ const indexText=v=>v.toFixed(1);
+ const setStatus=t=>{if(status)status.textContent=t;};
+ if(!host || !L){setStatus('차트 라이브러리를 불러오지 못했습니다.');return;}
+
+ function showEmpty(message){
+  // 계좌 요약은 차트 데이터 상태와 독립적으로 유지한다.
+  if(legend)legend.innerHTML='';
+  const empty=document.createElement('div');empty.className='investment-empty-state';empty.textContent=message;host.replaceChildren(empty);
+  if(readout)readout.textContent='';
+ }
+ function createCard(s){
+  const card=document.createElement('button');
+  card.type='button';card.className='mini-investment-card';card.dataset.investment=String(s.id);
+  card.style.background=s.bg;card.style.borderColor=s.color+'44';card.style.color=s.color;
+  card.innerHTML='<span class="mini-card-top"><span class="mini-name"><i class="legend-swatch"></i></span><span class="mini-return"></span></span><strong class="mini-current">—</strong><span class="mini-caption"></span><span class="mini-sparkline" id="miniChart-'+String(s.id)+'"></span>';
+  card.querySelector('.mini-name').append(document.createTextNode(s.name));
+  card.querySelector('.legend-swatch').style.background=s.color;
+  return card;
+ }
+ let period='all',lastData=null,prevView=null,curSel='all',initPick=false;
+ function render(data){
+  lastData=data;
+  if(prevView){try{prevView.ros.forEach(o=>o.disconnect());}catch(_){}try{prevView.minis.forEach(m=>m.remove());}catch(_){}try{prevView.chart.remove();}catch(_){}prevView=null;}
+  const cutStr=period==='all'?null:(String(period)[0]==='d'?shiftDays(today,-Number(String(period).slice(1))):shiftDate(today,-Number(period)));
+  const raw=(data&&Array.isArray(data.series)?data.series:[]).filter(s=>Array.isArray(s.points)&&s.points.length).slice(0,4); // 포트폴리오가 4개를 넘으면 앞의 4개만 메인(큰 그래프·범례·작은 그래프)에 표시
+  const series=[];
+  raw.forEach((s,i)=>{
+   const points=s.points.map(p=>({date:String(p.date||'').slice(0,10),value:Number.isFinite(Number(p.total_return))?100+Number(p.total_return):(Number(p.domestic_value||0)+Number(p.overseas_value||0)),amt:Number.isFinite(Number(p.total_value))&&Number(p.total_value)>0?Number(p.total_value):(Number(p.overseas_value||0)>0?NaN:Number(p.domestic_value||0))})).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&Number.isFinite(p.value)&&p.value>0).sort((a,b)=>a.date.localeCompare(b.date));
+   if(!points.length)return;
+   const startDate=(s.start_date&&/^\d{4}-\d{2}-\d{2}$/.test(s.start_date))?s.start_date:points[0].date;
+   const baseDate=cutStr&&cutStr>startDate?cutStr:startDate; // 기간을 고르면 그 기간의 첫날(시작일이 더 늦으면 시작일)을 0%로 맞춘다
+   let anchor=points.find(p=>p.date>=baseDate)||points[points.length-1];
+   if(!(anchor.value>0))return;
+   const shown=points; // 기간을 골라도 시작 앞쪽 구간을 남긴다(아래에서 historyStart 로 자른다)
+   if(!shown.length)return;
+   const values=shown.map(p=>({time:p.date,value:100*p.value/anchor.value})); // 시작 시점(anchor)을 항상 0%로 맞춘다: 기간·포트폴리오와 상관없이 모든 선이 0%에서 시작
+   const amtBy=new Map(shown.map(p=>[p.date,p.amt]));
+   const anchorDate=anchor.date;
+   const color=palette[i%palette.length];
+   series.push({id:String(s.id),name:String(s.name||('포트폴리오 '+s.id)),startDate,anchorDate,values,amtBy,color:color.line,bg:color.bg});
+  });
+  if(!series.length){setStatus('연결된 포트폴리오의 수집 시세 데이터가 없습니다.');showEmpty('표시할 포트폴리오 시세 데이터가 없습니다. 기존 포트폴리오와 수집된 일봉 데이터를 확인해 주세요.');return;}
+  // 가장 이른 기록 시작점보다 3개월 앞에서 시작해 시작 전 추정 히스토리를 보여준다.
+  // 1년 이상 오래된 기록도 임의로 잘라내지 않고 시작점 이전 3개월부터 표시한다.
+  const earliestStart=series.map(s=>s.anchorDate).sort()[0];
+  futureEnd=shiftDate(today,1);
+  // V2: 시작일이 그래프 가로 정가운데에 오도록, 시작일 앞쪽 구간을 시작일~오른쪽 끝과 같은 길이로 잡는다.
+  {const spanDays=Math.max(30,Math.round((new Date(futureEnd+'T12:00:00')-new Date(earliestStart+'T12:00:00'))/86400000));historyStart=shiftDays(earliestStart,-spanDays);
+  if(period==='all'){const mn=series.flatMap(s=>s.values.map(p=>p.time)).sort()[0],lim=shiftDate(today,-60);historyStart=mn&&mn>lim?mn:lim;}} // 전체: 가진 일봉 전부(최대 5년)를 보여 준다
+  series.forEach(s=>{s.values=s.values.filter(p=>p.time>=historyStart);});
+  futureMark=shiftDays(today,14);
+  setStatus('기존 포트폴리오 · 수집된 일봉 데이터');
+  legend.innerHTML='';
+  const all=document.createElement('button');all.type='button';all.className='legend-item active';all.dataset.investment='all';all.innerHTML='<i class="legend-swatch all-swatch"></i>전체 보기';legend.append(all);
+  series.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='legend-item';b.dataset.investment=s.id;b.innerHTML='<i class="legend-swatch"></i>';b.querySelector('i').style.background=s.color;{const lv=s.values[s.values.length-1].value-100;b.append(document.createTextNode(s.name));}legend.append(b);});
+  // 아래에는 첫 4개 포트폴리오의 개별 미니차트를 표시한다.
+  const cardsById=new Map();
+  if(cardsHost){cardsHost.replaceChildren();cardsHost.hidden=false;series.slice(0,4).forEach((s,i)=>{const card=createCard(s);card.classList.add(['actual-card','v1-card','v2-card','v3-card'][i]);card.addEventListener('click',()=>select(s.id));cardsHost.append(card);cardsById.set(s.id,card);});}
+
+  host.replaceChildren(); // 저장본으로 먼저 그린 뒤 새 데이터로 다시 그릴 때 이전 차트를 지운다
+  const chart=L.createChart(host,{
+   width:Math.max(320,host.clientWidth||900),height:Math.max(160,host.clientHeight||300),
+   layout:{background:{type:L.ColorType.Solid,color:'rgba(0,0,0,0)'},textColor:'#52657b',fontFamily:'Inter, Noto Sans KR, sans-serif',fontSize:12,attributionLogo:false},
+   grid:{vertLines:{color:'#dfe8f1'},horzLines:{color:'#dfe8f1'}},
+   rightPriceScale:{visible:true,borderColor:'#cbd8e5',scaleMargins:{top:.02,bottom:.02},entireTextOnly:true},leftPriceScale:{visible:true,borderColor:'#cbd8e5',scaleMargins:{top:.02,bottom:.02},entireTextOnly:true},
+   timeScale:{borderColor:'#cbd8e5',timeVisible:false,secondsVisible:false,rightOffset:0,barSpacing:12,minBarSpacing:0.05},
+   crosshair:{mode:L.CrosshairMode.Normal,vertLine:{color:'#71869d',width:1,style:L.LineStyle.Solid,labelBackgroundColor:'#526b85'},horzLine:{color:'#71869d',width:1,style:L.LineStyle.Solid,labelBackgroundColor:'#526b85'}},
+   localization:{locale:'ko-KR'},
+   handleScroll:{mouseWheel:true,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},
+   handleScale:{axisPressedMouseMove:false,mouseWheel:true,pinch:true}
+  });
+  const lastPts=[]; // 각 선의 끝 값(오른쪽 끝 표시 위치): 눈금 글자가 이 표시와 겹치면 눈금 글자만 비운다
+  const pctFmt={type:'custom',formatter:v=>{if(Math.abs(v-100)<1e-9)return pctText(0);for(let i=0;i<lastPts.length;i++){if(Math.abs(v-lastPts[i])<1e-6)return pctText(v-100);}let span=40;try{if(mainRange.max>mainRange.min)span=mainRange.max-mainRange.min;}catch(e){}for(let i=0;i<lastPts.length;i++){if(Math.abs(v-lastPts[i])<span*0.06)return '';}return pctText(v-100);},minMove:0.01}; // 오른쪽 축: 수익률(%) — 차트 전체 포맷터는 왼쪽 금액 축까지 덮어써서 시리즈별로 둔다
+  const mainMap={}, miniCharts=[], viewROs=[];
+  const futureWhitespaces=[{time:today},{time:futureMark},{time:futureEnd}];
+  // 세로축을 0%(=100) 기준 좌우 대칭으로 잡아 0% 선이 그래프 가운데에 오게 한다.
+  const symRange=vals=>{let m=0;vals.forEach(v=>{if(Number.isFinite(v))m=Math.max(m,Math.abs(v-100));});const X=Math.max(10,Math.ceil(m*1.1/10)*10);return {min:100-X,max:100+X};}; // 0%(=100)가 세로 정가운데가 되도록 위아래 같은 폭
+  const mainRange=symRange(series.flatMap(s=>s.values.filter(p=>p.time>=historyStart).map(p=>p.value))); // 화면에 보이는 구간(시작 앞 구간 = 시작~오른쪽 끝 길이)만으로 범위를 잡는다
+  const symScale=orig=>{const r=orig();if(r&&r.priceRange){r.priceRange.minValue=mainRange.min;r.priceRange.maxValue=mainRange.max;}return r;};
+  // 왼쪽 세로축: 시작 금액 1억을 기준(0%)으로 위는 +, 아래는 −로 금액을 보여 준다(오른쪽 축 %와 같은 눈금).
+  const amtText=v=>{const w=v*1e6;if(w>=1e8)return String(+(w/1e8).toFixed(2))+'억';const m=Math.round(w/1e4);return m%1000===0?(m/1000)+'천만':m.toLocaleString('ko-KR')+'만';};
+  {const lg=chart.addSeries(L.LineSeries,{priceScaleId:'left',autoscaleInfoProvider:symScale,color:'rgba(0,0,0,0)',lineVisible:false,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,priceFormat:{type:'custom',formatter:amtText,minMove:0.01}});lg.setData([{time:historyStart,value:100},{time:today,value:100}]);}
+  series.forEach(s=>{
+   const pastData=s.values.filter(p=>p.time<=s.anchorDate);
+   const trackedData=s.values.filter(p=>p.time>=s.anchorDate);
+   const past=chart.addSeries(L.LineSeries,{priceFormat:pctFmt,autoscaleInfoProvider:symScale,color:s.color,lineWidth:1,lineStyle:L.LineStyle.Solid,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+   past.setData([...pastData,...futureWhitespaces.filter(p=>p.time>pastData[pastData.length-1].time)]);
+   const recorded=chart.addSeries(L.LineSeries,{priceFormat:pctFmt,autoscaleInfoProvider:symScale,color:s.color,lineWidth:2,lineStyle:L.LineStyle.Solid,priceLineVisible:false,lastValueVisible:true,title:s.name,crosshairMarkerVisible:true,crosshairMarkerRadius:4});
+   recorded.setData([...trackedData,...futureWhitespaces.filter(p=>p.time>trackedData[trackedData.length-1].time)]);lastPts.push(trackedData[trackedData.length-1].value);
+   if(mainMap && Object.keys(mainMap).length===0)recorded.createPriceLine({price:100,color:'#60758b',lineWidth:1,lineStyle:L.LineStyle.Solid,axisLabelVisible:true,title:'0%'});
+   mainMap[s.id]={past,recorded};
+   if(L.createSeriesMarkers)L.createSeriesMarkers(recorded,[{time:s.anchorDate,position:'inBar',color:s.color,shape:'circle'}]);
+
+   const card=cardsById.get(s.id)||null;
+   const miniHost=card&&card.querySelector('.mini-sparkline');
+   if(miniHost){
+    miniHost.innerHTML='<div class="mini-chart-canvas"></div><i class="mini-today-line"></i><b class="mini-future-mark">…</b>';
+    const miniCanvas=miniHost.querySelector('.mini-chart-canvas');
+    const mini=L.createChart(miniCanvas,{width:Math.max(180,miniHost.clientWidth||260),height:Math.max(125,miniCanvas.clientHeight||125),layout:{background:{type:L.ColorType.Solid,color:s.bg},textColor:'#61748a',fontSize:9,attributionLogo:false},grid:{vertLines:{color:'rgba(95,120,145,.10)'},horzLines:{color:'rgba(95,120,145,.10)'}},rightPriceScale:{visible:true,borderColor:'rgba(70,91,115,.35)',scaleMargins:{top:.2,bottom:.2},minimumWidth:48},leftPriceScale:{visible:false},timeScale:{visible:true,borderColor:'rgba(70,91,115,.35)',timeVisible:false,secondsVisible:false,rightOffset:0,barSpacing:5,minBarSpacing:1},localization:{locale:'ko-KR',priceFormatter:v=>pctText(v-100)},crosshair:{mode:L.CrosshairMode.Normal,vertLine:{color:'rgba(65,85,108,.55)',width:1},horzLine:{color:'rgba(65,85,108,.55)',width:1}},handleScroll:false,handleScale:false});
+    const sr=symRange(s.values.filter(p=>p.time>=historyStart).map(p=>p.value)),symMini=orig=>{const r=orig();if(r&&r.priceRange){r.priceRange.minValue=sr.min;r.priceRange.maxValue=sr.max;}return r;};const mp=mini.addSeries(L.LineSeries,{autoscaleInfoProvider:symMini,color:s.color,lineWidth:1.8,lineStyle:L.LineStyle.Dashed,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});mp.setData([...pastData,...futureWhitespaces.filter(p=>p.time>pastData[pastData.length-1].time)]);
+    const mr=mini.addSeries(L.LineSeries,{autoscaleInfoProvider:symMini,color:s.color,lineWidth:2.5,lineStyle:L.LineStyle.Solid,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});mr.setData([...trackedData,...futureWhitespaces.filter(p=>p.time>trackedData[trackedData.length-1].time)]);
+    mr.createPriceLine({price:100,color:'rgba(65,82,102,.72)',lineWidth:1,lineStyle:L.LineStyle.Solid,axisLabelVisible:true,title:'0%'});
+    if(L.createSeriesMarkers)L.createSeriesMarkers(mr,[{time:s.anchorDate,position:'inBar',color:s.color,shape:'circle',text:''}]);
+    const miniAxisGuide=mini.addSeries(L.LineSeries,{color:'rgba(0,0,0,0)',lineVisible:false,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});miniAxisGuide.setData([{time:today},{time:futureMark},{time:futureEnd}]);
+    mini.timeScale().setVisibleRange({from:historyStart,to:futureEnd});
+    const todayGuide=miniHost.querySelector('.mini-today-line'),futureGuide=miniHost.querySelector('.mini-future-mark');
+    const place=()=>{const tx=mini.timeScale().timeToCoordinate(today),fx=mini.timeScale().timeToCoordinate(futureMark);if(tx!==null){todayGuide.style.display='block';todayGuide.style.left=Math.round(tx)+'px';}else todayGuide.style.display='none';if(fx!==null){futureGuide.style.display='block';futureGuide.style.left=Math.round(fx)+'px';}else futureGuide.style.display='none';};
+    place();mini.timeScale().subscribeVisibleTimeRangeChange(place);miniCharts.push({mini,canvas:miniCanvas,host:miniHost,place});
+    const latest=s.values[s.values.length-1],ret=latest.value-100;
+    card.querySelector('.mini-return').textContent=pctText(ret);card.querySelector('.mini-return').className='mini-return '+(ret>=0?'positive':'negative');
+    {const la=s.amtBy.get(latest.time);card.dataset.amt=Number.isFinite(la)&&la>0?String(la):'';card.querySelector('.mini-current').textContent=Number.isFinite(la)&&la>0?fmtAmt(la):'';}
+    card.querySelector('.mini-caption').textContent='시작 '+s.anchorDate.slice(0,7).replace('-','.');
+   }
+  });
+  const dateAxisGuide=chart.addSeries(L.LineSeries,{color:'rgba(0,0,0,0)',lineVisible:false,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+  // 시간축은 '점 순서'로 칸을 나누므로, 시작일 왼쪽 점 수 = 오른쪽 점 수가 되도록 빈 점을 왼쪽에 채워 시작일을 가로 정가운데에 둔다(전체 기간일 때).
+  let centerFrom=null,centerTo=null,centerIdx=-1,centerN=0,allFirst=0,allToday=-1;
+  {const tset=new Set();series.forEach(s=>s.values.forEach(p=>tset.add(p.time)));[today,futureMark,futureEnd].forEach(t=>tset.add(t));
+   const times=[...tset].sort();
+   const R=times.filter(t=>t>earliestStart).length,Lc=times.filter(t=>t<earliestStart).length;
+   const pads=[],rpads=[];
+   if(period==='d1'||period==='d7'){ // 1일·1주일: 오늘이 가로 정가운데(왼쪽 점 수 = 오른쪽 점 수)
+    const Lt=times.filter(t=>t<today).length,Rt=times.filter(t=>t>today).length;
+    if(Rt>Lt){let d=times[0];for(let k=0;k<Rt-Lt;k++){d=shiftDays(d,-1);pads.push(d);}pads.reverse();centerFrom=pads[0];}
+    else{centerFrom=times[0];let d=futureMark;for(let k=0;k<Lt-Rt;k++){d=shiftDays(d,1);rpads.push(d);}if(rpads.length)centerTo=rpads[rpads.length-1];}
+   }
+   else if(period==='all'){for(let k=25;k>=1;k--)pads.push(shiftDays(times[0],-k));} // 전체: 맨 왼쪽 날짜 글자(2021년)가 잘리지 않게 앞에 빈 날짜를 붙인다
+   else {
+    if(R>Lc){let d=times[0];for(let k=0;k<R-Lc;k++){d=shiftDays(d,-1);pads.push(d);}pads.reverse();centerFrom=pads[0];}
+    else{centerFrom=times[Lc-R]||times[0];}
+   }
+   dateAxisGuide.setData([...pads.map(t=>({time:t})),{time:today},{time:futureEnd},{time:futureMark},...rpads.map(t=>({time:t}))]);const allT=[...new Set([...pads,...times,...rpads,today,futureMark,futureEnd])].sort();centerN=allT.length;centerIdx=allT.indexOf(earliestStart);allFirst=0;allToday=allT.indexOf(today);}
+  const wrap=host.parentElement;let tip=wrap.querySelector('.chart-tip');if(!tip){tip=document.createElement('div');tip.className='chart-tip';tip.hidden=true;wrap.append(tip);}
+  const keyOf=tm=>typeof tm==='string'?tm:(tm&&tm.year?tm.year+'-'+pad(tm.month)+'-'+pad(tm.day):'');
+  chart.subscribeCrosshairMove(param=>{
+   if(!param||!param.time||!param.point||!param.seriesData){tip.hidden=true;if(readout)readout.textContent='';return;}
+   const t=keyOf(param.time),rows=[];
+   series.forEach(s=>{const item=param.seriesData.get(mainMap[s.id].past)||param.seriesData.get(mainMap[s.id].recorded);if(item&&typeof item.value==='number'){let am=s.amtBy.get(t);rows.push({s,pct:item.value-100,am:Number.isFinite(am)&&am>0?am:null});}});
+   if(!rows.length){tip.hidden=true;return;}
+   if(readout)readout.textContent=[t,...rows.map(r=>r.s.name+' '+pctText(r.pct)+(r.am?' · '+fmtAmt(r.am):''))].join('　│　');
+   tip.replaceChildren();
+   const h=document.createElement('div');h.className='tip-date';h.textContent=t;tip.append(h);
+   rows.forEach(r=>{const row=document.createElement('div');row.className='tip-row'+(curSel!=='all'&&curSel!==r.s.id?' dim':'');const sw=document.createElement('i');sw.style.background=r.s.color;const nm=document.createElement('span');nm.textContent=r.s.name;const pc=document.createElement('b');pc.textContent=pctText(r.pct);pc.className=r.pct>=0?'pos':'neg';const am=document.createElement('em');am.textContent=r.am?fmtAmt(r.am):'';row.append(sw,nm,pc,am);tip.append(row);});
+   tip.hidden=false;
+   const w=tip.offsetWidth,hh=tip.offsetHeight,cw=wrap.clientWidth,ch=wrap.clientHeight;
+   let x=param.point.x+16,y=param.point.y+14;if(x+w>cw-4)x=param.point.x-w-16;if(y+hh>ch-4)y=Math.max(4,ch-hh-4);
+   tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,y)+'px';
+  });
+  // 그래프 위 선을 직접 눌러도 그 포트폴리오가 강조되도록(가장 가까운 선 선택, 빈 곳을 누르면 전체 보기)
+  chart.subscribeClick(param=>{
+   if(!param||!param.point||!param.time){return;}
+   const t=keyOf(param.time);let best=null,bd=1e9;
+   series.forEach(s=>{const item=param.seriesData.get(mainMap[s.id].past)||param.seriesData.get(mainMap[s.id].recorded);if(!item||typeof item.value!=='number')return;const ser=param.seriesData.has(mainMap[s.id].past)?mainMap[s.id].past:mainMap[s.id].recorded;const y=ser.priceToCoordinate(item.value);if(y==null)return;const d=Math.abs(y-param.point.y);if(d<bd){bd=d;best=s;}});
+   if(best&&bd<=14)select(best.id);else select('all');
+  });
+  function select(id){if(id!=='all'&&id===curSel)id='all';curSel=id;applyTheme(id!=='all'?id:statusId);if(id!=='all'&&Array.isArray(hsList)&&hsList.some(p=>String(p.id)===id)){const hsel=document.getElementById('hsSel');if(hsel)hsel.value=id;loadStatus(hsList,Number(id)).catch(()=>{});}legend.querySelectorAll('.legend-item').forEach(b=>b.classList.toggle('active',b.dataset.investment===id));if(cardsHost)cardsHost.querySelectorAll('.mini-investment-card').forEach(c=>{c.classList.toggle('active',c.dataset.investment===id);c.style.opacity=(id==='all'||c.dataset.investment===id)?'1':'.45';});series.forEach(s=>{const chosen=id==='all'||id===s.id,col=chosen?s.color:s.color+'40';mainMap[s.id].past.applyOptions({color:col,lineWidth:1});mainMap[s.id].recorded.applyOptions({color:col,lineWidth:chosen?2:1,lastValueVisible:chosen,title:chosen?s.name:''});});}
+  prevView={chart,minis:miniCharts.map(m=>m.mini),ros:viewROs};
+  window.__pickReal=function(){if(initPick||!series.length||!Array.isArray(hsList)||!hsList.length)return;initPick=true;const real=hsList.find(p=>p.is_real);const f=(real&&series.find(x=>x.id===String(real.id)))||series[0];curSel='all';select(f.id);};
+  select(curSel);
+  lastSeries=series;updateHero(series);applyTheme(curSel!=='all'?curSel:statusId);window.__pickReal();
+  legend.onclick=e=>{const b=e.target.closest('[data-investment]');if(b)select(b.dataset.investment);};
+
+  const startLine=root.querySelector('.chart-start-overlay'),todayLine=root.querySelector('.chart-today-overlay'),futureDots=root.querySelector('.chart-future-overlay');
+  function positionGuides(){const lw=(chart.priceScale('left').width&&chart.priceScale('left').width())||0,scale=chart.timeScale(),sx=scale.timeToCoordinate(earliestStart),tx=scale.timeToCoordinate(today),fx=scale.timeToCoordinate(futureMark);if(sx!==null){startLine.style.display='block';startLine.style.left=Math.max(16,Math.round(sx)+lw)+'px';}else startLine.style.display='none';if(tx!==null){todayLine.style.display='block';todayLine.style.left=Math.round(tx+lw)+'px';}else todayLine.style.display='none';if(fx!==null){futureDots.style.display='block';futureDots.style.left=Math.round(fx+lw)+'px';futureDots.style.right='auto';}else futureDots.style.display='none';}
+  // 시간축은 날짜가 아니라 '점 순서'로 칸을 나누므로, 시작일이 정가운데에 오도록 점 번호(논리 범위)로 좌우 폭을 같게 잡는다.
+  const applyRange=()=>{
+   const ts=chart.timeScale();
+   if(period==='all'&&allToday>0){try{const axW=((chart.priceScale('right').width&&chart.priceScale('right').width())||60)+((chart.priceScale('left').width&&chart.priceScale('left').width())||0);const pw=Math.max(240,host.clientWidth-axW);const gap=Math.min(120,Math.round(pw*0.15)); /* 오늘~오른쪽 축 간격 = 상승률 박스 폭 */ const sp=(pw-gap)/Math.max(1,allToday-allFirst);ts.setVisibleLogicalRange({from:allFirst,to:allToday+gap/sp});return;}catch(_){}} // 전체: 5년 전부 보이게(시작일 가운데 맞춤은 하지 않는다)
+   if(period!=='d1'&&period!=='d7'&&centerIdx>=0){try{const k=centerN-1-centerIdx+0.5;const axW=((chart.priceScale('right').width&&chart.priceScale('right').width())||60)+((chart.priceScale('left').width&&chart.priceScale('left').width())||0);const pw=Math.max(240,host.clientWidth-axW);const gap=Math.min(120,Math.round(pw*0.15)); /* 상승률 박스 폭 */ const extra=Math.max(0,(2*gap*k-2.5*pw)/(pw-2*gap));ts.setVisibleLogicalRange({from:centerIdx-k-extra,to:centerIdx+k+extra});return;}catch(_){} } // 시작일이 그래프 칸(가격축 제외) 가로 정가운데
+   if(centerFrom){try{ts.setVisibleRange({from:centerFrom,to:centerTo||futureEnd});return;}catch(_){}}
+   try{ts.setVisibleRange({from:historyStart,to:futureEnd});}catch(_){}
+  };
+  applyRange();positionGuides();chart.timeScale().subscribeVisibleTimeRangeChange(positionGuides);
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>{chart.applyOptions({width:Math.max(320,host.clientWidth),height:Math.max(160,host.clientHeight)});applyRange();positionGuides();});ro.observe(host);viewROs.push(ro);miniCharts.forEach(({mini,canvas,host:el})=>{const o=new ResizeObserver(()=>mini.applyOptions({width:Math.max(120,canvas.clientWidth||el.clientWidth),height:Math.max(110,canvas.clientHeight||150)}));o.observe(el);viewROs.push(o);});}
+ }
+ let lastSeries=null,dedupAcc=null,statusId='';
+ // 선택한 포트폴리오의 색(작은 카드와 같은 색)으로 그래프·자산 현황·자산구성·소득 기준 배경을 함께 바꾼다.
+ function applyTheme(id){
+  const box=document.getElementById('homeUnified');if(!box)return;
+  const key=String(id||statusId||'');
+  let bg='',line='';
+  const sr=lastSeries&&lastSeries.find(x=>x.id===key);
+  if(sr){bg=sr.bg;line=sr.color;}
+  else if(Array.isArray(hsList)){const i=hsList.findIndex(p=>String(p.id)===key);if(i>=0){const c=palette[i%palette.length];bg=c.bg;line=c.line;}}
+  if(bg){box.style.setProperty('--pfbg',bg);box.style.setProperty('--pfline',line);}
+  else{box.style.removeProperty('--pfbg');box.style.removeProperty('--pfline');}
+ }
+ // 카드 금액 = 보유종목 평가금액 + 활성 계좌 예수금(원화 환산) → 상단 총자산·도넛과 같은 기준
+ function refreshCardAmts(){
+  const f=Number(USDKRW)||0;
+  document.querySelectorAll('.mini-investment-card[data-amt]').forEach(c=>{
+   const a=Number(c.dataset.amt);if(!(a>0))return;
+   const id=Number(c.dataset.investment);
+   const accs=(Array.isArray(dedupAcc)?dedupAcc:[]).filter(x=>Number(x.pf_id)===id);
+   const cash=accs.reduce((n,x)=>n+(Number(x.cash_krw)||0)+(Number(x.cash_usd)||0)*f,0);
+   const ids=new Set(accs.map(x=>x.id)),hs=(window.__ovHold||[]).filter(h=>ids.has(h.account_id));
+   // 종목 평가금액은 상단 총자산·도넛과 같은 값(보유종목 API 의 현재가)으로 맞춘다. 종목이 없으면 차트 값 사용.
+   const hv=hs.length?hs.reduce((n,h)=>n+(Number(h.market_value)||0)*(String(h.currency||'').toUpperCase()==='USD'?f:1),0):a;
+   const el=c.querySelector('.mini-current');if(el)el.textContent=fmtAmt(hv+cash);
+  });
+ }
+ function updateHero(series){
+  refreshCardAmts();
+  const box=document.getElementById('heroChips');if(!box)return;
+  const pf=Array.isArray(hsList)?hsList.filter(p=>p.active!==0):[];
+  let krw=pf.reduce((n,p)=>n+(Number(p.total_krw)||0),0),usdv=pf.reduce((n,p)=>n+(Number(p.total_usd)||0),0);
+  if(useServer&&dedupAcc){krw=dedupAcc.reduce((n,a)=>n+(Number(a.domestic_value)||0)+(Number(a.cash_krw)||0),0);usdv=dedupAcc.reduce((n,a)=>n+(Number(a.overseas_value)||0)+(Number(a.cash_usd)||0),0);}
+  let total='—';if(pf.length){total=USDKRW>0?fmtAmt(krw+usdv*USDKRW):(usdv>0?fmtAmt(krw)+' + $'+Math.round(usdv).toLocaleString('en-US'):fmtAmt(krw));}
+  const real=pf.find(p=>p.is_real),rs=real&&series?series.find(x=>x.id===String(real.id)):null;window.__realPf=real?{id:Number(real.id),name:real.name}:null;
+  const ret=rs?rs.values[rs.values.length-1].value-100:null;
+  const chip=(l,v,cls)=>'<span class="hero-chip"><small>'+l+'</small><b'+(cls?' class="'+cls+'"':'')+'>'+v+'</b></span>';
+  box.hidden=true;
+ }
+ function fmtAmt(v){return v>=100000000?(v/100000000).toFixed(2)+'억원':Math.round(v/10000).toLocaleString('ko-KR')+'만원';}
+ function won(n){return Math.round(Number(n)||0).toLocaleString('ko-KR')+'원';}
+ function renderHomeAccounts(data){
+  const host=document.getElementById('homeAccountList');if(!host)return;
+  const accounts=Array.isArray(data&&data.accounts)?data.accounts.slice(0,4):[];
+  const holdings=Array.isArray(data&&data.holdings)?data.holdings:[];
+  if(!accounts.length){host.innerHTML='<div class="home-account-empty">등록된 계좌가 없습니다. 계좌를 추가하면 이곳에 표시됩니다.</div>';return;}
+  host.replaceChildren();
+  accounts.forEach((a,i)=>{
+   const hs=holdings.filter(h=>Number(h.account_id)===Number(a.id));
+   let krw=Number(a.domestic_value||0)+Number(a.cash_krw||0),usd=Number(a.overseas_value||0)+Number(a.cash_usd||0);
+   if(!a.domestic_value&&!a.overseas_value){hs.forEach(h=>{const v=Number(h.market_value||0);if(String(h.currency||'KRW').toUpperCase()==='USD')usd+=v;else krw+=v;});}
+   const card=document.createElement('a');card.className='home-account-card';card.href='/local/portfolio?v=accounts';
+   const top=document.createElement('div');top.className='home-account-card-top';
+   const name=document.createElement('strong');name.textContent=String(a.name||('계좌 '+(i+1)));
+   const num=document.createElement('span');num.textContent=String(hs.length||a.holding_count||0)+'종목';top.append(name,num);
+   const value=document.createElement('div');value.className='home-account-values';
+   const k=document.createElement('b');k.textContent=won(krw);value.append(k);
+   if(usd>0){const u=document.createElement('span');u.textContent='USD '+usd.toLocaleString('en-US',{maximumFractionDigits:2});value.append(u);}
+   const type=document.createElement('small');type.textContent=String(a.account_type||a.institution_name||'투자 계좌');
+   card.append(top,value,type);host.append(card);
+  });
+ }
+ function renderAllocation(data,fxRate){
+  const donut=document.getElementById('homeAllocationDonut'),legend=document.getElementById('homeAllocationLegend'),totalEl=document.getElementById('homeAllocationTotal'),basis=document.getElementById('homeAllocationBasis');
+  if(!donut||!legend)return;
+  let holdings=Array.isArray(data&&data.holdings)?data.holdings:[],accounts=Array.isArray(data&&data.accounts)?data.accounts:[];
+  {const rp=window.__realPf;if(rp){accounts=accounts.filter(a=>a.pf_id!=null?Number(a.pf_id)===rp.id:a.pf_name===rp.name);const ids=new Set(accounts.map(a=>a.id));holdings=holdings.filter(h=>ids.has(h.account_id));}} // 실제투자 포트폴리오 기준
+  if(!holdings.length&&!accounts.some(a=>Number(a.cash_krw)>0||Number(a.cash_usd)>0)){donut.style.background='conic-gradient(#e6ebf1 0 100%)';totalEl.textContent='0';basis.textContent='평가금액 기준';legend.innerHTML='<span class="home-insight-empty">보유 종목을 등록하면 구성 비중을 표시합니다.</span>';return;}
+  const hasUSD=holdings.some(h=>String(h.currency||'').toUpperCase()==='USD')||accounts.some(a=>Number(a.cash_usd)>0);
+  const valueMode=!hasUSD||Number(fxRate)>0;
+  const groups=new Map();
+  const add=(key,value)=>groups.set(key,(groups.get(key)||0)+value);
+  holdings.forEach(h=>{
+   const raw=String(h.asset_type||'').toUpperCase(),kind=raw==='ETF'?'ETF':raw==='STOCK'?'개별주':raw==='BOND'?'채권':'기타';
+   const market=h.domestic?'국내':(String(h.currency||'KRW').toUpperCase()==='USD'?'해외':'국내');
+   const key=market+' '+kind;let amount=Number(h.market_value||0);
+   if(String(h.currency||'').toUpperCase()==='USD'&&valueMode)amount*=Number(fxRate);
+   add(key,valueMode?Math.max(0,amount):1);
+  });
+  if(valueMode){
+   accounts.forEach(a=>{if(Number(a.cash_krw)>0)add('원화 현금',Number(a.cash_krw));if(Number(a.cash_usd)>0)add('외화 현금',Number(a.cash_usd)*Number(fxRate));});
+  }
+  const rows=[...groups.entries()].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  const total=rows.reduce((n,x)=>n+x[1],0);if(!(total>0)){basis.textContent='보유 종목 수 기준';return;}
+  basis.textContent=valueMode?(window.__realPf?'실제투자 · 활성 계좌 · 예수금 포함':'활성 계좌 · 예수금 포함')+' · 총 '+Math.round(total).toLocaleString('ko-KR')+'원':'보유 종목 수 기준 · 환율 미확인';
+  const colors=['#4f83c2','#e69a62','#48a58c','#9a7bc7','#c3a45d','#6c9aa4'];let offset=0;const parts=[];
+  rows.forEach(([name,value],i)=>{const end=offset+value/total*100;parts.push(colors[i%colors.length]+' '+offset.toFixed(2)+'% '+end.toFixed(2)+'%');offset=end;});
+  donut.style.background='conic-gradient('+parts.join(',')+')';
+  totalEl.textContent=valueMode?(total>=100000000?(total/100000000).toFixed(1)+'억':(total/10000).toFixed(0)+'만'):String(holdings.length);
+  const unit=donut.querySelector('.home-donut-hole span');if(unit)unit.textContent=valueMode?'총자산':'종목';
+  legend.replaceChildren();rows.slice(0,6).forEach(([name,value],i)=>{const row=document.createElement('div');row.className='home-allocation-item';const dot=document.createElement('i');dot.style.background=colors[i%colors.length];const label=document.createElement('span');label.textContent=name;const pct=document.createElement('b');pct.textContent=Math.round(value/total*100)+'%';const amt=document.createElement('small');amt.textContent=(valueMode?fmtAmt(value):Math.round(value)+'종목')+' · 전체의 '+(value/total*100).toFixed(1)+'%';row.append(dot,label,pct,amt);legend.append(row);});
+ }
+ function updateHealthLine(){ // 현재 소득 = 금융소득 + 조건 입력의 일반소득(공적연금·사적연금·근로소득(월 보수×12)). 1,000만 원 옆에 보여준다.
+  var el=document.getElementById('homeHealthCurrent'),lb=document.getElementById('homeHealthLabel');if(!el)return;
+  var thr=window.__incHthr||10000000,cur=window.__p27Cur&&window.__p27Cur(),fin=window.__incFin;
+  if(fin==null||!cur||!cur.val){el.textContent='—';el.style.color='';if(lb)lb.textContent='/ '+(thr/10000).toLocaleString('ko-KR')+'만 원';return;}
+  var v=cur.val,genRaw=((Number(v.pub)||0)+(cur.type==='EMPLOYEE'?(Number(v.salary)||0)*12:0))*10000,gen=genRaw*0.5,tot=fin+gen;
+  el.textContent=(tot/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'만 원';el.style.color=tot>=thr?'#c0392b':'';
+  if(lb)lb.textContent='/ '+(thr/10000).toLocaleString('ko-KR')+'만 원';var ln=document.getElementById('homeHealthLine');if(ln)ln.setAttribute('data-tip','건보료 기준 현재 소득 = 금융소득 '+(fin/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'만 + 일반소득 '+(gen/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'만\n일반소득 = 조건 입력의 공적연금·근로소득(월 보수×12) '+(genRaw/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'만의 50%(반영률 50% 적용 · 계산 화면과 같은 비율), 사적연금은 제외');
+ }
+ setInterval(updateHealthLine,1500);
+ function renderIncomeThreshold(summary){
+  const current=document.getElementById('homeIncomeCurrent'),progress=document.getElementById('homeIncomeProgress'),status=document.getElementById('homeIncomeStatus'),remain=document.getElementById('homeIncomeRemain'),note=document.getElementById('homeIncomeNote');
+  if(!current)return;
+  window.__incFin=null;window.__incHthr=Number(summary&&summary.health_threshold)||10000000;
+  if(!summary||summary.ok===false||!Number.isFinite(Number(summary.fin_b))){current.textContent='자료 없음';progress.style.width='0%';status.textContent='소득 계산 자료가 없습니다';remain.textContent='—';note.textContent='계좌·소득·배당 자료를 등록하면 기준 대비 현황을 계산합니다.';return;}
+  const threshold=Number(summary.comp_threshold)||20000000,amount=Number(summary.fin_c==null?summary.fin_b:summary.fin_c),ratio=threshold>0?amount/threshold*100:0;
+  window.__incFin=amount;window.__incHthr=Number(summary.health_threshold)||10000000;current.textContent=(amount/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'만 원';progress.style.width=Math.max(0,Math.min(100,ratio))+'%';
+  const left=threshold-amount;status.textContent=ratio>=100?'기준 초과':ratio>=80?'기준 근접':'기준 이내';remain.textContent=left>=0?'남은 금액 '+won(left):'초과 '+won(-left);note.textContent=summary.fin_c==null?'올해 확정 금융소득 기준 · 연말 예상은 자료 부족으로 미표시':'올해 연말 예상 금융소득 기준 · 추정치';updateHealthLine();
+ }
+ let useServer=false; // true: LOCAL 저장소가 비어 있고 로그인한 계정이면 서버 포트폴리오를 읽는다
+ function fetchLocalJSON(url){
+  // local_api.js 가 가로채는 fetch 로 이 브라우저(IndexedDB)의 포트폴리오 데이터를 읽는다.
+  return window.fetch(url,{credentials:'same-origin',headers:{Accept:'application/json'}}).then(r=>{if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e;}return r.json();});
+ }
+ function xhrJSON(url){
+  // local_api.js의 fetch 가로채기를 피하고 로그인 세션으로 실제 서버 API를 조회한다.
+  return new Promise((resolve,reject)=>{
+   const xhr=new XMLHttpRequest();xhr.open('GET',url,true);xhr.withCredentials=true;xhr.setRequestHeader('Accept','application/json');
+   xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300){try{resolve(JSON.parse(xhr.responseText||'{}'));}catch(_){reject(new Error('서버 응답을 해석하지 못했습니다.'));}}else{const e=new Error('HTTP '+xhr.status);e.status=xhr.status;reject(e);}};
+   xhr.onerror=()=>reject(new Error('서버 연결에 실패했습니다.'));xhr.send();
+  });
+ }
+ let MEMO=null,USDKRW=0; // 서버 모드: /api/home/summary 한 번의 응답에 담긴 기존 API 응답들(주소 → 응답). 있으면 네트워크 없이 바로 꺼낸다.
+ function requestServerJSON(url){
+  if(useServer&&MEMO&&MEMO[url]!==undefined)return Promise.resolve(MEMO[url]);
+  return useServer?xhrJSON(url):fetchLocalJSON(url);
+ }
+ function putJSON(url,body){
+  if(!useServer)return fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json().catch(()=>({}));});
+  return new Promise((resolve,reject)=>{const x=new XMLHttpRequest();x.open('PUT',url,true);x.withCredentials=true;x.setRequestHeader('Content-Type','application/json');x.onload=()=>{if(x.status>=200&&x.status<300)resolve({});else reject(new Error('HTTP '+x.status));};x.onerror=()=>reject(new Error('연결 실패'));x.send(JSON.stringify(body));});
+ }
+ {const hc=document.getElementById('heroChips');if(hc)hc.addEventListener('change',async e=>{
+  const sel=e.target.closest('.hero-real-sel');if(!sel||!sel.value)return;
+  const id=Number(sel.value),p=(hsList||[]).find(x=>x.id===id);sel.disabled=true;
+  try{
+   await putJSON('/api/portfolios/'+id,{is_real:1});
+   if(MEMO)delete MEMO['/api/portfolios'];
+   const d=await requestServerJSON('/api/portfolios');hsList=d.portfolios||[];
+   updateHero(lastSeries);
+   if(typeof loadStatus==='function')loadStatus(hsList,id).catch(()=>{});
+  }catch(err){sel.disabled=false;sel.options[0].textContent='지정하지 못했습니다('+err.message+')';}
+ });}
+ function showStartOptions(show){
+  const section=document.getElementById('homeStartOptions'),detail=document.getElementById('homeOnboardingDetail');
+  const dashboard=document.querySelector('.investment-dashboard-layout'),accounts=document.querySelector('.home-accounts-section'),mini=document.getElementById('investmentMiniList');
+  if(section)section.hidden=!show;if(detail)detail.hidden=!show;
+  if(dashboard)dashboard.hidden=false;if(accounts)accounts.hidden=show;if(mini)mini.hidden=show;
+  const status=document.getElementById('investmentDataStatus');
+  if(status)status.textContent=show?'로그인 없이 시작 가능':(useServer?'로그인 계정 데이터':'이 브라우저(Local) 데이터');
+  if(show)selectStartOption('welcome');
+ }
+ function selectStartOption(key){
+  const detail=document.getElementById('homeOnboardingDetail'),title=document.getElementById('homeOnboardingTitle'),text=document.getElementById('homeOnboardingText'),kicker=document.getElementById('homeOnboardingKicker'),action=document.getElementById('homeOnboardingAction'),stage=document.getElementById('homeOnboardingStage');
+  if(!detail||!title||!text||!action||!stage)return;
+  const options={
+   welcome:{kicker:'IFONLYI START',title:'어떤 방식으로 시작할까요?',text:'아래 카드 중 하나를 선택하면 이 위쪽 공간이 선택한 시작 화면으로 바뀝니다.',label:'아래에서 시작 방법 선택',route:null,stage:'<div class="home-stage-intro"><b>나에게 맞는 시작 방법을 선택하세요</b><span>샘플 체험, 내 자산 직접 입력, 투자 템플릿 중에서 고를 수 있습니다.</span></div>'},
+   preview:{kicker:'01 · 먼저 둘러보기',title:'내 자산을 입력하기 전에 IFONLYI를 체험하세요',text:'샘플 데이터로 투자 흐름과 만약에 시뮬레이션, 세후 결과가 어떻게 연결되는지 살펴봅니다. 샘플은 실제 자산과 섞이지 않습니다.',label:'기능 미리 보기 열기',route:'whatif',stage:'<div class="home-stage-preview"><div class="home-stage-metric"><small>샘플 투자 흐름</small><b>과거 기록 · 오늘 · 이후 시뮬레이션</b><span>예시 데이터 · 실제 계좌와 무관</span></div><div class="home-stage-pills"><span>나의 투자</span><span>만약에 시뮬레이션</span><span>세후 결과 비교</span></div></div>'},
+   input:{kicker:'02 · 내 자산 입력하기',title:'내 계좌와 보유 종목을 등록하세요',text:'계좌를 만들고 종목·수량·매입가를 입력해 나의 투자 화면을 구성합니다. 입력한 정보는 현재 LOCAL 저장 기능을 사용합니다.',label:'계좌 등록 화면 열기',route:'pf_acc',stage:'<div class="home-stage-steps"><span><b>1</b> 계좌 종류와 이름 입력</span><span><b>2</b> 보유 종목과 수량 입력</span><span><b>3</b> 매입가와 현금 잔액 입력</span></div>'},
+   template:{kicker:'03 · 투자 템플릿',title:'준비된 투자 구성에서 시작하세요',text:'국내주식·해외주식·ETF 등 준비된 구성을 살펴보고 투자 금액과 비중을 조정해 나에게 맞는 구성으로 시작합니다.',label:'템플릿 살펴보기',route:'tpl_lib',stage:'<div class="home-stage-template"><div><b>국내·해외 주식</b><span>자산군과 비중을 조정</span></div><div><b>ETF 중심</b><span>상품 구성을 선택하고 금액 설정</span></div><div><b>혼합 포트폴리오</b><span>여러 자산 유형을 함께 구성</span></div></div>'}
+  };
+  const o=options[key]||options.welcome;kicker.textContent=o.kicker;title.textContent=o.title;text.textContent=o.text;stage.innerHTML=o.stage;action.textContent=o.label;action.disabled=!o.route;action.onclick=()=>{if(o.route&&typeof window.go==='function')window.go(o.route);};
+  document.querySelectorAll('.home-start-option').forEach(b=>b.classList.toggle('selected',b.dataset.startOption===key));
+  detail.hidden=false;
+ }
+ const hsW=v=>Math.round(v||0).toLocaleString('ko-KR')+'원';
+ const hsD=v=>'$'+(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const hsC=v=>v>0?'pos':v<0?'neg':'st';
+ const hsSg=(u,v)=>u?(v>=0?'+$':'-$')+Math.abs(v).toFixed(2):(v>=0?'+':'-')+Math.abs(Math.round(v)).toLocaleString('ko-KR')+'원';
+ const hsEsc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ async function loadStatus(pfs,keepId){
+  // 가운데 '포트폴리오 자산 현황' 박스는 홈에서 뺐다(조회도 하지 않는다). 선택된 포트폴리오 색만 맞춘다.
+  {const r=Array.isArray(pfs)&&pfs.length?(pfs.find(p=>p.id===keepId)||pfs.find(p=>p.is_real)||pfs[0]):null;if(r){statusId=String(r.id);applyTheme(curSel!=='all'?curSel:statusId);}return;}
+  const sel=document.getElementById('hsSel'),body=document.getElementById('hsBody'),title=document.getElementById('hsTitle');
+  if(!sel||!body)return;
+  if(!pfs.length){sel.hidden=true;title.textContent='포트폴리오 자산 현황';body.innerHTML='<div class="home-account-empty">이 브라우저(LOCAL)에 저장된 포트폴리오가 없습니다. 포트폴리오 리스트에서 만들면 이곳에 표시됩니다.</div>';return;}
+  const real=pfs.find(p=>p.is_real);
+  const cur=pfs.find(p=>p.id===keepId)||real||pfs[0];
+  sel.hidden=false;sel.innerHTML=pfs.map(p=>'<option value="'+p.id+'"'+(p.id===cur.id?' selected':'')+'>'+hsEsc(p.name)+(p.is_real?' (실제투자)':'')+(p.kind==='simple'?' · 간단':'')+'</option>').join('');
+  title.textContent='포트폴리오 자산 현황 — '+cur.name;
+  statusId=String(cur.id);applyTheme(curSel!=='all'?curSel:statusId);
+  const [acc0,ov]=await Promise.all([requestServerJSON('/api/portfolios/'+cur.id+'/accounts'),requestServerJSON('/api/accounts_overview').catch(()=>[])]);
+  const ovm=new Map((Array.isArray(ov)?ov:[]).map(o=>[o.id,o]));
+  const T=acc0.filter(a=>a.active).map(a=>Object.assign({},a,ovm.get(a.id)||{},{account_type:a.account_type}));
+  const sm=k=>T.reduce((n,a)=>n+(Number(a[k])||0),0);
+  const col=u=>{
+   const val=sm(u?'overseas_value':'domestic_value'),cost=sm(u?'overseas_cost':'domestic_cost'),cash=sm(u?'cash_usd':'cash_krw'),prin=sm(u?'invested_capital_usd':'invested_capital');
+   const tot=val+cash,F=u?hsD:hsW,profP=tot-prin,retP=prin>0?profP/prin*100:0,profC=val-cost,retC=cost>0?profC/cost*100:0,rt=v=>'('+(v>=0?'+':'')+v.toFixed(2)+'%)';
+   const base=u?(prin>0?hsD(prin):'-'):hsW(prin);
+   const profit=prin>0?'<div class="sum-profit-title">수익 (원금 대비)</div><div class="sum-detail-row"><span class="sum-detail-base">'+base+'</span><span class="sum-detail-sep">/</span><span class="sum-profit-amount '+hsC(profP)+'">'+hsSg(u,profP)+'</span><span class="sum-profit-rate '+hsC(profP)+'">'+rt(retP)+'</span></div>':'<div class="sum-profit-title">수익 (투자 대비)</div><div class="sum-detail-row"><span class="sum-detail-base">'+F(cost)+'</span><span class="sum-detail-sep">/</span><span class="sum-profit-amount '+hsC(profC)+'">'+hsSg(u,profC)+'</span><span class="sum-profit-rate '+hsC(profC)+'">'+rt(retC)+'</span></div>';
+   return '<div class="sum-box"><div class="sum-lbl">'+(u?'해외':'국내')+'</div><div class="sum-overview-box"><div class="sum-ov-row"><span class="sum-ov-lbl">현재 총자산</span><span class="sum-ov-val">'+F(tot)+'</span></div><div class="sum-ov-row"><span class="sum-ov-lbl">매입자금</span><span class="sum-ov-val">'+F(cost)+'</span></div><div class="sum-ov-row"><span class="sum-ov-lbl">투자원금</span><span class="sum-ov-val">'+(u?(prin>0?hsD(prin):'-'):hsW(prin))+'</span></div></div><div class="sum-profit-box">'+profit+'</div><div class="sum-cash-box"><div class="sum-cash-row"><span>예수금</span><b>'+F(cash)+'</b></div></div></div>';
+  };
+  const act=T.filter(a=>a.active).length,hc=T.reduce((n,a)=>n+(Number(a.holding_count)||0),0);
+  const third='<div class="sum-box"><div class="sum-lbl">포트폴리오</div><div class="sum-overview-box"><div class="sum-ov-row"><span class="sum-ov-lbl">종류</span><span class="sum-ov-val">'+(cur.kind==='simple'?'간단':'전문')+(cur.is_real?' · 실제투자':'')+'</span></div><div class="sum-ov-row"><span class="sum-ov-lbl">활성 계좌</span><span class="sum-ov-val">'+act+'개</span></div><div class="sum-ov-row"><span class="sum-ov-lbl">보유 종목</span><span class="sum-ov-val">'+hc+'개</span></div><div class="sum-ov-row"><span class="sum-ov-lbl">총자산(원화 환산)</span><span class="sum-ov-val">'+(USDKRW>0?hsW(sm('domestic_value')+sm('cash_krw')+(sm('overseas_value')+sm('cash_usd'))*USDKRW):'-')+'</span></div><div class="sum-ov-row"><span class="sum-ov-lbl">기준</span><span class="sum-ov-val">활성 계좌 합계</span></div></div><div class="sum-profit-box"><div class="sum-profit-title">세금·건보료 (추정)</div><div class="st" style="font-size:12px">'+(cur.kind==='simple'?'간단 포트폴리오 세금 계산은 추후 연결됩니다.':'포트폴리오 리스트 화면의 세금·건보료 탭에서 확인합니다.')+'</div></div></div>';
+  body.innerHTML='<div class="sum-grid sum3">'+col(false)+col(true)+third+'</div>';
+ }
+ let hsList=[];
+ async function initStatus(){
+  try{const d=await requestServerJSON('/api/portfolios');hsList=d.portfolios||[];updateHero(lastSeries);await loadStatus(hsList);if(window.__pickReal)window.__pickReal();return hsList;}
+  catch(e){const b=document.getElementById('hsBody');if(b)b.innerHTML='<div class="home-account-empty">자산 현황을 불러오지 못했습니다.</div>';return [];}
+ }
+ async function isAuthenticated(){
+  try{const me=await (window.__meP||(window.__meP=xhrJSON('/api/v1/auth/me')));return !!(me&&Number(me.id)>0&&me.mode!=='local');}
+  catch(_){return false;}
+ }
+ async function buildServerOverview(){
+  // 로그인 계정의 포트폴리오 데이터는 포트폴리오 화면과 같은 API(/api/portfolios/...)에 있다(표준 /api/v1/portfolio/overview 는 비어 있음).
+  const list=(hsList&&hsList.length?hsList:((await requestServerJSON('/api/portfolios')).portfolios||[])).filter(p=>p.active!==0);
+  const accounts=[],holdings=[];
+  await Promise.all(list.map(async p=>{
+   const [ac,hd]=await Promise.all([requestServerJSON('/api/portfolios/'+p.id+'/accounts').catch(()=>[]),requestServerJSON('/api/portfolios/'+p.id+'/holdings').catch(()=>[])]);
+   (Array.isArray(ac)?ac:[]).forEach(a=>{if(a.active&&!accounts.some(x=>x.id===a.id))accounts.push(Object.assign({},a,{pf_name:p.name,pf_id:p.id}));});
+   (Array.isArray(hd)?hd:[]).forEach(h=>{if(holdings.some(x=>x.id===h.id))return;holdings.push({id:h.id,account_id:h.account_id,asset_id:h.asset_id,buy_price:Number(h.buy_price)||0,quantity:Number(h.quantity)||0,name:h.name,asset_type:h.asset_type||'',currency:h.currency,domestic:String(h.currency||'KRW').toUpperCase()!=='USD',market_value:Number(h.value)||0});});
+  }));
+  {const okIds=new Set(accounts.map(x=>x.id));for(let i=holdings.length-1;i>=0;i--)if(!okIds.has(holdings[i].account_id))holdings.splice(i,1);} // 비활성 계좌 종목 제외
+  window.__ovHold=holdings;dedupAcc=accounts;updateHero(lastSeries);
+  return {accounts,holdings,usd_krw_rate:USDKRW};
+ }
+ async function loadHomePanels(){
+  const accountHost=document.getElementById('homeAccountList');
+  // 자산 구성·총보수: 지난번에 그린 데이터를 먼저 보여 주고(즉시), 새로 받으면 바꾼다(로그인 계정만).
+  if(useServer){try{const c=JSON.parse(lsGet(OV_KEY)||'null');if(c&&c.ov){renderAllocation(c.ov,c.fx);try{window.renderHomeCosts&&window.renderHomeCosts(c.ov,c.fx);}catch(_){}}}catch(_){}}
+  // 소득기준 요약은 개요 조회를 기다리지 않고 바로 시작한다(상단 카드와 같은 요청을 함께 쓴다).
+  const taxP=requestServerJSON('/api/pf_tax/summary');window.__taxP=taxP;
+  taxP.then(renderIncomeThreshold,()=>renderIncomeThreshold(null));
+  try{
+   const overview=useServer?await buildServerOverview():await requestServerJSON('/api/v1/portfolio/overview');
+   if(!useServer){window.__ovHold=Array.isArray(overview.holdings)?overview.holdings:[];dedupAcc=Array.isArray(overview.accounts)?overview.accounts:[];} // Local도 카드 금액을 총자산과 같은 기준(종목 평가금액+예수금)으로
+   let fx=Number(overview.usd_krw_rate)||0;
+   if(!fx&&(overview.holdings||[]).some(h=>String(h.currency||'').toUpperCase()==='USD')){
+    try{const f=await xhrJSON('/api/v1/public/fx_usd_krw');fx=Number(f&&f.usd_krw)||0;}catch(_){}
+    if(!fx){try{const publicTemplates=await requestServerJSON('/api/v1/public/pf_templates');fx=Number(((Array.isArray(publicTemplates)?publicTemplates:[]).find(t=>Number(t.usd_krw)>0)||{}).usd_krw)||0;}catch(_){}}
+   }
+   if(fx>0&&!(Number(USDKRW)>0))USDKRW=fx; // Local: 카드 금액(달러→원)도 같은 환율로 환산
+   renderHomeAccounts(overview);renderAllocation(overview,fx);refreshCardAmts();
+   if(useServer){try{lsSet(OV_KEY,JSON.stringify({ov:{holdings:overview.holdings,accounts:overview.accounts,usd_krw_rate:overview.usd_krw_rate},fx}));}catch(_){}}
+   try{window.renderHomeCosts&&window.renderHomeCosts(overview,fx);}catch(_){}
+   try{window.renderTodayStrip&&window.renderTodayStrip(overview,fx);}catch(_){}
+  }catch(err){if(accountHost)accountHost.innerHTML='<div class="home-account-empty">계좌 요약을 불러오지 못했습니다.</div>';renderAllocation({holdings:[]},0);}
+ }
+
+ function requestChartData(){return requestServerJSON('/api/portfolios/chart_data?days=1825&by=portfolio');}
+ {const pb=document.getElementById('chartPeriods');if(pb)pb.addEventListener('click',e=>{const b=e.target.closest('[data-period]');if(!b)return;period=b.dataset.period;pb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(lastData)render(lastData);});}
+ const SNAP_KEY='ifo_home_snap_v1',LOCAL_CHART_KEY='ifo_home_chart_local_v2',OV_KEY='ifo_home_ov_v1';
+ const lsGet=k=>{try{return localStorage.getItem(k);}catch(_){return null;}};
+ const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(_){}};
+ const lsDel=k=>{try{localStorage.removeItem(k);}catch(_){}};
+ let hsBound=false;
+ async function chartTask(){
+  setStatus(useServer?'로그인 계정 포트폴리오':'LOCAL · 이 브라우저에 저장된 포트폴리오');
+  // 이전에 그린 차트 데이터를 먼저 보여 주고(즉시), 새로 받은 값이 다르면 다시 그린다(로컬·로그인 공통).
+  const key=useServer?'ifo_home_chart_srv_v1':LOCAL_CHART_KEY;
+  const cached=lsGet(key);
+  if(cached){try{render(JSON.parse(cached));}catch(_){}}
+  const data=await requestChartData(),js=JSON.stringify(data);
+  if(js!==cached){render(data);lsSet(key,js);}
+ }
+ // 화면 전체를 현재 데이터 원본(LOCAL 또는 MEMO)으로 그린다. 세 조회(자산현황·자산구성/계좌·차트)를 동시에 실행한다.
+ async function paint(){
+  const hs=document.getElementById('hsSel');
+  if(hs&&!hsBound){hsBound=true;hs.addEventListener('change',()=>loadStatus(hsList,Number(hs.value)).catch(()=>{}));}
+  const chart=chartTask().catch(err=>{setStatus('데이터 연결 실패');showEmpty(err&&err.message?err.message:'포트폴리오 데이터를 불러오지 못했습니다.');});
+  const status=initStatus();
+  const panels=loadHomePanels();
+  const pfs=await status;
+  showStartOptions(!pfs.length);
+  await Promise.all([panels,chart]);
+ }
+ document.addEventListener('DOMContentLoaded',async()=>{
+  document.querySelectorAll('.home-start-option').forEach(b=>b.addEventListener('click',()=>selectStartOption(b.dataset.startOption)));
+  // 상단 카드: 지난번에 그린 것을 먼저 보여 주고(즉시), 새 값이 오면 바꾼다.
+  {const c=lsGet('ifo_strip_v2'),el=document.getElementById('todayStrip');if(c&&el){el.innerHTML=c;el.hidden=false;}}
+  // 1) LOCAL(IndexedDB)에 포트폴리오가 있으면 그것을 쓴다(밀리초 단위).
+  // 로그인하지 않은 사용자(Local)는 서버를 부르지 않고 이 브라우저 데이터만으로 홈을 쓴다.
+  // 소셜(네이버·Google) 로그인 직후에도 같은 화면이 열리므로, 로그인 여부를 먼저 확인해 계정 데이터를 우선한다.
+  const sumP=xhrJSON('/api/home/summary');sumP.catch(()=>{}); // 로그인 확인과 동시에 요약을 요청해 둔다
+  const loggedIn=await isAuthenticated();
+  let localPfs=[];
+  if(!loggedIn){useServer=false;MEMO=null;lsDel(SNAP_KEY);lsDel(OV_KEY);await paint();return;}
+  // 2) 서버 계정: 마지막으로 받은 요약이 있으면 즉시 그리고, 새 요약(서버 RAM 저장본·병렬 조회, 한 번의 요청)으로 갱신한다.
+  let snap=null;try{snap=JSON.parse(lsGet(SNAP_KEY)||'null');}catch(_){}
+  if(snap&&snap.memo){MEMO=snap.memo;USDKRW=Number(snap.usd_krw)||0;useServer=true;await paint();}
+  try{
+   const sum=await sumP;
+   const changed=!snap||JSON.stringify(snap.memo)!==JSON.stringify(sum.memo);
+   MEMO=sum.memo||{};USDKRW=Number(sum.usd_krw)||0;useServer=true;
+   lsSet(SNAP_KEY,JSON.stringify({memo:MEMO,usd_krw:USDKRW}));
+   if(changed)await paint();
+  }catch(err){
+   lsDel(SNAP_KEY);MEMO=null;useServer=false;
+   if(!(err&&(err.status===401||err.status===403))&&snap)return; // 일시적 오류면 저장본 화면을 그대로 둔다
+   await paint();
+  }
+ });
+})();
+</script>
+<script src="/a/scenario_std.js"></script><script src="/a/pubdata.js?v=5"></script><script src="/a/local_api.js?v=20261227"></script><script src="/a/sample.js?v=16"></script><script src="/a/home.js?v=20261220"></script><script src="/a/login-popup.js?v=20261236"></script><script>
+(function(){
+ var p=location.pathname.replace(/\/+$/,'');
+ document.body.classList.add('v2-home'); document.querySelectorAll('.ifo-sidebar .ifo-navlink,.ifo-mobmenu a').forEach(function(a){var on=a.getAttribute('href')===(p||'/');a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}); var VW={'/assets':'assets','/performance':'perf','/tax':'tax'}[p]; if(VW){document.body.classList.add('v3-view','v3-view-'+VW);var T={assets:['내 돈은 어디에 얼마나 들어 있을까요?','자산 구성을 종목별로 나누어 보여줍니다.'],perf:['내 포트폴리오는 시장과 비교해 어땠을까요?','시작일을 0%로 두고 같은 기준선 위에서 비교합니다. 과거 수익률 비교이며 투자 권유가 아닙니다.'],tax:['얼마가 세금·건보료로 나갈까요?','소득 기준선과 세금·건강보험료 추정을 확인합니다. 모든 숫자는 추정치입니다.']}[VW];var h=document.getElementById('v3HomeTitle'),l=document.getElementById('v3HomeLead');if(h)h.textContent=T[0];if(l)l.textContent=T[1];} if(p==='/fees'){document.body.classList.add('v2-fees');document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('active',b.dataset.page==='fees');});}
+ function go(){ if(window.__initPlan27&&!document.body.classList.contains('v2-fees')){try{window.__initPlan27();}catch(_){}}
+  setTimeout(function(){window.dispatchEvent(new Event('resize'));},50);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+ window.addEventListener('load',go);
+})();
+</script><script src="/a/plan27.js?v=43"></script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const won=n=>Math.round(Number(n)||0).toLocaleString('ko-KR')+'원';
+ const pct=n=>(Number(n)).toFixed(5).replace(/0+$/,'').replace(/\.$/,'')+'%';
+ const CLS={KR_STOCK_ETF:'국내 주식·ETF',US_STOCK_ETF:'미국 주식·ETF',HK_STOCK_ETF:'홍콩 주식·ETF',JP_STOCK_ETF:'일본 주식·ETF'};
+ async function getJSON(u){const r=await fetch(u,{credentials:'same-origin'});if(!r.ok)throw new Error(u+' '+r.status);return r.json();}
+ function drawCostChart(rows){
+  const wrap=$('costChart'),box=$('costChartBox');if(!wrap||!box)return;
+  if(!rows.length){wrap.hidden=true;return;}wrap.hidden=false;
+  const W=Math.max(640,box.clientWidth||900),H=340,L=78,R=78,T=22,B=64,iw=W-L-R,ih=H-T-B;
+  const nice=m=>{const e=Math.pow(10,Math.floor(Math.log10(m||1))),f=m/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e;};
+  const mv=nice(Math.max(...rows.map(x=>x.value))),ma=nice(Math.max(...rows.map(x=>x.ann/12)));
+  const short=n=>n>=1e8?(n/1e8).toFixed(n%1e8?1:0)+'억':n>=1e4?Math.round(n/1e4).toLocaleString('ko-KR')+'만':Math.round(n).toLocaleString('ko-KR');
+  const gw=iw/rows.length,bw=Math.min(44,gw*.34);let g='';
+  for(let i=0;i<=4;i++){const y=T+ih-ih*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(120,105,80,.18)"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#7a6f5c">${short(mv*i/4)}</text><text x="${W-R+8}" y="${y+4}" font-size="11" fill="#9a6a5c">${short(ma*i/4)}</text>`;}
+  rows.forEach((x,i)=>{
+   const cx=L+gw*i+gw/2,h1=ih*x.value/mv,h2=ih*(x.ann/12)/ma,nm=String(x.name);const lab=nm.length>9?nm.slice(0,8)+'…':nm;
+   g+=`<g><title>${esc(nm)}\n평가금액 ${won(x.value)}\n월 보수 ${won(x.ann/12)} (연 ${won(x.ann)} · ${pct(x.fee)})</title>`+
+    `<rect x="${cx-bw-2}" y="${T+ih-h1}" width="${bw}" height="${Math.max(h1,1)}" rx="${Math.min(bw*.34,20,Math.max(h1,1)/2)}" fill="url(#cgG)" filter="url(#cgS)"/>`+
+    `<rect x="${cx+2}" y="${T+ih-h2}" width="${bw}" height="${Math.max(h2,1)}" rx="${Math.min(bw*.34,20,Math.max(h2,1)/2)}" fill="url(#cgR)" filter="url(#cgS)"/>`+
+    `<text x="${cx-bw/2-2}" y="${T+ih-h1-5}" text-anchor="middle" font-size="10.5" fill="#5b5140">${short(x.value)}</text>`+
+    `<text x="${cx+bw/2+2}" y="${T+ih-h2-5}" text-anchor="middle" font-size="10.5" fill="#8a5a4c">${short(x.ann/12)}</text>`+
+    `<text x="${cx}" y="${T+ih+18}" text-anchor="middle" font-size="12" fill="#4a4132">${esc(lab)}</text>`+
+    `<text x="${cx}" y="${T+ih+34}" text-anchor="middle" font-size="11" fill="#9a8f7c">${pct(x.fee)}</text></g>`;
+  });
+  // 세금·건강보험 탭과 같은 막대 모양: 그림자 + 위쪽이 밝은 그라데이션 + 전체 둥근 모서리
+  const defs='<defs><linearGradient id="cgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e6de"/><stop offset="1" stop-color="#b9d3c2"/></linearGradient><linearGradient id="cgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eed3ca"/><stop offset="1" stop-color="#e4b8ab"/></linearGradient><filter id="cgS" x="-30%" y="-10%" width="160%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#5a4628" flood-opacity=".20"/></filter></defs>';
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="종목별 평가금액과 연 보수 막대 그래프">${defs}${g}</svg>`;
+ }
+ let lastOv=null,lastFx=0;
+ let costSeq=0;
+ window.renderHomeCosts=async function(ov,fx){
+  const my=++costSeq;
+  lastOv=ov;lastFx=Number(fx)||0;renderAcctCost();
+  const tiles=$('costTiles'),tb=$('costTable'),note=$('costNote');if(!tiles)return;
+  const hold=(ov&&ov.holdings)||[];const usd=Number(fx)||0;window.__usdkrw=usd;
+  const items=hold.map(h=>{const cur=String(h.currency||'').toUpperCase();let v=Number(h.market_value)||0;if(cur==='USD')v=usd>0?v*usd:0;return {id:Number(h.asset_id),name:h.name,value:v,type:String(h.asset_type||'').toUpperCase()};}).filter(x=>x.id>0&&x.value>0);
+  if(!items.length){tiles.innerHTML='<span class="muted-small">보유 종목이 없습니다. 종목을 등록하면 연 보수가 계산됩니다.</span>';tb.innerHTML='';note.textContent='';return;}
+  // 총보수율은 거의 안 바뀌므로 지난번 값을 먼저 쓰고(즉시), 뒤에서 새로 받아 저장해 둔다.
+  const ids=[...new Set(items.map(x=>x.id))].join(',');let fees=[];
+  try{const c=JSON.parse(localStorage.getItem('ifo_fees_v1')||'null');if(c&&c.ids===ids&&Array.isArray(c.fees)&&c.fees.length)fees=c.fees;}catch(_){}
+  const freshFees=getJSON('/api/v1/public/etf_fees?asset_ids='+ids).then(f=>{try{localStorage.setItem('ifo_fees_v1',JSON.stringify({ids,fees:f}));}catch(_){}return f;});
+  if(fees.length)freshFees.catch(()=>{});else{try{fees=await freshFees;}catch(_){}}
+  if(my!==costSeq)return;
+  const fm=new Map(fees.map(f=>[f.asset_id,f]));
+  const known=items.filter(x=>fm.has(x.id)).map(x=>Object.assign(x,{fee:fm.get(x.id).fee_pct,src:fm.get(x.id).source,ann:x.value*fm.get(x.id).fee_pct/100}));
+  const unknown=items.filter(x=>!fm.has(x.id));
+  const kv=known.reduce((a,x)=>a+x.value,0),ann=known.reduce((a,x)=>a+x.ann,0),tv=items.reduce((a,x)=>a+x.value,0);
+  tiles.innerHTML=`<div class="cost-tile" data-tip="연 ${won(ann)}"><span>월 보수 합계(추정)</span><b>${won(ann/12)}</b></div><div class="cost-tile"><span>가중평균 총보수율</span><b>${kv>0?pct(ann/kv*100):'—'}</b></div><div class="cost-tile"><span>10년 누적(세전·단순합)</span><b>${won(ann*10)}</b></div><div class="cost-tile"><span>보수 정보 있는 비중</span><b>${tv>0?(kv/tv*100).toFixed(0):0}%</b></div>`;
+  window.__ifoCostSum={monthly:ann/12,annual:ann,rate:kv>0?ann/kv*100:null,cover:tv>0?kv/tv*100:0};try{window.__fillStripFee&&window.__fillStripFee();}catch(_){}
+  drawCostChart(known.slice().sort((a,b)=>b.ann-a.ann).slice(0,8));
+  tb.innerHTML='<thead><tr><th>종목</th><th>평가금액</th><th>총보수율</th><th>월 보수</th><th>출처</th></tr></thead><tbody>'+known.sort((a,b)=>b.ann-a.ann).slice(0,12).map(x=>`<tr><td>${String(x.name).replace(/</g,'&lt;')}</td><td>${won(x.value)}</td><td>${pct(x.fee)}</td><td data-tip="연 ${won(x.ann)}">${won(x.ann/12)}</td><td>${x.src||''}</td></tr>`).join('')+'</tbody>';
+  note.textContent='공시된 연 총보수(Expense Ratio) 기준이며, 매매·중개수수료·호가 차이·환전 비용은 포함하지 않습니다.'+(unknown.length?` 보수 정보가 없어 제외한 종목 ${unknown.length}개(개별주 등).`:'')+(usd<=0&&items.some(x=>x.value===0)?'':'');
+ };
+ let rates=[],baseRates=[],usingFallback=false;
+ // 비로그인(Local) 사용자의 수수료 표 수정·삭제는 서버(공용 표)가 아니라 이 브라우저에만 저장하고, 표시할 때 서버 값 위에 덧씌운다.
+ const FL_KEY='ifo_fee_local_v1';
+ const flGet=()=>{try{const o=JSON.parse(localStorage.getItem(FL_KEY)||'{}')||{};return {put:Array.isArray(o.put)?o.put:[],del:Array.isArray(o.del)?o.del:[]};}catch(_){return {put:[],del:[]};}};
+ const flSet=o=>{try{localStorage.setItem(FL_KEY,JSON.stringify(o));return true;}catch(_){return false;}};
+ const flKey=x=>[x.broker,x.product_class,x.channel].join('|');
+ function overlayRates(list){
+  const o=flGet(),dk=new Set(o.del),m=new Map();
+  list.forEach(x=>{if(!dk.has(flKey(x)))m.set(flKey(x),x);});
+  o.put.forEach(x=>m.set(flKey(x),Object.assign({},x,{source_kind:'LOCAL',as_of:x.as_of||new Date().toISOString().slice(0,10)})));
+  return [...m.values()];
+ }
+ function localFee(method,body,qs){
+  const o=flGet();
+  if(method==='PUT'){const k=flKey(body);o.put=o.put.filter(x=>flKey(x)!==k);o.put.push(Object.assign({},body,{as_of:new Date().toISOString().slice(0,10)}));o.del=o.del.filter(x=>x!==k);}
+  else{const q=new URLSearchParams(qs||'');const k=[q.get('broker'),q.get('product_class'),q.get('channel')].join('|');o.put=o.put.filter(x=>flKey(x)!==k);if(!o.del.includes(k))o.del.push(k);}
+  return flSet(o);
+ }
+ const FALLBACK_RATES=[{"broker" : "삼성증권", "product_class" : "HK_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.3, "min_fee" : 400, "min_fee_ccy" : "HKD", "note" : "표준 온라인 수수료(기타 거래세 별도, 이벤트·우대 미반영)", "source_url" : "https://www.samsungpop.com/ux/kor/customer/guide/workproductguide/overseasStockTab2.do", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "삼성증권", "product_class" : "JP_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.3, "min_fee" : 5000, "min_fee_ccy" : "JPY", "note" : "표준 온라인 수수료(기타 거래세 별도, 이벤트·우대 미반영)", "source_url" : "https://www.samsungpop.com/ux/kor/customer/guide/workproductguide/overseasStockTab2.do", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "삼성증권", "product_class" : "KR_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0.0036396, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] 중개형 ISA 평생 우대 KRX 0.0036396%(NXT단일가 0.0029433%). 그 외 계좌는 표준 수수료", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "삼성증권", "product_class" : "KR_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.0147, "min_fee" : 0, "min_fee_ccy" : "", "note" : "국내 기본 온라인(약). 평생 우대 시 약 0.0036%. 사용자 제공 표, 공식 대조 전", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "삼성증권", "product_class" : "US_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0.07, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 신규 3개월 0% 후 0.03~0.07%(블로그). 환전 최대 95%", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "삼성증권", "product_class" : "US_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.25, "min_fee" : 10, "min_fee_ccy" : "USD", "note" : "표준 온라인 수수료(기타 거래세 별도, 이벤트·우대 미반영)", "source_url" : "https://www.samsungpop.com/ux/kor/customer/guide/workproductguide/overseasStockTab2.do", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "키움증권", "product_class" : "KR_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0.0036396, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] 할인 기간(신규 비대면 최대 6개월, 그 외 3개월) KRX 0.0036396%/NXT 0.0031833%. 종료 후 0.015%", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "키움증권", "product_class" : "KR_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.015, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] 키움 이벤트 안내: 할인기간 종료 후 국내 0.015%(KRX)/0.0145%(NXT). 신규 비대면 최대 6개월 할인(유관기관 제비용 제외). 환전 최대 95%는 신청 필요", "source_url" : "https://www.kiwoom.com/e/m/home/event/VEvent20260098View?from=221", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "키움증권", "product_class" : "US_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0.07, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 신규/휴면 3개월 0%(SEC fee 면제), 이후 0.07%(출처마다 0.044~0.1% 상이). 협의 수수료는 예탁자산 1억원 이상 0.044%. 환전 최대 95% 신청 필요", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "키움증권", "product_class" : "US_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.25, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 미국 기본 0.25%(블로그·비교글). 이벤트 3개월 0% 후 0.07%~0.1%(출처마다 다름). 공식 표는 페이지에서 읽히지 않음", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "토스증권", "product_class" : "KR_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.015, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 국내 0.015%(KRX)/0.014%(NXT) 블로그·비교글, 공식 페이지 미대조. 매도 시 거래세 별도", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "토스증권", "product_class" : "US_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0.07, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 프로모션 시 0.07%(기본 0.1%). 환전 정규시간 95%, 그 외 50%", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "토스증권", "product_class" : "US_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.1, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 미국 매수·매도 각 0.1%(주문 건당 10달러 이하 면제), 환전 정규시간 95% 우대(그 외 50%). 블로그 다수 일치하나 공식 페이지 미대조. 매도 SEC fee 약 0.002%", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "메리츠증권", "product_class" : "KR_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] Super365 계좌 ~2026-12-31 국내 수수료 무료(월 약정 200억 한도, 유관기관 제비용 증권사 부담). 이후 0.009%", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "메리츠증권", "product_class" : "KR_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.009, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] Super365 무료 이벤트(~2026.12.31) 이후 온라인 국내 0.009%(ETF/ETN 동일). 현재 Super365 계좌는 국내·미국 수수료·USD 환전 수수료 무료, 국내 유관기관 제비용 증권사 부담(증권거래세 등 고객 부담)", "source_url" : "https://home.imeritz.com/mobile/content/super365/super365_guide.html", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "메리츠증권", "product_class" : "US_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] Super365 계좌 ~2026-12-31 미국 수수료·USD 환전 수수료 무료(매도 제비용 증권사 부담). 이후 0.07%, 환전 95%", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "메리츠증권", "product_class" : "US_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.07, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] Super365 무료 이벤트(~2026.12.31) 이후 미국 등 해외 0.07%, USD 환전 우대 95%. 소수점 거래 0.25%. 매도 시 제비용 0.00206%", "source_url" : "https://home.imeritz.com/mobile/content/super365/super365_guide.html", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "미래에셋증권", "product_class" : "KR_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0.0036, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 평생 우대: 유관기관 제비용만 부과(약 0.0036%). 신규 90일 무료 이벤트(2026-07-01~12-31, 공식 이벤트 페이지) 후 1년 우대", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "미래에셋증권", "product_class" : "KR_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.014, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] 미래에셋 안내: 국내 다이렉트 계좌 0.014%~0.49%(대표수수료, KRX·NXT 포함), 영업점 0.14%~0.49%. 하한값 기준. 환전 우대 1USD당 1원(이벤트, 2차 자료)", "source_url" : "https://digital.securities.miraeasset.com/first-time/", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "미래에셋증권", "product_class" : "US_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0.07, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 신규/휴면 90일 0% 후 0.07%(기간·조건 상이, 오래된 페이지). 환전 우대 1USD당 1원", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "미래에셋증권", "product_class" : "US_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.25, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 미국 기본 0.25%(비교글). 이벤트 90일 0%, 이후 0.07% 등(오래된 페이지, 현재 적용 여부 미확인)", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "한국투자증권", "product_class" : "KR_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0.0036396, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 평생우대(이벤트 기간 개설 계좌 1개 한정 등 조건부). 우대 종료 시 0.0130527~0.0140527%", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "한국투자증권", "product_class" : "KR_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.014, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 카카오뱅크 한투 안내: 평생우대 0.0036396%(조건부), 우대 종료 시 BanKIS 0.0130527%~0.0140527%. robots.txt 가 자동 수집을 막아 공식 페이지 미대조", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "한국투자증권", "product_class" : "US_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0.09, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 신규 3개월 0% 후 평생 0.09%(과거 이벤트, 현재 진행 여부 미확인). 환전 90~95%", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "한국투자증권", "product_class" : "US_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.25, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 미국 기본 0.25%(카카오뱅크 안내·비교글). 이벤트(3개월 0%, 이후 0.09% 등)는 현재 진행 여부 미확인. 환전 우대 90~95%(신청 필요)", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "KB증권", "product_class" : "KR_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0.0044792, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] 비대면 중개형 ISA(2026-12-31 이전 개설) 평생 0.0044792%. 일반 국내주식 평생 우대 이벤트 2026-06-01~2027-05-31", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "KB증권", "product_class" : "KR_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.015, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] KB증권 안내: 국내(비대면) HTS 0.014~0.015%, 모바일 0.119~0.12%(KRX·NXT 포함). 비대면 중개형 ISA(2026.12.31 이전 개설) 평생 0.0044792% 우대. 위 요율은 HTS 기준이며 모바일은 약 8배", "source_url" : "https://welcomemable.kbsec.com/", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "KB증권", "product_class" : "US_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0.03, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] REAL ZERO(2025-10 추첨): 6개월 0% 후 6개월 0.03%, 환전 95% 9개월. 현재 신청 가능 여부 미확인", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "KB증권", "product_class" : "US_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.25, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 미국 기본 0.25%(비교글). 이벤트(6개월 0%+6개월 0.03%, 환전 95% 9개월)는 2025.10 추첨 이벤트로 현재 신청 가능 여부 미확인", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "NH투자증권", "product_class" : "KR_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] 신규/휴면 고객(2026-07-01~12-31 대상) 24개월 국내주식·ETF 수수료와 유관기관 수수료 무료", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "NH투자증권", "product_class" : "KR_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.01, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] 나무증권 안내: 국내 수수료 0.01%(표기). 신규/휴면 고객(2026.07.01~12.31 대상) 24개월 국내 수수료·유관기관 수수료 무료", "source_url" : "https://mynamuhbegin.com/", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "NH투자증권", "product_class" : "US_STOCK_ETF", "channel" : "EVENT", "rate_pct" : 0, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[2차] 나무증권 과거 이벤트: 12개월(최대 2년) 미국주식 0%, 환전 100% 우대(기사). 현재 진행 여부 미확인, 이후 0.09%", "source_url" : "", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}, {"broker" : "NH투자증권", "product_class" : "US_STOCK_ETF", "channel" : "ONLINE", "rate_pct" : 0.09, "min_fee" : 0, "min_fee_ccy" : "", "note" : "[공식] 나무증권 안내: 해외주식 수수료 0.09%(2026.07.01 기준 표기). 약관 예시에는 미국 온라인 0.25%도 병기 — 기본 0.25%인지 0.09%가 현행 요율인지 불명확", "source_url" : "https://mynamuhbegin.com/", "as_of" : "2026-11-17", "source_kind" : "MANUAL"}];
+ const AB_KEY='ifo_acct_broker_v1';
+ const abGet=()=>{try{return JSON.parse(localStorage.getItem(AB_KEY)||'{}')||{};}catch(_){return {};}};
+ const abSet=m=>{try{localStorage.setItem(AB_KEY,JSON.stringify(m));}catch(_){}};
+ function rateOf(b,cls,kind){return rates.find(x=>x.broker===b&&x.product_class===cls&&x.channel===(kind||'ONLINE'));}
+ function badge(x){if(!x)return '';const n=x.note||'';if(x.source_kind==='LOCAL')return '<em class="rb">내 수정(이 브라우저)</em>';if(n.indexOf('[공식]')===0)return '<em class="rb ok">공식 확인</em>';if(x.source_kind==='AUTO')return '<em class="rb ok">공시 수집</em>';if(n.indexOf('[2차]')===0)return '<em class="rb un">미확인(2차 자료)</em>';return '<em class="rb">입력값</em>';}
+ const EV_KEY='ifo_event_fee_v1',EA_KEY='ifo_event_apply_v1';
+ const jget=(k)=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(_){return {};}};
+ const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}};
+ function evRate(b,cls){const m=jget(EV_KEY)[b];if(m){const v=cls==='KR_STOCK_ETF'?m.kr:m.us;if(v!=null&&v!=='')return {rate_pct:Number(v),mine:true,note:m.note||''};}const x=rateOf(b,cls,'EVENT');return x?Object.assign({},x,{mine:false}):null;}
+ function renderEventList(){
+  const el=$('evList');if(!el)return;const m=jget(EV_KEY),ks=Object.keys(m);
+  el.innerHTML=ks.length?'저장된 이벤트 요율: '+ks.map(b=>`${esc(b)} — 국내 ${m[b].kr!=null&&m[b].kr!==''?pct(m[b].kr):'—'} / 미국 ${m[b].us!=null&&m[b].us!==''?pct(m[b].us):'—'}${m[b].note?' ('+esc(m[b].note)+')':''} <a href="#" class="ev-del" data-b="${esc(b)}">삭제</a>`).join(' · '):'아직 저장한 이벤트 요율이 없습니다. 저장하지 않으면 조사된 이벤트 요율(DB)이 있는 경우 그 값을 씁니다.';
+ }
+ function renderAcctCost(){
+  const tb=$('costAcctTable');if(!tb)return;
+  const ov=lastOv,accs=(ov&&ov.accounts)||[],hold=(ov&&ov.holdings)||[],fx=lastFx;
+  if(!accs.length){tb.innerHTML='<tbody><tr><td class="muted-small">등록된 계좌가 없습니다. 계좌를 등록하면 이곳에 표시됩니다.</td></tr></tbody>';return;}
+  const map=abGet(),ea=jget(EA_KEY),bs=[...new Set(rates.map(x=>x.broker))].sort();
+  const krw=h=>{let m=Number(h.market_value)||0;if(String(h.currency||'').toUpperCase()==='USD')m*=fx;return m;};
+  let totKr=0,totUs=0,totFee=0;
+  const rows=accs.map(a=>{
+   const b=map[String(a.id)]||'',hs=hold.filter(h=>h.account_id===a.id);
+   const shares=hs.reduce((n,h)=>n+(Number(h.quantity)||0),0);
+   const kr=hs.filter(h=>h.domestic||String(h.currency||'KRW').toUpperCase()!=='USD').reduce((n,h)=>n+krw(h),0),us=hs.filter(h=>!(h.domestic||String(h.currency||'KRW').toUpperCase()!=='USD')).reduce((n,h)=>n+krw(h),0);
+   const useEv=!!ea[String(a.id)];
+   const pick=cls=>{if(!b)return null;if(useEv){const e=evRate(b,cls);if(e)return Object.assign({ev:true},e);}const x=rateOf(b,cls);return x?Object.assign({ev:false},x):null;};
+   const rk=pick('KR_STOCK_ETF'),ru=pick('US_STOCK_ETF');
+   const fee=((rk?kr*rk.rate_pct/100:0)+(ru?us*ru.rate_pct/100:0))*2;
+   totKr+=kr;totUs+=us;totFee+=fee;
+   const rc=x=>x?`${pct(x.rate_pct)} ${x.ev?'<em class="rb ev">이벤트'+(x.mine?'(내 입력)':'')+'</em>':badge(x)}`:'—';
+   const miss=b&&((kr>0&&!rk)||(us>0&&!ru));
+   return `<tr data-acc="${esc(a.id)}"><td>${esc(a.name)}</td><td>${esc(a.pf_name||'')}</td><td><select class="ac-broker"><option value="">선택 안 함</option>${bs.map(x=>`<option${x===b?' selected':''}>${esc(x)}</option>`).join('')}</select></td><td>${Math.round(shares).toLocaleString('ko-KR')}주</td><td>${won(kr)}</td><td>${won(us)}</td><td>${rc(rk)}</td><td>${rc(ru)}</td><td><label class="ac-ev"><input type="checkbox" class="ac-evchk"${useEv?' checked':''}${b?'':' disabled'}> 이벤트 적용</label></td><td><b>${b?won(fee):'—'}</b>${miss?'<br><span class="muted-small">요율 없는 시장 제외</span>':''}</td></tr>`;
+  }).join('');
+  tb.innerHTML='<thead><tr><th>계좌</th><th>포트폴리오</th><th>증권사</th><th>보유 주식수</th><th>국내 평가</th><th>해외 평가</th><th>국내 요율</th><th>미국 요율</th><th>이벤트</th><th>왕복 추정(×2)</th></tr></thead><tbody>'+rows+`</tbody><tfoot><tr><td colspan="4"><b>합계</b></td><td>${won(totKr)}</td><td>${won(totUs)}</td><td colspan="3"><b>${won(totFee)}</b></td></tr></tfoot>`;
+  $('costAcctNote').textContent='증권사는 이 브라우저에 저장됩니다. 계좌의 보유 종목 평가금액(주식수×현재가)에 수수료율을 곱한 뒤 매수·매도 2회로 ×2 한 대략값이며, 최소수수료·환전 비용·거래세·SEC fee는 포함하지 않습니다. 증권사를 고르지 않은 계좌는 계산하지 않습니다.'+(usingFallback?' (서버 수수료 표가 없어 내장 기본값 사용 중)':'');
+ }
+ function calc(){
+  const b=$('ctBroker').value,c=$('ctClass').value,k=$('ctKind').value,r=rates.find(x=>x.broker===b&&x.product_class===c&&x.channel===k);
+  const out=$('ctResult');if(!r){out.innerHTML='<span class="muted-small">선택한 조합의 수수료율이 없습니다.</span>';return;}
+  const amt=(Number($('ctAmt').value)||0)*10000;let fee=amt*r.rate_pct/100,minTxt='';
+  const fx=Number(window.__usdkrw)||0;
+  if(r.min_fee>0){minTxt=` · 최소 ${r.min_fee_ccy} ${Number(r.min_fee).toLocaleString('ko-KR')}`;if(r.min_fee_ccy==='USD'&&fx>0)fee=Math.max(fee,r.min_fee*fx);}
+  out.innerHTML=`<div class="cost-tile"><span>${k==='EVENT'?'이벤트·우대 수수료율':'매매수수료율'}</span><b>${pct(r.rate_pct)}</b></div><div class="cost-tile"><span>1회 수수료(추정)</span><b>${won(fee)}</b></div><div class="cost-tile"><span>매수+매도 왕복</span><b>${won(fee*2)}</b></div>`;
+  $('ctNote').innerHTML=(usingFallback?'<b>서버에 저장된 수수료 표가 없어 내장 기본값(2026-11-17 조사)으로 계산합니다.</b> ':'')+`${r.broker} ${k==='EVENT'?'이벤트·우대':'기본 온라인'}${minTxt} · 기준일 ${r.as_of} · ${r.source_kind==='AUTO'?'공시 페이지에서 자동 수집':'직접·수동 입력'}.${r.note?' '+r.note.replace(/</g,'&lt;'):''} 기타 거래세·환전 비용은 별도이며 실제 수수료는 증권사에서 확인하세요.`;
+ }
+ const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+ function renderFeeTable(){
+  const tb=$('feeTable');if(!tb)return;
+  const KN={ONLINE:'기본',EVENT:'이벤트·우대'};
+  tb.innerHTML='<thead><tr><th>증권사</th><th>시장</th><th>종류</th><th>수수료율(%)</th><th>최소</th><th>설명·출처</th><th></th></tr></thead><tbody>'+rates.map((x,i)=>`<tr data-i="${i}"><td>${esc(x.broker)}</td><td>${CLS[x.product_class]||esc(x.product_class)}</td><td>${KN[x.channel]||esc(x.channel)}</td><td><input class="fe-rate" type="number" step="0.0001" min="0" value="${x.rate_pct}"></td><td><input class="fe-min" type="number" step="1" min="0" value="${x.min_fee||''}" placeholder="${esc(x.min_fee_ccy)}"></td><td><input class="fe-note" value="${esc(x.note)}"></td><td><button type="button" class="fe-save">저장</button> <button type="button" class="fe-del secondary">삭제</button></td></tr>`).join('')+'</tbody>';
+  $('faBrokers').innerHTML=[...new Set(rates.map(x=>x.broker))].map(b=>`<option value="${esc(b)}">`).join('');
+ }
+ async function sendFee(method,body,qs){
+  const msg=$('feeMsg');
+  try{const r=await fetch('/api/v1/public/broker_fees'+(qs||''),{method,credentials:'same-origin',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+   if(r.status===401){ // 비로그인: 공용 표는 건드리지 않고 이 브라우저에만 저장한다
+    if(!localFee(method,body,qs)){msg.textContent='이 브라우저에 저장하지 못했습니다.';return false;}
+    msg.textContent=(method==='DELETE'?'이 브라우저에서 삭제했습니다':'이 브라우저에 저장했습니다')+' (로그인하면 서버 표에도 저장할 수 있습니다).';return true;}
+   if(!r.ok){let m='';try{m=(await r.json()).error||'';}catch(_){}msg.textContent='저장하지 못했습니다. '+m;return false;}
+   msg.textContent='저장했습니다.';usingFallback=false;return true;}catch(e){msg.textContent='저장하지 못했습니다: '+e.message;return false;}
+ }
+ async function reloadRates(){try{const x=await getJSON('/api/v1/public/broker_fees');if(x.length){baseRates=x;usingFallback=false;}}catch(_){}rates=overlayRates(baseRates);fillBrokers();renderFeeTable();renderAcctCost();}
+ function fillBrokers(){
+  const bs=[...new Set(rates.map(x=>x.broker))].sort();const cur=$('ctBroker').value;
+  $('ctBroker').innerHTML=bs.map(x=>`<option>${esc(x)}</option>`).join('');if(bs.includes(cur))$('ctBroker').value=cur;
+  fillClass();
+ }
+ function fillClass(){
+  const cs=[...new Set(rates.filter(x=>x.broker===$('ctBroker').value&&x.channel===$('ctKind').value).map(x=>x.product_class))];
+  const cur=$('ctClass').value;$('ctClass').innerHTML=cs.map(x=>`<option value="${x}">${CLS[x]||esc(x)}</option>`).join('');if(cs.includes(cur))$('ctClass').value=cur;calc();
+ }
+ async function initTrade(){
+  try{baseRates=await getJSON('/api/v1/public/broker_fees');}catch(_){baseRates=[];}
+  if(!baseRates.length){baseRates=FALLBACK_RATES.slice();usingFallback=true;}
+  rates=overlayRates(baseRates);
+  if(!rates.length){$('ctResult').innerHTML='<span class="muted-small">등록된 증권사 수수료 정보가 아직 없습니다. 아래에서 직접 추가할 수 있습니다.</span>';}
+  fillBrokers();renderFeeTable();renderAcctCost();
+  $('costAcctTable').addEventListener('change',e=>{if(!e.target.classList.contains('ac-broker'))return;const id=e.target.closest('tr').dataset.acc,m=abGet();if(e.target.value)m[id]=e.target.value;else delete m[id];abSet(m);renderAcctCost();});
+  $('costAcctTable').addEventListener('change',e=>{if(!e.target.classList.contains('ac-evchk'))return;const id=e.target.closest('tr').dataset.acc,m=jget(EA_KEY);if(e.target.checked)m[id]=1;else delete m[id];jset(EA_KEY,m);renderAcctCost();});
+  $('evBroker').innerHTML=[...new Set(rates.map(x=>x.broker))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+  $('evSave').addEventListener('click',async()=>{
+   const b=$('evBroker').value,kr=$('evKr').value,us=$('evUs').value,note=$('evNote').value;
+   if(!b||(kr===''&&us==='')){$('feeMsg').textContent='';$('evList').textContent='증권사와 국내 또는 미국 이벤트 수수료율을 입력하세요.';return;}
+   const m=jget(EV_KEY);m[b]={kr:kr===''?null:Number(kr),us:us===''?null:Number(us),note};jset(EV_KEY,m);
+   // 로그인 상태면 서버 수수료 표에도 이벤트 요율로 함께 저장(실패해도 이 브라우저 저장은 유지)
+   let srv='';
+   for(const [cls,v] of [['KR_STOCK_ETF',kr],['US_STOCK_ETF',us]]){if(v==='')continue;try{const r=await fetch('/api/v1/public/broker_fees',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({broker:b,product_class:cls,channel:'EVENT',rate_pct:Number(v),note:note||'직접 입력 이벤트 요율'})});srv=r.ok?'서버에도 저장했습니다.':(r.status===401?'로그인하면 서버에도 저장됩니다.':'서버 저장 실패');}catch(_){srv='서버 저장 실패';}}
+   renderEventList();renderAcctCost();$('evList').insertAdjacentHTML('beforeend',' · <b>저장했습니다.</b> '+srv);
+   if(srv.indexOf('서버에도')===0)reloadRates();
+  });
+  $('evList').addEventListener('click',e=>{const a=e.target.closest('.ev-del');if(!a)return;e.preventDefault();const m=jget(EV_KEY);delete m[a.dataset.b];jset(EV_KEY,m);renderEventList();renderAcctCost();});
+  renderEventList();
+  $('ctBroker').addEventListener('change',fillClass);$('ctKind').addEventListener('change',fillClass);$('ctClass').addEventListener('change',calc);$('ctAmt').addEventListener('input',calc);
+  $('feeTable').addEventListener('click',async e=>{
+   const tr=e.target.closest('tr[data-i]');if(!tr)return;const x=rates[Number(tr.dataset.i)];
+   if(e.target.classList.contains('fe-save')){
+    const ok=await sendFee('PUT',{broker:x.broker,product_class:x.product_class,channel:x.channel,rate_pct:Number(tr.querySelector('.fe-rate').value),min_fee:Number(tr.querySelector('.fe-min').value)||0,min_fee_ccy:x.min_fee_ccy,note:tr.querySelector('.fe-note').value,source_url:x.source_url});
+    if(ok)await reloadRates();
+   }else if(e.target.classList.contains('fe-del')){
+    if(!confirm(x.broker+' '+(CLS[x.product_class]||x.product_class)+' '+x.channel+' 항목을 삭제할까요? 되돌릴 수 없습니다.'))return;
+    const ok=await sendFee('DELETE',null,'?broker='+encodeURIComponent(x.broker)+'&product_class='+encodeURIComponent(x.product_class)+'&channel='+encodeURIComponent(x.channel));
+    if(ok)await reloadRates();
+   }
+  });
+  $('faSave').addEventListener('click',async()=>{
+   const body={broker:$('faBroker').value,product_class:$('faClass').value,channel:$('faKind').value,rate_pct:Number($('faRate').value),min_fee:Number($('faMin').value)||0,min_fee_ccy:$('faCcy').value,note:$('faNote').value};
+   if(!body.broker||$('faRate').value===''){$('feeMsg').textContent='증권사와 수수료율을 입력하세요.';return;}
+   if(await sendFee('PUT',body)){await reloadRates();['faBroker','faRate','faMin','faCcy','faNote'].forEach(i=>$(i).value='');}
+  });
+ }
+ initTrade();
+})();
+</script>
+<script>
+/* 홈 '오늘의 내 상태': 경계선 신호등·이번 달 분배금(추정)·할 일. 읽기 전용, 데이터가 없으면 숨김. */
+(function(){
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const won=n=>Math.round(n||0).toLocaleString('ko-KR')+'원';
+ let tok=0;
+ // 홈은 Local 데이터를 위해 fetch 를 가로채므로, 서버(로그인) 값은 XHR 로 직접 읽는다.
+ const xhr=u=>new Promise(res=>{try{const x=new XMLHttpRequest();x.open('GET',u);x.withCredentials=true;x.onload=()=>{let j=null;try{j=JSON.parse(x.responseText)}catch(_){}res({ok:x.status>=200&&x.status<300,status:x.status,json:j})};x.onerror=()=>res({ok:false,status:0,json:null});x.send();}catch(_){res({ok:false,status:0,json:null});}});
+ window.renderTodayStrip=async function(ov,fx){
+  const el=document.getElementById('todayStrip');if(!el)return;const my=++tok;
+  let hold=(ov&&ov.holdings)||[],accs=(ov&&ov.accounts)||[],scope='실제투자 미지정 · 활성 계좌 전체 기준';
+  const rp=window.__realPf; // 실제투자로 지정한 포트폴리오만으로 계산
+  if(rp){const ra=accs.filter(a=>a.pf_id!=null?Number(a.pf_id)===rp.id:a.pf_name===rp.name);const ids=new Set(ra.map(a=>a.id));accs=ra;hold=hold.filter(h=>ids.has(h.account_id));scope='실제투자 포트폴리오('+rp.name+') · 활성 계좌 기준';}
+  if(!hold.length&&!accs.length){el.hidden=true;return;}
+  const usd=Number(fx)||0,toKrw=(v,c)=>String(c).toUpperCase()==='USD'?(usd>0?v*usd:0):v;
+  const total=hold.reduce((s,h)=>s+toKrw(Number(h.market_value)||0,h.currency),0);
+  const cashK=accs.reduce((s,x)=>s+(Number(x.cash_krw)||0)+toKrw(Number(x.cash_usd)||0,'USD'),0),allK=total+cashK;
+  // 보유종목 수익률 = (평가금액 − 매입금액) ÷ 매입금액. 예수금 제외, 달러는 같은 환율로 원화 환산(포트폴리오 화면의 원가 대비 수익률과 같은 기준).
+  const costK=hold.reduce((s,h)=>s+toKrw((Number(h.buy_price)||0)*(Number(h.quantity)||0),h.currency),0);
+  const hasCost=costK>0&&hold.every(h=>h.buy_price!=null&&!(String(h.currency).toUpperCase()==='USD'&&!(usd>0)));
+  const retPct=hasCost?(total-costK)/costK*100:null;
+  const retHtml=retPct==null?'':' <small style="font-size:13px;font-weight:800;color:'+(retPct>=0?'#d0503f':'#3a6fb5')+'">'+(retPct>=0?'+':'')+retPct.toFixed(2)+'%</small>';
+  const st={lvl:'none',lvlTxt:'확인 중…',lvlTip:'',divTxt:'…',divSub:'계산 중',divCmp:'',finAmt:null,finRest:'',done:0};
+  const draw=()=>{
+  if(my!==tok)return;
+  const lvl=st.lvl,lvlTxt=st.lvlTxt,lvlTip=st.lvlTip,divTxt=st.divTxt,divSub=st.divSub,divCmp=st.divCmp;
+  const todo=[];
+  let map={};try{map=JSON.parse(localStorage.getItem('ifo_acct_broker_v1')||'{}')||{};}catch(_){}
+  const noBroker=accs.filter(a=>!map[String(a.id)]).length;
+  if(noBroker>0)todo.push(['수수료 탭에서 증권사를 고르지 않은 계좌 '+noBroker+'개','cost']);
+  const zero=hold.filter(h=>h.buy_price!=null&&Number(h.buy_price)===0).length;
+  if(zero>0)todo.push(['평단가가 0원인 종목 '+zero+'개(수익률이 정확하지 않을 수 있음)','']);
+  if(lvl==='caution'||lvl==='over')todo.push(['금융소득 경계선 '+lvlTxt+' — 세부 내용 확인','fin']);
+  todo.push(['거래내역 CSV로 보유 종목 한 번에 가져오기','imp']);
+  const dot={safe:'#3d9a6a',caution:'#d9a21b',over:'#d0503f',none:'#b9b09c'}[lvl]||'#b9b09c';
+  const ea=t=>esc(t).replace(/"/g,'&quot;');
+  const tipA='보유종목 '+won(total)+(retPct==null?'':' (매입 '+won(costK)+' 대비)')+' + 예수금 '+won(cashK)+' · '+scope+' · '+hold.length+'개 보유 · 계좌 '+accs.length+'개';
+  el.innerHTML='<div class="ts-card" title="'+ea(tipA)+'"><span>총자산(예수금 포함)</span><b>'+won(allK)+retHtml+'</b><em>보유종목 '+won(total)+(retPct==null?'':' (매입 '+won(costK)+' 대비)')+' + 예수금 '+won(cashK)+' · '+esc(scope)+' · '+hold.length+'개 보유 · 계좌 '+accs.length+'개</em></div>'
+   +'<div class="ts-card" title="'+ea(lvlTip||'종합과세·건보 피부양자 기준(추정)')+'"><span>금융소득 경계선</span>'+(st.finAmt!=null?'<b>'+won(st.finAmt)+'</b><em><i class="ts-dot" style="background:'+dot+'"></i>'+esc(lvlTxt)+' · '+esc(st.finRest)+'</em>':'<b><i class="ts-dot" style="background:'+dot+'"></i>'+esc(lvlTxt)+'</b><em>'+esc(lvlTip||'종합과세·건보 피부양자 기준(추정)')+'</em>')+'</div>'
+   +'<div class="ts-card" title="'+ea((divCmp?(st.divPrev||'')+' → '+divCmp+'\n':'')+divSub)+'"><span>이번 달 예상 분배금</span><b>'+divTxt+'</b><em>'+esc(divCmp||divSub)+' · <a href="/local/cashflow">월별 보기</a></em></div>'
+   +'<div class="ts-card ts-fee" id="tsFee"><span>월 보수 합계(추정)</span><b id="tsFeeVal">—</b><em id="tsFeeSub">보유 종목 보수를 불러오는 중</em></div>';
+  el.hidden=false;
+  try{window.__fillStripFee&&window.__fillStripFee();}catch(_){}
+  if(st.done>=2){try{localStorage.setItem('ifo_strip_v2',el.innerHTML);}catch(_){}}
+  };
+  draw();
+  const pLvl=(async()=>{
+  let lvl='none',lvlTxt='확인 불가',lvlTip='';
+  try{const mj=await (window.__meP||xhr('/api/v1/auth/me').then(r=>r.ok?r.json:null)).catch(()=>null);
+   if(mj&&Number(mj.id)>0&&mj.mode!=='local'){const r=await xhr('/api/v1/pro/alerts');if(r.ok&&r.json){const j=r.json;lvl=j.level||'safe';lvlTxt={safe:'안전',caution:'주의',over:'초과'}[lvl]||'확인';lvlTip=((j.alerts||[])[0]||{}).message||'';}else{lvlTxt='확인 불가';}}
+   else{ // Local(비로그인): 이 브라우저 데이터로 계산한 올해 금융소득을 종합과세 기준과 비교한다.
+    const s=await (window.__taxP||window.fetch('/api/pf_tax/summary',{credentials:'same-origin',headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():null));
+    if(s&&s.ok!==false&&Number.isFinite(Number(s.fin_b))){
+     const th=Number(s.comp_threshold)||20000000,amt=Number(s.fin_c==null?s.fin_b:s.fin_c),ratio=th>0?amt/th*100:0;
+     lvl=ratio>=100?'over':ratio>=80?'caution':'safe';lvlTxt={safe:'안전',caution:'주의',over:'초과'}[lvl];
+     lvlTip='올해 금융소득 '+won(amt)+' / 종합과세 기준 '+won(th)+' ('+Math.round(ratio)+'%) · 추정치';
+     st.finAmt=amt;st.finRest='종합과세 기준 '+won(th)+' ('+Math.round(ratio)+'%) · 추정치';
+    }
+   }
+  }catch(_){lvlTxt='확인 불가';}
+  st.lvl=lvl;st.lvlTxt=lvlTxt;st.lvlTip=lvlTip;st.done++;draw();
+  })();
+  const pDiv=(async()=>{
+  let divTxt='—',divSub='지급 이력 없음';
+  try{const ids=[...new Set(hold.map(h=>Number(h.asset_id)).filter(Boolean))];
+   if(ids.length){const now=new Date(),f=new Date(now.getFullYear()-1,now.getMonth(),now.getDate()+1);const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const r=await xhr('/api/v1/public/asset_distributions?asset_ids='+ids.join(',')+'&from='+ymd(f)+'&to='+ymd(now));
+    if(r.ok&&Array.isArray(r.json)){const ds=r.json;const qty=new Map();hold.forEach(h=>qty.set(Number(h.asset_id),(qty.get(Number(h.asset_id))||0)+(Number(h.quantity)||0)));
+     // 월별 합계(지난 12개월 지급 이력 기준). 이번 달에 지급 이력이 없으면 가장 가까운 다음 지급월을 보여 준다.
+     const byM=new Array(13).fill(0),cnt=new Array(13).fill(0),mg=new Array(13).fill(false);
+     ds.forEach(d=>{const day=d.pay_date||d.ex_date;const m=Number(String(day).slice(5,7));if(!(m>=1&&m<=12))return;if(!(d.amount_per_share>0&&d.amount_per_share<1e7))return;const a=toKrw(d.amount_per_share*(qty.get(Number(d.asset_id))||0),d.currency);if(a>0){byM[m]+=a;cnt[m]++;if(d.from_manager)mg[m]=true;}});
+     const cur=now.getMonth()+1;let pick=0;for(let k=0;k<12;k++){const m=((cur-1+k)%12)+1;if(byM[m]>0){pick=m;break;}}
+     {const pm=((cur+10)%12)+1;if(pick&&byM[pm]>0){const d=byM[pick]-byM[pm],pc=d/byM[pm]*100;st.divCmp='지난달 대비 '+(d>=0?'+':'-')+won(Math.abs(d))+' ('+(pc>=0?'+':'')+pc.toFixed(1)+'%)';st.divPrev='지난달 '+won(byM[pm]);}else if(pick)st.divCmp='지난달 지급 이력 없음';}
+     if(pick){divTxt=won(byM[pick])+(mg[pick]?' <small>(운용사)</small>':'');divSub=(pick===cur?'지난해 같은 달 지급 이력 기준':'이번 달 이력 없음 · 다음 지급월 '+pick+'월 이력 기준')+' · '+cnt[pick]+'건(세전 추정)';}}}}catch(_){}
+  st.divTxt=divTxt;st.divSub=divSub;st.done++;draw();
+  })();
+  await Promise.all([pLvl,pDiv]);
+ };
+})();
+</script>
+<script>
+(function(){
+ var L=[['L1','평가금액','계좌별 평가금액'],['L2','원금·입출금','원금과 입출금'],['L3','분배금','분배금 수령'],['L4','종목·수량','종목과 수량'],['L5','평단가·매도','평단가와 매도']];
+ function draw(){
+  var lv=(window.IFOSample&&window.IFOSample.level)?window.IFOSample.level:null;
+  Promise.resolve(lv?lv():0).then(function(n){
+   n=+n||0; var box=document.getElementById('v2pSteps'); if(!box)return; box.innerHTML='';
+   L.forEach(function(x,i){var d=document.createElement('a');d.href='/portfolio';d.className='v2p-step'+(i<n?' done':'')+(i===n?' next':'');d.innerHTML='<i>'+x[0]+'</i><span>'+x[1]+'</span>';box.appendChild(d);});
+   document.getElementById('v2pText').textContent=n?('현재 '+L[n-1][0]+' · '+L[n-1][1]+'까지 입력됨'):'아직 입력된 자료가 없습니다';
+   document.getElementById('v2pNext').textContent=n>=5?'모든 단계가 입력되었습니다. 세금·수익률 계산이 가장 정확한 상태입니다.':'다음 단계: '+L[n][2]+'을(를) 입력하면 더 많은 계산이 채워집니다. (포트폴리오 관리에서 입력)';
+  }).catch(function(){});
+ }
+ window.addEventListener('load',function(){setTimeout(draw,600);});
+ window.addEventListener('ifo-data-changed',draw);
+})();
+</script>
+<script>
+(function(){
+ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+ function paint(ov,fx){
+  var b=document.getElementById('v2hBody');if(!b)return;
+  var usd=Number(fx)||0;
+  var hs=((ov&&ov.holdings)||[]).map(function(h){var v=Number(h.market_value)||0;if(String(h.currency||'').toUpperCase()==='USD')v=usd>0?v*usd:0;return {name:h.name,v:v};}).filter(function(x){return x.v>0;}).sort(function(a,c){return c.v-a.v;});
+  var tot=hs.reduce(function(a,x){return a+x.v;},0);
+  if(!hs.length){b.innerHTML='<span class="muted-small">보유 종목이 없습니다. 포트폴리오 관리에서 종목을 입력하세요.</span><div class="v2h-foot"><a href="/local/portfolio?v=holdings">more ›</a></div>';return;}
+  b.innerHTML='<table class="p27-table"><thead><tr><th>#</th><th>종목</th><th>평가금액</th><th>비중</th></tr></thead><tbody>'+hs.slice(0,5).map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+Math.round(x.v).toLocaleString('ko-KR')+'원</td><td>'+(tot>0?(x.v/tot*100).toFixed(1):'0.0')+'%</td></tr>';}).join('')+'</tbody></table><div class="v2h-foot">'+(hs.length>5?'외 '+(hs.length-5)+'개 · ':'')+'<a href="/local/portfolio?v=holdings">more ›</a></div>';
+ }
+ function wrap(){
+  var o=window.renderHomeCosts;if(typeof o!=='function'||o.__v2)return false;
+  var w=function(ov,fx){try{paint(ov,fx);}catch(_){}return o.apply(this,arguments);};w.__v2=1;window.renderHomeCosts=w;return true;
+ }
+ if(!wrap()){var n=0,iv=setInterval(function(){if(wrap()||++n>100)clearInterval(iv);},200);}
+})();
+</script>
+<script>
+/* 금융소득·상세비교 레이어 팝업: 세금 상자 위에 그 자리에서 열고 닫는다 */
+(function(){
+ var tax=document.getElementById('homeTab-tax'),ex=document.getElementById('homeTab-extra');
+ var fin=document.getElementById('v2TaxFinBtn'),cmp=document.getElementById('v2TaxCmpBtn'),cls=document.getElementById('v2TaxPopClose'),cost=document.getElementById('v2CostBtn'),ttl=document.getElementById('v2TaxPopTitle');
+ function rs(){try{window.dispatchEvent(new Event('resize'));}catch(_){}}
+ function taxSet(mode){
+  if(!tax)return;
+  var same=mode&&tax.classList.contains('v2-popopen')&&tax.classList.contains('v2-pop-'+mode);
+  tax.classList.remove('v2-popopen','v2-pop-fin','v2-pop-cmp');
+  if(mode&&!same){tax.classList.add('v2-popopen','v2-pop-'+mode);if(ttl)ttl.textContent=mode==='fin'?'금융소득':'상세 비교';rs();}
+ }
+ function costSet(on){if(ex)ex.classList.toggle('v2-costopen',on);}
+ if(fin)fin.addEventListener('click',function(){taxSet('fin');});
+ if(cmp)cmp.addEventListener('click',function(){taxSet('cmp');});
+ if(cls)cls.addEventListener('click',function(){taxSet(null);});
+ if(cost)cost.addEventListener('click',function(){costSet(!(ex&&ex.classList.contains('v2-costopen')));});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){taxSet(null);costSet(false);}});
+})();
+</script>
+<script>
+(function(){
+var tip=document.createElement('div');tip.id='v2tip';document.body.appendChild(tip);
+function text(el){var t=el.getAttribute('data-tip')||'';var sel=el.getAttribute('data-tipsrc');if(sel){document.querySelectorAll(sel).forEach(function(s){if(s.textContent.trim())t=(t?t+'\n':'')+s.textContent.trim();});}return t;}
+function find(n){while(n&&n!==document){if(n.nodeType===1&&(n.hasAttribute('title')||n.hasAttribute('data-tip')||n.hasAttribute('data-tipsrc')))return n;n=n.parentNode;}return null;}
+function pos(e){tip.style.maxWidth=(cur&&cur.id==='homeHero')?'720px':'';var w=tip.offsetWidth,h=tip.offsetHeight,x=e.clientX+14,y=e.clientY+18;
+ if(cur&&cur.id==='homeHero'){var pn=document.querySelector('.investment-main-panel');if(pn){var pr=pn.getBoundingClientRect();x=Math.max(8,Math.min(pr.left,innerWidth-w-8));y=pr.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,innerHeight-h-8);tip.style.left=x+'px';tip.style.top=y+'px';return;}} // 그래프 설명은 그래프를 가리지 않게 패널 바로 아래에 띄운다
+if(x+w>innerWidth-8)x=Math.max(8,e.clientX-w-14);if(y+h>innerHeight-8)y=Math.max(8,e.clientY-h-14);tip.style.left=x+'px';tip.style.top=y+'px';}
+var cur=null;
+document.addEventListener('mouseover',function(e){var el=find(e.target);if(!el){if(cur){cur=null;tip.style.display='none';}return;}
+ if(el.hasAttribute('title')){el.setAttribute('data-tip',el.getAttribute('title'));el.removeAttribute('title');}
+ var t=text(el);if(!t){return;}cur=el;tip.textContent=t;tip.style.display='block';pos(e);});
+document.addEventListener('mousemove',function(e){if(cur)pos(e);});
+document.addEventListener('mouseout',function(e){if(cur&&!cur.contains(e.relatedTarget)){cur=null;tip.style.display='none';}});
+document.addEventListener('focusin',function(e){var el=find(e.target);if(!el)return;if(el.hasAttribute('title')){el.setAttribute('data-tip',el.getAttribute('title'));el.removeAttribute('title');}var t=text(el);if(!t)return;var r=el.getBoundingClientRect();cur=el;tip.textContent=t;tip.style.display='block';pos({clientX:r.left,clientY:r.bottom});});
+document.addEventListener('focusout',function(){cur=null;tip.style.display='none';});
+})();
+</script>
+<script>
+(function(){
+ var pan=document.querySelector('.investment-main-panel'),lg=document.getElementById('investmentLegend'),ml=document.getElementById('investmentMiniList'),cw=document.querySelector('.main-chart-wrap');if(!pan||!lg||!ml)return;
+ var t=null;function open(){clearTimeout(t);pan.classList.add('v2-minis-open');}
+ function close(){clearTimeout(t);t=setTimeout(function(){pan.classList.remove('v2-minis-open');},250);}
+ lg.addEventListener('mouseenter',open);lg.addEventListener('mouseleave',close);ml.addEventListener('mouseenter',open);ml.addEventListener('mouseleave',close);if(cw){cw.addEventListener('mouseenter',open);cw.addEventListener('mouseleave',close);}
+})();
+</script>
+<script>
+/* 화면 축소(zoom)로 한 화면에 맞추던 방식을 끈다: 숨은 요소 높이까지 재서 홈이 너무 작게 줄고 왼쪽에 몰리며, 그래프 좌표(시작/오늘 표시·마우스 위치)가 어긋났다. 홈은 원래 크기로 두고 세로로 스크롤한다. */
+(function(){try{document.documentElement.style.zoom='';}catch(_){}})();
+</script>
+<script>
+(function(){
+ window.__fillStripFee=function(){
+  var v=document.getElementById('tsFeeVal'),sub=document.getElementById('tsFeeSub'),c=window.__ifoCostSum;
+  if(!v||!sub||!c)return;
+  var w=function(n){return Math.round(n).toLocaleString('ko-KR')+'원';};
+  if(!(c.cover>0)){v.textContent='—';sub.textContent='보수 정보가 있는 종목이 없습니다';return;}
+  v.textContent=w(c.monthly)+(c.rate!=null?' / '+c.rate.toFixed(3)+'%':'');
+  sub.textContent='종목별 총보수 × 평가금액 · 연 '+w(c.annual);
+ };
+ window.__fillStripFee();
+
+ (function(){var tr=document.querySelector('.topbar .topright'),sb=document.querySelector('.sidebar');if(tr&&sb)sb.appendChild(tr);})();
+ var btn=document.getElementById('v2CondBtn'),d=document.querySelector('details.v2-cond');
+ if(btn&&d)btn.onclick=function(){d.open=!d.open;btn.classList.toggle('on',d.open);btn.setAttribute('aria-expanded',d.open?'true':'false');};
+})();
+</script><script src="/a/sync-pill.js?v=4"></script><script src="/a/onboarding.js?v=7"></script><script src="/a/home_tc5.js?v=14"></script><script src="/a/backup.js"></script></body></html>

@@ -1,0 +1,1302 @@
+/* 홈 화면 전용 스타일. 색상 변수(--gold2, --blue 등)는 home.html 의 :root 값을 그대로 쓴다. */
+.home-badge{display:inline-block;font-size:9px;font-weight:800;padding:4px 8px;border-radius:6px;background:var(--gold2);color:#987544;margin:2px 0 4px}
+.home-summary{margin-top:12px}
+.home-summary .table td:first-child{color:#777168;white-space:nowrap}
+.home-summary .table td:last-child{text-align:right;font-weight:750;color:#4d6586}
+.home-summary-note{font-size:9px;color:#9a958b;line-height:1.6;margin:12px 0 0}
+.home-empty{margin-top:12px}
+.home-go{text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer}
+.home-note{grid-column:1/-1}
+a.linkbtn{text-decoration:none;cursor:pointer}
+#page-home .table th:not(:first-child),#page-home .table td:not(:first-child){text-align:right}
+#page-home #homeResult .table,#page-home #homeSummary .table{table-layout:fixed}
+#page-home .table th:first-child,#page-home .table td:first-child{width:28%}
+#homeShowResult,#homeReset{width:150px;text-align:center}
+.home-tplrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.home-tplrow .btn{width:100%;text-align:center}
+.home-tpl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1ede6;font-size:11px}
+.home-tpl p{margin:2px 0 0}
+.home-tiles{gap:10px}
+.home-tiles .tile{padding:12px;min-height:0}
+.home-tiles .tile h3{margin:0}
+.home-tiles .tile p{min-height:0;margin:4px 0 0}
+.home-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.home-line .muted{margin:0}
+.home-line .tiny{white-space:nowrap;margin:0}
+.home-tipwrap{position:relative}
+.home-tipbody{display:none;position:absolute;left:0;right:0;bottom:100%;z-index:20;background:#fffdf8;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(60,50,30,.12);padding:10px 12px}
+.home-tipbody:empty{display:none!important}
+.home-tipwrap:hover>.home-tipbody{display:block}
+.home-tipbody p{margin:0 0 4px}
+
+a.card,a.card:hover,a.card:visited{color:inherit;text-decoration:none}
+
+
+/* 질문 중심 홈 화면 */
+.home-start{margin-top:8px}
+.home-start-head h2{margin:0 0 5px}
+.home-start-head p{margin:0 0 15px}
+.home-question-grid{gap:12px}
+.home-question-card{display:flex;flex-direction:column;gap:7px;padding:19px;text-decoration:none;color:inherit;min-height:178px;border:1px solid var(--line);transition:.16s}
+.home-question-card:hover{transform:translateY(-2px);border-color:#c9d3df;box-shadow:0 7px 20px rgba(50,60,75,.06)}
+.home-question-card h3{font-size:16px;margin:3px 0}
+.home-question-card p{font-size:12px;color:#777b84;line-height:1.65;margin:0;flex:1}
+.home-qno{font-size:9px;letter-spacing:.08em;font-weight:800;color:#8a8d94}
+.home-qfoot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--line);font-size:11px;font-weight:750;color:var(--blue)}
+.home-qfoot b{font-size:15px}
+.home-question-primary{background:#f4f6f9;border-color:#cbd5e1}
+.home-q-highlight{align-self:flex-start;padding:4px 7px;border-radius:6px;background:#e8edf4;color:#4b6481;font-size:10px;font-weight:750}
+.home-start-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line);font-size:11px;color:#85858a}
+.home-start-bottom a{font-weight:750;color:var(--blue);text-decoration:none}
+.home-b1-shortcut{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:15px}
+.home-b1-shortcut h2{margin:3px 0 5px}
+.home-b1-shortcut p{max-width:720px;margin:0;line-height:1.6}
+.home-b1-shortcut .btn{flex:none;text-decoration:none}
+.home-legacy-links{margin-top:24px}
+.home-legacy-links h2{margin:0 0 4px;font-size:16px}
+.home-legacy-links .grid{margin-top:12px}
+@media(max-width:760px){
+ .home-question-grid{grid-template-columns:1fr}
+ .home-question-card{min-height:0}
+ .home-start-bottom,.home-b1-shortcut{align-items:flex-start;flex-direction:column}
+ .home-b1-shortcut .btn{width:100%;text-align:center}
+}
+
+
+/* IFONLYI 투자 차트: 숫자 축, 투자별 시작점, hover readout */
+#page-home .investment-home{width:100%}
+#page-home .investment-heading{display:flex;align-items:center;justify-content:flex-start;margin:2px 0 18px}
+#page-home .investment-heading-title{display:flex;align-items:center;gap:13px}
+#page-home .investment-heading-title h1{font-size:27px;letter-spacing:-1.2px;margin:0;color:#2d3440}
+#page-home .heading-dot{font-size:25px;color:#b2b7c0}
+#page-home .investment-heading-meta{margin-left:16px}
+#page-home .demo-label{padding:4px 8px;border-radius:5px;background:#f0f1f3;color:#777f89;font-size:9px}
+#page-home .investment-main-panel{background:#fff;border:1px solid #e5e8ed;border-radius:15px;padding:17px 18px 12px;box-shadow:0 8px 26px rgba(36,48,66,.045)}
+#page-home .investment-panel-head{display:flex;flex-direction:column;gap:12px}
+#page-home .investment-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#page-home .legend-item{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:#777f8b;padding:3px 0;font-size:10px;font-weight:650}
+#page-home .legend-item.active{color:#303947;font-weight:800}
+#page-home .legend-swatch{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
+#page-home .actual-swatch{background:#3285d5}#page-home .v1-swatch{background:#ed925d}#page-home .v2-swatch{background:#36a58a}#page-home .v3-swatch{background:#9876d5}#page-home .all-swatch{background:linear-gradient(90deg,#3285d5 0 25%,#ed925d 25% 50%,#36a58a 50% 75%,#9876d5 75%)}
+#page-home .investment-periods{display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+#page-home .investment-periods button{border:0;background:transparent;color:#8b929c;border-radius:6px;padding:6px 10px;font-size:10px}
+#page-home .investment-periods button.selected{background:#edf2f8;color:#42688e;font-weight:800}
+#page-home .investment-value-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px 0 6px}
+#page-home .value-summary{border-left:2px solid #e7ebf0;padding:2px 9px;min-width:0}
+#page-home .value-summary:nth-child(1){border-color:#3285d5}#page-home .value-summary:nth-child(2){border-color:#ed925d}#page-home .value-summary:nth-child(3){border-color:#36a58a}#page-home .value-summary:nth-child(4){border-color:#9876d5}
+#page-home .value-summary span{display:block;font-size:9px;color:#858d98;margin-bottom:3px}
+#page-home .value-summary strong{display:block;font-size:16px;letter-spacing:-.5px;color:#303947;white-space:nowrap}
+#page-home .value-summary em{display:block;font-style:normal;font-size:10px;margin-top:2px}
+#page-home .positive{color:#25866c!important}#page-home .negative{color:#d15f62!important}
+#page-home .main-chart-wrap{width:100%;position:relative;overflow:hidden}
+#page-home .chart-hover-readout{min-height:27px;display:flex;align-items:center;gap:8px;color:#929aa5;font-size:10px;padding:4px 3px}
+#page-home .chart-hover-readout b{font-weight:750;color:#566273}
+#page-home .main-investment-chart{display:block;width:100%;height:440px;min-height:280px;overflow:hidden;touch-action:pan-y}
+#page-home .main-chart-foot{display:flex;gap:17px;align-items:center;flex-wrap:wrap;border-top:1px solid #f0f2f5;padding-top:10px;color:#9aa1aa;font-size:9px}
+#page-home .main-chart-foot b{color:#687687}
+#page-home .investment-mini-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}
+#page-home .mini-investment-card{display:flex;flex-direction:column;gap:5px;min-width:0;text-align:left;background:#fff;border:1px solid #e5e8ed;border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .16s,background .16s;box-shadow:0 4px 14px rgba(36,48,66,.03)}
+#page-home .mini-investment-card.active{border-color:#8fb0d0;background:#f7faff}
+#page-home .mini-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#page-home .mini-name{display:flex;align-items:center;gap:7px;color:#3d4652;font-size:10px;font-weight:800}
+#page-home .mini-return{font-size:11px;font-weight:800}
+#page-home .mini-current{font-size:17px;letter-spacing:-.5px;color:#303947}
+#page-home .mini-caption{font-size:9px;color:#929aa5;white-space:nowrap}
+#page-home .legend-item:focus-visible,#page-home .mini-investment-card:focus-visible,#page-home .investment-periods button:focus-visible{outline:2px solid #7fa4ca;outline-offset:3px}
+@media(max-width:900px){#page-home .investment-value-strip{grid-template-columns:repeat(2,minmax(0,1fr))}#page-home .investment-mini-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#page-home .investment-heading-title h1{font-size:23px}#page-home .investment-heading-meta{margin-left:auto}#page-home .investment-main-panel{padding:12px 9px 10px;border-radius:13px}#page-home .investment-legend{gap:9px 13px;padding:0 4px}#page-home .legend-item{font-size:9px}#page-home .investment-periods{overflow-x:auto;flex-wrap:nowrap}#page-home .investment-periods button{white-space:nowrap;padding:6px 9px}#page-home .value-summary strong{font-size:14px}#page-home .main-investment-chart{height:340px;min-height:220px}#page-home .chart-axis-label{font-size:12px}#page-home .chart-x-label{font-size:10px}#page-home .investment-mini-list{gap:7px}#page-home .mini-investment-card{padding:10px}#page-home .mini-current{font-size:14px}#page-home .mini-caption{font-size:8px}}
+#page-home .investment-periods button:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+#page-home .chart-canvas-wrap{position:relative;width:100%}
+#page-home .main-investment-chart{position:relative;z-index:1}
+#page-home .chart-today-overlay{position:absolute;z-index:2;top:0;bottom:31px;width:0;border-left:1px dashed #97a4b3;pointer-events:none;display:none}
+#page-home .chart-today-overlay span{position:absolute;top:1px;left:0;transform:translateX(-50%);padding:2px 5px;border-radius:4px;background:#edf1f5;color:#64748b;font-size:9px;font-weight:750}
+#page-home .chart-future-overlay{position:absolute;z-index:2;top:45%;right:5%;transform:translateY(-50%);color:#aab2bd;font-size:28px;letter-spacing:4px;pointer-events:none}
+#page-home .investment-periods button:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+
+/* 5년 공통축 + 시작일 전 추정/시작일 후 기록, 카드별 미니 차트 */
+#page-home .investment-value-strip{display:none!important}
+#page-home .investment-main-panel{padding-bottom:12px}
+#page-home .main-investment-chart{height:450px}
+#page-home .investment-mini-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+#page-home .mini-investment-card{min-height:150px;gap:6px;padding:13px 14px;border:1px solid transparent;box-shadow:none}
+#page-home .mini-investment-card.actual-card{background:#eaf3fc;border-color:#cfe1f4}
+#page-home .mini-investment-card.v1-card{background:#fff0e6;border-color:#f5d8c6}
+#page-home .mini-investment-card.v2-card{background:#e8f5f0;border-color:#cce8dc}
+#page-home .mini-investment-card.v3-card{background:#f1ebfb;border-color:#ded2f2}
+#page-home .mini-investment-card.active{outline:2px solid currentColor;outline-offset:1px;filter:saturate(1.08)}
+#page-home .mini-investment-card.actual-card .mini-current{color:#286aa9}
+#page-home .mini-investment-card.v1-card .mini-current{color:#b96b3d}
+#page-home .mini-investment-card.v2-card .mini-current{color:#267d67}
+#page-home .mini-investment-card.v3-card .mini-current{color:#7955b3}
+#page-home .mini-current{font-size:20px;font-variant-numeric:tabular-nums}
+#page-home .mini-caption{white-space:normal}
+#page-home .mini-sparkline{display:block;width:100%;height:62px;margin-top:2px}
+#page-home .mini-sparkline>div{width:100%;height:62px}
+#page-home .investment-mini-card .mini-return{font-variant-numeric:tabular-nums}
+@media(max-width:900px){#page-home .investment-mini-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#page-home .main-investment-chart{height:350px}#page-home .mini-investment-card{min-height:140px;padding:10px}#page-home .mini-current{font-size:17px}#page-home .mini-sparkline,#page-home .mini-sparkline>div{height:54px}}
+
+/* 홈 화면 투자 비교: 제목은 홈의 '나의 투자', 모든 차트는 동일한 TradingView 엔진 */
+#page-home .investment-heading-title h1{font-size:27px;color:#2d3440}
+#page-home .investment-heading-title{gap:0}
+#page-home .investment-main-panel{background:#f3f6fa;border-color:#dce4ee}
+#page-home .main-investment-chart{background:#f3f6fa}
+#page-home .chart-hover-readout{color:#617186}
+#page-home .chart-hover-readout b{color:#34465d}
+#page-home .investment-periods button.selected{background:#dce8f5;color:#285d91}
+#page-home .investment-mini-list .mini-investment-card{overflow:hidden}
+#page-home .mini-investment-card.active{outline:2px solid currentColor;outline-offset:1px;filter:none}
+#page-home .mini-investment-card.actual-card.active{background:#e1effd}
+#page-home .mini-investment-card.v1-card.active{background:#ffe8d9}
+#page-home .mini-investment-card.v2-card.active{background:#dff1e9}
+#page-home .mini-investment-card.v3-card.active{background:#e9defa}
+#page-home .investment-legend .legend-item{font-size:12px;color:#536174}
+#page-home .mini-name{font-size:13px;color:#344256}
+#page-home .mini-return{font-size:14px}
+#page-home .mini-current{font-size:25px;line-height:1.15}
+#page-home .mini-caption{font-size:11px;color:#64748b}
+#page-home .mini-sparkline,#page-home .mini-sparkline>div{height:70px}
+#page-home .main-chart-foot{font-size:10px;color:#68788c}
+@media(max-width:760px){#page-home .mini-name{font-size:11px}#page-home .mini-return{font-size:12px}#page-home .mini-current{font-size:20px}#page-home .mini-caption{font-size:9px}}
+
+/* 홈 화면 최종 차트 레이아웃 */
+#page-home .investment-heading{margin:2px 0 16px}
+#page-home .investment-heading-title h1{font-size:28px;letter-spacing:-1px}
+#page-home .investment-panel-head{gap:8px}
+#page-home .investment-periods{display:none!important}
+#page-home .investment-main-panel{background:#edf3f9;border:1px solid #d5e0eb;padding:16px 18px 12px}
+#page-home .chart-canvas-wrap{background:#edf3f9;border-radius:8px;overflow:hidden}
+#page-home .main-investment-chart{height:480px;background:#edf3f9}
+#page-home .chart-hover-readout{min-height:0;height:auto;padding:0 3px 5px;display:flex;gap:14px;flex-wrap:wrap;color:#53657a;font-size:11px}
+#page-home .chart-hover-readout{height:27px;min-height:27px;max-height:27px;overflow:hidden;white-space:nowrap;flex-wrap:nowrap;visibility:visible}
+#page-home .chart-hover-readout:empty{visibility:hidden}
+#page-home .chart-hover-readout time{font-weight:800;color:#34475d}
+#page-home .chart-hover-readout span{white-space:nowrap}
+#page-home .investment-legend{gap:20px;padding:2px 2px 8px}
+#page-home .investment-legend .legend-item{font-size:12px;color:#40536a;cursor:pointer}
+#page-home .investment-legend .legend-item.active{font-weight:850;color:#1e344b}
+#page-home .chart-start-overlay{position:absolute;z-index:4;top:0;bottom:30px;width:0;border-left:1px dashed #26977d;pointer-events:none;display:none}
+#page-home .chart-start-overlay span{position:absolute;top:7px;left:0;transform:translateX(-50%);padding:3px 7px;border-radius:4px;background:#26977d;color:#fff;font-size:10px;font-weight:800;white-space:nowrap}
+#page-home .chart-today-overlay{top:0;bottom:30px;border-left:1px solid #607c9a;z-index:4}
+#page-home .chart-today-overlay span{top:7px;background:#607c9a;color:#fff;font-size:10px;padding:3px 7px}
+#page-home .chart-future-overlay{top:48%;z-index:4;color:#7489a0;font-size:30px;letter-spacing:5px}
+#page-home .main-chart-foot{border-top:1px solid #d7e1eb;color:#718298;padding-top:9px;font-size:10px}
+#page-home .main-chart-foot b{color:#40566f}
+#page-home .investment-mini-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:13px}
+#page-home .mini-investment-card{min-height:190px;display:flex;gap:7px;padding:14px 15px 10px;border-radius:13px;border:1px solid transparent;box-shadow:none;overflow:hidden}
+#page-home .mini-investment-card.actual-card{background:#e8f2fc;border-color:#c7ddef}
+#page-home .mini-investment-card.v1-card{background:#fff0e5;border-color:#f1d4c0}
+#page-home .mini-investment-card.v2-card{background:#e5f3ed;border-color:#c7e4d8}
+#page-home .mini-investment-card.v3-card{background:#f0eafb;border-color:#d9ccef}
+#page-home .mini-investment-card.active{outline:2px solid currentColor;outline-offset:1px;filter:none}
+#page-home .mini-investment-card.actual-card.active{background:#deedfb}
+#page-home .mini-investment-card.v1-card.active{background:#ffe7d6}
+#page-home .mini-investment-card.v2-card.active{background:#d9eee5}
+#page-home .mini-investment-card.v3-card.active{background:#e7dcf8}
+#page-home .mini-name{font-size:13px;font-weight:850;color:#304256}
+#page-home .mini-return{font-size:14px;font-weight:850;font-variant-numeric:tabular-nums}
+#page-home .mini-current{font-size:25px;line-height:1.1;font-weight:850;font-variant-numeric:tabular-nums}
+#page-home .mini-caption{font-size:11px;color:#596d82;white-space:nowrap}
+#page-home .mini-sparkline{height:94px;width:100%;margin-top:3px;overflow:hidden;border-radius:7px}
+#page-home .mini-sparkline>div{height:94px;width:100%}
+#page-home .mini-investment-card:focus-visible{outline:2px solid #425f7e;outline-offset:2px}
+@media(max-width:1000px){#page-home .investment-mini-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ #page-home .investment-heading-title h1{font-size:23px}
+ #page-home .investment-main-panel{padding:12px 9px 10px}
+ #page-home .main-investment-chart{height:360px}
+ #page-home .investment-legend{gap:9px 13px;flex-wrap:wrap}
+ #page-home .investment-legend .legend-item{font-size:10px}
+ #page-home .investment-mini-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #page-home .mini-investment-card{min-height:165px;padding:10px}
+ #page-home .mini-name{font-size:11px}
+ #page-home .mini-return{font-size:12px}
+ #page-home .mini-current{font-size:20px}
+ #page-home .mini-caption{font-size:9px}
+ #page-home .mini-sparkline,#page-home .mini-sparkline>div{height:78px}
+}
+#page-home .mini-sparkline{position:relative;height:94px;width:100%;margin-top:3px;overflow:hidden;border-radius:7px}
+#page-home .mini-chart-canvas{position:absolute;inset:0;width:100%;height:94px}
+#page-home .mini-today-line{display:none;position:absolute;z-index:3;top:4px;bottom:4px;width:0;border-left:1px solid rgba(62,86,111,.65);pointer-events:none}
+#page-home .mini-future-mark{display:none;position:absolute;z-index:4;top:36%;transform:translate(-50%,-50%);font-size:17px;line-height:1;color:#657b91;font-weight:800;pointer-events:none}
+@media(max-width:760px){#page-home .mini-sparkline,#page-home .mini-chart-canvas{height:78px}}
+#page-home .chart-today-overlay span{white-space:nowrap;width:max-content}
+
+/* TradingView Lightweight Charts: full axes on all four mini charts */
+#page-home .mini-investment-card{min-height:245px}
+#page-home .mini-sparkline{height:150px;margin-top:5px;overflow:hidden}
+#page-home .mini-chart-canvas{height:150px;width:100%}
+#page-home .mini-investment-card .mini-sparkline{background:transparent}
+#page-home .mini-investment-card .mini-chart-canvas{background:transparent}
+@media(max-width:760px){#page-home .mini-investment-card{min-height:225px}#page-home .mini-sparkline,#page-home .mini-chart-canvas{height:138px}}
+
+/* Hover readout keeps a fixed slot so the chart never jumps vertically. */
+#page-home .main-chart-wrap{overflow:hidden}
+#page-home .chart-hover-readout{box-sizing:border-box;height:27px;min-height:27px;max-height:27px;line-height:18px;padding:4px 3px;overflow:hidden;white-space:nowrap;flex-wrap:nowrap}
+#page-home .chart-hover-readout:empty{display:flex;visibility:hidden}
+#page-home .chart-hover-readout:not(:empty){visibility:visible}
+
+/* 홈 차트는 실제 저장 포트폴리오/수집 시세가 있을 때만 렌더링한다. */
+#page-home .investment-empty-state{min-height:340px;display:grid;place-items:center;padding:28px;text-align:center;color:#748195;font-size:13px;background:#edf3f9;border-radius:10px}
+#page-home .investment-mini-list:empty{display:none}
+#page-home .mini-investment-card .mini-name{color:#39495d}
+#page-home .mini-investment-card .mini-current{color:inherit}
+
+/* 홈 대시보드: 메인 투자 그래프 + 우측 요약 그래프 2개 + 하단 계좌 4개 */
+#page-home .investment-dashboard-layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:14px;align-items:stretch}
+#page-home .investment-main-panel{min-width:0}
+#page-home .investment-dashboard-layout .main-investment-chart{height:460px}
+#page-home .investment-side-column{display:grid;grid-template-rows:1fr 1fr;gap:14px;min-width:0}
+#page-home .home-insight-card{min-width:0;background:#fff;border:1px solid #dce5ef;border-radius:14px;padding:15px 15px 13px;box-shadow:0 5px 18px rgba(36,48,66,.035);display:flex;flex-direction:column;justify-content:space-between}
+#page-home .home-insight-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#page-home .home-insight-head h2,#page-home .home-accounts-head h2{font-size:15px;line-height:1.25;letter-spacing:-.3px;margin:0;color:#34465a}
+#page-home .home-insight-head p,#page-home .home-accounts-head p{font-size:10px;color:#8794a4;margin:4px 0 0}
+#page-home .home-insight-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#edf3f9;color:#577795;font-size:16px;flex:none}
+#page-home .home-allocation-body{display:flex;align-items:center;gap:15px;margin-top:12px;min-height:116px}
+#page-home .home-donut{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(#e6ebf1 0 100%);position:relative}
+#page-home .home-donut:before{content:"";position:absolute;inset:17px;border-radius:50%;background:#fff}
+#page-home .home-donut-hole{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#page-home .home-donut-hole strong{font-size:22px;line-height:1.1;color:#33465b;font-variant-numeric:tabular-nums}
+#page-home .home-donut-hole span{font-size:9px;color:#8492a3;margin-top:3px}
+#page-home .home-allocation-legend{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+#page-home .home-allocation-item{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:10px;color:#62748a}
+#page-home .home-allocation-item i{width:8px;height:8px;border-radius:3px}
+#page-home .home-allocation-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-home .home-allocation-item b{font-size:10px;color:#3e526a}
+#page-home .home-insight-empty{font-size:10px;line-height:1.5;color:#94a0ae}
+#page-home .home-threshold-value{display:flex;align-items:baseline;gap:5px;margin:18px 0 10px}
+#page-home .home-threshold-value strong{font-size:25px;letter-spacing:-.8px;color:#344b64;font-variant-numeric:tabular-nums}
+#page-home .home-threshold-value span{font-size:10px;color:#8492a3}
+#page-home .home-threshold-track{height:11px;border-radius:99px;background:#edf1f5;overflow:hidden}
+#page-home .home-threshold-track i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#5ba78d,#e5ad5b,#d96b68);transition:width .25s ease}
+#page-home .home-threshold-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:10px;color:#77879a}
+#page-home .home-threshold-foot b{font-size:10px;color:#526980;text-align:right}
+#page-home .home-insight-note{font-size:9px;line-height:1.5;color:#9aa5b2;margin:10px 0 0}
+#page-home .home-accounts-section{margin-top:15px}
+#page-home .home-accounts-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+#page-home .home-accounts-head a{font-size:10px;color:#547da5;text-decoration:none;font-weight:750;white-space:nowrap}
+#page-home .home-account-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#page-home .home-account-card{display:flex;flex-direction:column;gap:9px;min-width:0;min-height:112px;padding:13px 14px;border-radius:12px;border:1px solid #dce5ef;background:#fff;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(36,48,66,.025);transition:border-color .15s,transform .15s}
+#page-home .home-account-card:hover{border-color:#9eb7d0;transform:translateY(-1px)}
+#page-home .home-account-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#page-home .home-account-card-top strong{font-size:12px;color:#3b4e63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-home .home-account-card-top span{font-size:9px;color:#8c9aaa;white-space:nowrap}
+#page-home .home-account-values{display:flex;flex-direction:column;gap:3px;min-width:0}
+#page-home .home-account-values b{font-size:17px;letter-spacing:-.4px;color:#344d67;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-home .home-account-values span{font-size:10px;color:#70869b;font-variant-numeric:tabular-nums}
+#page-home .home-account-card small{font-size:9px;color:#9aa5b2}
+#page-home .home-account-empty{grid-column:1/-1;padding:20px;border:1px dashed #d7e0e9;border-radius:12px;text-align:center;font-size:11px;color:#929eac;background:#fafbfd}
+@media(max-width:1050px){#page-home .investment-dashboard-layout{grid-template-columns:minmax(0,1fr) 260px;gap:10px}#page-home .home-account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#page-home .investment-dashboard-layout{grid-template-columns:1fr}#page-home .investment-dashboard-layout .main-investment-chart{height:350px}#page-home .investment-side-column{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:8px}#page-home .home-insight-card{padding:11px;min-height:190px}#page-home .home-allocation-body{flex-direction:column;align-items:flex-start;gap:9px}#page-home .home-donut{width:86px;height:86px;align-self:center}#page-home .home-donut:before{inset:14px}#page-home .home-donut-hole strong{font-size:18px}#page-home .home-allocation-legend{width:100%;gap:5px}#page-home .home-threshold-value{margin:20px 0 10px;flex-wrap:wrap}#page-home .home-threshold-value strong{font-size:20px}#page-home .home-threshold-foot{align-items:flex-start;flex-direction:column;gap:4px}#page-home .home-account-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#page-home .home-account-card{padding:11px;min-height:105px}#page-home .home-account-values b{font-size:14px}}
+@media(max-width:380px){#page-home .investment-side-column{grid-template-columns:1fr}#page-home .home-insight-card{min-height:0}#page-home .home-allocation-body{flex-direction:row;align-items:center}#page-home .home-donut{width:90px;height:90px}}
+
+/* 첫 방문 안내: 하단 선택 카드가 상단 안내 패널의 내용을 전환한다. */
+#page-home .home-onboarding-detail[hidden],#page-home .home-start-options[hidden]{display:none!important}
+#page-home .home-onboarding-detail{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 16px;padding:19px 22px;border:1px solid #d8e2ed;border-radius:15px;background:linear-gradient(110deg,#edf3f9,#f7f4ee);}
+#page-home .home-onboarding-detail-copy{min-width:0}
+#page-home .home-onboarding-kicker{display:block;margin-bottom:5px;color:#66809d;font-size:9px;font-weight:800;letter-spacing:.08em}
+#page-home .home-onboarding-detail h2{margin:0 0 5px;color:#34465a;font-size:18px}
+#page-home .home-onboarding-detail p{margin:0;max-width:780px;color:#718096;font-size:11px;line-height:1.65}
+#page-home .home-onboarding-detail .btn{flex:none;white-space:nowrap}
+#page-home .home-start-options{margin-top:24px}
+#page-home .home-start-heading{margin-bottom:11px}
+#page-home .home-start-heading h2{margin:0;color:#34465a;font-size:16px}
+#page-home .home-start-heading p{margin:4px 0 0;color:#8794a4;font-size:10px}
+#page-home .home-start-option-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#page-home .home-start-option{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;min-height:150px;padding:17px 18px;border:1px solid #dce5ef;border-radius:13px;background:#fff;text-align:left;color:#34465a;box-shadow:0 4px 14px rgba(36,48,66,.025);transition:border-color .15s,background .15s,transform .15s}
+#page-home .home-start-option:hover{transform:translateY(-2px);border-color:#9eb7d0}
+#page-home .home-start-option.selected{border-color:#7e9bb9;background:#f0f5fa;box-shadow:0 0 0 2px rgba(105,137,171,.10)}
+#page-home .home-start-number{color:#8192a5;font-size:9px;font-weight:800;letter-spacing:.06em}
+#page-home .home-start-option strong{font-size:14px}
+#page-home .home-start-option>span:nth-of-type(2){flex:1;color:#7c8998;font-size:10px;line-height:1.6}
+#page-home .home-start-option i{font-style:normal;color:#54799e;font-size:10px;font-weight:800}
+@media(max-width:760px){#page-home .home-onboarding-detail{align-items:flex-start;flex-direction:column;padding:15px}#page-home .home-onboarding-detail .btn{width:100%}#page-home .home-start-option-grid{grid-template-columns:1fr}#page-home .home-start-option{min-height:0}}
+
+/* 홈 하단 투자별 미니차트 복원: 4개 카드 모두 축과 기록 시작점 표시 */
+#page-home .investment-mini-list[hidden]{display:none!important}
+#page-home .investment-mini-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+#page-home .mini-investment-card{min-height:218px;display:flex;flex-direction:column;gap:7px;padding:13px 14px 10px;border-radius:13px;overflow:hidden}
+#page-home .mini-investment-card .mini-sparkline{height:112px;margin-top:3px;overflow:hidden}
+#page-home .mini-investment-card .mini-chart-canvas{height:112px;min-width:0}
+#page-home .mini-investment-card .mini-today-line{top:4px;bottom:18px}
+#page-home .mini-investment-card .mini-future-mark{display:none}
+@media(max-width:1000px){#page-home .investment-mini-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#page-home .investment-mini-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#page-home .mini-investment-card{min-height:190px;padding:10px}#page-home .mini-investment-card .mini-sparkline,#page-home .mini-investment-card .mini-chart-canvas{height:96px}}
+
+/* 비로그인 첫 방문: 대시보드 대신 선택형 시작 화면을 상단에 크게 표시 */
+#page-home .investment-dashboard-layout[hidden],#page-home .home-accounts-section[hidden],#page-home .investment-mini-list[hidden]{display:none!important}
+#page-home .home-onboarding-detail{min-height:330px;align-items:stretch;justify-content:space-between;padding:30px 34px;margin:0 0 22px;background:linear-gradient(125deg,#edf3f9 0%,#f8f6f1 100%)}
+#page-home .home-onboarding-detail-copy{display:flex;flex-direction:column;justify-content:center;flex:1}
+#page-home .home-onboarding-detail h2{font-size:25px;margin:4px 0 10px}
+#page-home .home-onboarding-detail p{font-size:12px;max-width:850px}
+#page-home .home-onboarding-detail .btn{align-self:center;padding:13px 20px}
+#page-home .home-onboarding-stage{margin-top:25px;max-width:900px;min-height:112px}
+#page-home .home-stage-intro{display:flex;flex-direction:column;gap:7px;padding:23px 25px;border:1px solid #dce5ef;border-radius:13px;background:#ffffffb8}
+#page-home .home-stage-intro b{font-size:16px;color:#405a76}
+#page-home .home-stage-intro span{font-size:11px;color:#8492a2}
+#page-home .home-stage-preview{display:flex;flex-wrap:wrap;align-items:center;gap:15px;padding:18px 20px;border:1px solid #dce5ef;border-radius:13px;background:#ffffffc9}
+#page-home .home-stage-metric{display:flex;flex-direction:column;gap:5px;flex:1;min-width:220px}
+#page-home .home-stage-metric small,.home-stage-metric span{font-size:10px;color:#8795a5}
+#page-home .home-stage-metric b{font-size:15px;color:#405a76}
+#page-home .home-stage-pills{display:flex;gap:7px;flex-wrap:wrap}
+#page-home .home-stage-pills span{padding:8px 11px;border-radius:8px;background:#edf3f9;color:#55718e;font-size:10px;font-weight:700}
+#page-home .home-stage-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#page-home .home-stage-steps span,#page-home .home-stage-template>div{display:flex;align-items:center;gap:11px;padding:17px;border:1px solid #dce5ef;border-radius:12px;background:#fff}
+#page-home .home-stage-steps b{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:50%;background:#e8eff7;color:#55718e}
+#page-home .home-stage-steps span{font-size:11px;color:#53677e}
+#page-home .home-stage-template{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#page-home .home-stage-template>div{align-items:flex-start;flex-direction:column;gap:5px}
+#page-home .home-stage-template b{font-size:12px;color:#405a76}
+#page-home .home-stage-template span{font-size:10px;color:#8795a5}
+#page-home .home-start-options{margin-top:18px}
+#page-home .home-start-option{min-height:160px}
+@media(max-width:760px){#page-home .home-onboarding-detail{min-height:0;padding:20px;gap:16px}#page-home .home-onboarding-detail h2{font-size:20px}#page-home .home-onboarding-stage{margin-top:17px}#page-home .home-stage-steps,#page-home .home-stage-template{grid-template-columns:1fr}#page-home .home-onboarding-detail .btn{align-self:stretch}}
+
+
+/* 은퇴 수령액 비교: 기존 투자 차트 위의 3세트 세로 누적 막대 */
+#page-home .retire-live{margin:0 0 16px;padding:12px 14px 10px;border:1px solid #d5e0eb;border-radius:12px;background:#f8fbfe;position:relative}
+#page-home .retire-live-controls{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:center}
+#page-home .retire-live-controls label{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;padding:5px 7px;border:1px solid #e0e7ef;border-radius:7px;background:#fff;color:#64748b;font-size:10px}
+#page-home .retire-live-controls label span{white-space:nowrap}
+#page-home .retire-live-controls select{min-width:0;width:auto;max-width:100%;border:0;background:transparent;color:#34465d;font-size:10px;font-weight:750;outline:none;text-align:right}
+#page-home .retire-live-status{height:14px;margin:3px 0 4px;text-align:right;color:#9a6a48;font-size:9px;white-space:nowrap;overflow:hidden}
+#page-home .retire-target-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#page-home .retire-target-card{min-width:0;padding:8px 9px 7px;border:1px solid #e0e8f0;border-radius:9px;background:#fff}
+#page-home .retire-target-title{margin-bottom:7px;color:#33465c;font-size:17px;font-weight:850;letter-spacing:-.6px}
+#page-home .retire-target-title span{margin-left:2px;color:#8795a6;font-size:10px;font-weight:650}
+#page-home .retire-set-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-height:205px}
+#page-home .retire-set-chart{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:4px 2px 3px;border-radius:7px;background:#f8fafc}
+#page-home .retire-set-label{align-self:flex-start;color:#9aa7b6;font-size:9px;font-weight:850;letter-spacing:.4px}
+#page-home .retire-bar-area{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;min-height:145px;padding:4px 0}
+#page-home .retire-bar-value{margin-bottom:4px;color:#41566f;font-size:10px;font-weight:800;white-space:nowrap}
+#page-home .retire-bar{display:flex;flex-direction:column-reverse;justify-content:flex-start;width:38px;max-width:70%;min-height:3px;max-height:132px;border-radius:5px 5px 2px 2px;overflow:hidden;background:#edf1f5;cursor:help;outline:none;box-shadow:inset 0 0 0 1px #dce4ec}
+#page-home .retire-bar:focus-visible{outline:2px solid #557da6;outline-offset:3px}
+#page-home .retire-segment{display:block;flex:none;width:100%;min-height:1px}
+#page-home .retire-set-bottom{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:4px}
+#page-home .retire-set-name{color:#718095;font-size:9px;white-space:nowrap}
+#page-home .retire-set-bottom b{font-size:11px;font-weight:850;white-space:nowrap;font-variant-numeric:tabular-nums}
+#page-home .retire-set-bottom b.is-positive{color:#23866d}
+#page-home .retire-set-bottom b.is-negative{color:#cf6666}
+#page-home .retire-set-empty .retire-empty-bar{display:grid;place-items:center;flex:1;min-height:145px;color:#aab4c0;font-size:22px}
+#page-home .retire-hover-tip{position:absolute;z-index:12;left:3px;right:3px;top:22px;max-height:180px;overflow:auto;padding:8px 9px;border:1px solid #cbd7e4;border-radius:7px;background:#243448;color:#fff;box-shadow:0 6px 18px #1b2b3c30;font-size:9px;line-height:1.55;white-space:pre-line;pointer-events:none}
+#page-home .retire-hover-tip[hidden]{display:none}
+#page-home .retire-live-foot{margin-top:5px;text-align:right;color:#a4afbc;font-size:9px;cursor:help}
+@media(max-width:1050px){#page-home .retire-live-controls{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){#page-home .retire-live{padding:9px 7px}#page-home .retire-live-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#page-home .retire-live-controls label{font-size:9px}#page-home .retire-live-controls select{font-size:9px}#page-home .retire-target-grid{grid-template-columns:1fr;gap:7px}#page-home .retire-target-card{padding:7px}#page-home .retire-set-grid{min-height:175px}#page-home .retire-bar-area{min-height:125px}#page-home .retire-bar{width:32px;max-height:112px}#page-home .retire-set-empty .retire-empty-bar{min-height:125px}}
+
+
+/* 은퇴 비교 화면 확대 및 선택 컨트롤 가독성 */
+#page-home .retire-live{padding:20px 22px 16px}
+#page-home .retire-live-controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#page-home .retire-live-controls label{min-height:58px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:8px 12px;font-size:13px}
+#page-home .retire-live-controls label span{font-size:12px;color:#718096}
+#page-home .retire-live-controls select{width:100%;max-width:none;min-height:28px;padding:2px 22px 2px 0;font-size:15px;text-align:left;cursor:pointer}
+#page-home .retire-live-status{height:18px;margin:8px 0 10px;font-size:11px}
+#page-home .retire-target-grid{gap:14px}
+#page-home .retire-target-card{padding:14px 14px 12px}
+#page-home .retire-target-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:#52657b;font-size:12px;font-weight:750}
+#page-home .retire-target-select{width:64%;min-height:42px;padding:7px 10px;border:1px solid #cbd8e6;border-radius:8px;background:#fff;color:#263d57;font-size:17px;font-weight:850;cursor:pointer}
+#page-home .retire-set-grid{min-height:340px;gap:10px}
+#page-home .retire-set-chart{padding:9px 6px 8px}
+#page-home .retire-set-label{font-size:11px}
+#page-home .retire-bar-area{min-height:265px;padding:8px 0}
+#page-home .retire-bar-value{font-size:14px;margin-bottom:8px}
+#page-home .retire-bar{width:66px;max-width:82%;max-height:240px;border-radius:7px 7px 3px 3px}
+#page-home .retire-segment{min-height:2px}
+#page-home .retire-set-bottom{gap:5px;margin-top:8px}
+#page-home .retire-set-name{font-size:11px}
+#page-home .retire-set-bottom b{font-size:14px}
+#page-home .retire-set-empty .retire-empty-bar{min-height:265px}
+#page-home .retire-hover-tip{top:30px;max-height:230px;padding:11px 12px;font-size:11px;line-height:1.65}
+#page-home .investment-dashboard-layout:not([hidden]){display:grid}
+#page-home .investment-main-panel{min-height:520px}
+#page-home .investment-dashboard-layout .main-investment-chart{height:480px;min-height:360px}
+#page-home .investment-empty-state{min-height:440px;display:grid;place-items:center;padding:28px;text-align:center;color:#64748b;font-size:14px}
+@media(max-width:1050px){#page-home .retire-live-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#page-home .retire-set-grid{min-height:300px}#page-home .retire-bar-area{min-height:225px}#page-home .retire-bar{max-height:205px}#page-home .retire-set-empty .retire-empty-bar{min-height:225px}}
+@media(max-width:760px){#page-home .retire-live{padding:12px 10px}#page-home .retire-live-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#page-home .retire-live-controls label{min-height:54px;padding:7px 8px;font-size:11px}#page-home .retire-live-controls select{font-size:13px}#page-home .retire-target-grid{grid-template-columns:1fr;gap:9px}#page-home .retire-target-card{padding:10px}#page-home .retire-target-select{min-height:38px;font-size:15px}#page-home .retire-set-grid{min-height:275px;gap:7px}#page-home .retire-bar-area{min-height:210px}#page-home .retire-bar{width:54px;max-height:190px}#page-home .retire-set-empty .retire-empty-bar{min-height:210px}#page-home .investment-dashboard-layout .main-investment-chart{height:350px;min-height:300px}#page-home .investment-main-panel{min-height:390px}}
+
+
+/* 은퇴 비교: 목표 금액 고정, 지역가입자 표시, 스크롤 가능한 툴팁 */
+#page-home .retire-health-status{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:8px 12px;border:1px solid #cbd8e6;border-radius:9px;background:#edf3f9;color:#64748b;font-size:13px;white-space:nowrap}
+#page-home .retire-health-status strong{color:#294b70;font-size:15px;font-weight:850}
+#page-home .retire-target-title{display:flex;align-items:baseline;gap:3px;margin:0 0 10px;padding:5px 2px;color:#29425f;font-size:25px;font-weight:900;letter-spacing:-.7px}
+#page-home .retire-target-title span{font-size:13px;color:#718096;font-weight:700}
+#page-home .retire-hover-tip{left:50%;right:auto;top:26px;transform:translateX(-50%);width:min(320px,calc(100vw - 40px));max-height:min(320px,60vh);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;touch-action:pan-y;white-space:pre-line;overflow-wrap:anywhere;scrollbar-width:thin;z-index:30}
+#page-home .retire-set-chart{overflow:visible}
+#page-home .retire-target-card{overflow:visible}
+#page-home .retire-live-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+#page-home .retire-live-controls label{min-width:0}
+#page-home .investment-dashboard-layout{display:grid!important}
+#page-home .investment-dashboard-layout[hidden]{display:grid!important}
+@media(max-width:1050px){
+ #page-home .retire-live-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #page-home .retire-health-status{min-height:46px;font-size:11px}
+ #page-home .retire-health-status strong{font-size:13px}
+ #page-home .retire-target-title{font-size:22px}
+ #page-home .retire-hover-tip{width:min(290px,calc(100vw - 28px));max-height:55vh}
+}
+
+/* 은퇴 비교 차트: TradingView Lightweight Charts 5.2 custom stacked columns */
+#page-home .retire-set-grid{display:block;position:relative;min-height:0;overflow:visible}
+#page-home .retire-tv-chart{position:relative;width:100%;height:310px;min-height:280px;overflow:hidden;background:#fff;border-radius:8px}
+#page-home .retire-chart-tooltip{position:absolute;z-index:40;max-width:300px;min-width:220px;padding:10px 12px;border:1px solid #c7d5e4;border-radius:9px;background:#172b42;color:#fff;font-size:11px;line-height:1.7;white-space:pre-line;box-shadow:0 8px 24px #14243a35;pointer-events:none}
+#page-home .retire-chart-tooltip[hidden]{display:none}
+#page-home .retire-tv-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:5px 0 12px;text-align:center;color:#52677f;font-size:11px;font-weight:750}
+#page-home .retire-tv-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 12px;padding:9px 4px;border-top:1px solid #e5ebf2;color:#68798d;font-size:10px}
+#page-home .retire-tv-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#page-home .retire-tv-legend i{display:inline-block;width:9px;height:9px;border-radius:2px}
+#page-home .retire-tv-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 4px}
+#page-home .retire-tv-summary>div{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid #e3eaf1;border-radius:8px;background:#f8fafc;min-width:0}
+#page-home .retire-tv-summary b{color:#8291a3;font-size:10px}
+#page-home .retire-tv-summary strong{color:#29425f;font-size:16px;font-weight:850}
+#page-home .retire-tv-summary small{color:#718096;font-size:10px;white-space:normal;line-height:1.45}
+#page-home .retire-health-status{display:flex!important}
+@media(max-width:760px){#page-home .retire-tv-chart{height:270px;min-height:250px}#page-home .retire-tv-labels{font-size:9px;gap:2px}#page-home .retire-tv-summary{gap:4px}#page-home .retire-tv-summary>div{padding:7px 5px}#page-home .retire-tv-summary strong{font-size:13px}#page-home .retire-tv-summary small{font-size:9px}}
+
+/* Retirement chart: fixed semantic colors, hover-only amounts, no bottom amount summaries. */
+#retireOptimizer .retire-tv-summary{display:none!important}
+#retireOptimizer .retire-tv-chart{height:340px;min-height:340px;overflow:visible}
+#retireOptimizer .retire-chart-tooltip{max-width:340px;min-width:260px;max-height:260px;overflow:auto;white-space:pre-line;pointer-events:none;font-size:12px;line-height:1.65}
+#retireOptimizer .retire-tv-legend{font-size:12px;gap:10px 18px}
+#retireOptimizer .retire-tv-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+
+/* ── 홈 최상단 '포트폴리오 자산 현황'(포트폴리오 화면의 자산 현황 박스를 그대로 복사) */
+#page-home .hs-panel{background:var(--paper,#fffdf8);border:1px solid var(--line,#e9e1d5);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+#page-home .hs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+#page-home .hs-head h2{margin:0;font-size:16px}
+#page-home .hs-head select{padding:5px 10px;border-radius:8px;border:1px solid var(--line,#e9e1d5);background:#fff;font-size:12px;max-width:260px}
+#page-home .hs-note{font-size:11px;color:#8a8680;margin-top:8px}
+#page-home .sum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:1200px){#page-home .sum-grid{grid-template-columns:1fr}}
+#page-home .sum-box{background:#e6e4e3;border-radius:10px;padding:10px;min-width:0}
+#page-home .sum-lbl{font-size:12px;color:#726e6b;margin-bottom:6px}
+#page-home .sum-overview-box,#page-home .sum-profit-box,#page-home .sum-cash-box{background:#fcfaf6;border-radius:8px;padding:10px 13px;margin-bottom:7px}
+#page-home .sum-ov-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+#page-home .sum-ov-lbl{color:#726e6b;font-size:13px}#page-home .sum-ov-val{font-weight:700;color:#221f1d;font-size:14px}
+#page-home .sum-profit-title{font-size:11px;color:#726e6b;margin-bottom:7px;font-weight:600}
+#page-home .sum-detail-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+#page-home .sum-detail-base{font-size:14px;color:#4b4847}#page-home .sum-detail-sep{color:#726e6b;font-size:15px}
+#page-home .sum-profit-amount{font-size:20px;font-weight:800;line-height:1.2}#page-home .sum-profit-rate{font-size:16px;font-weight:700}
+#page-home .sum-cash-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#4b4847}
+#page-home .pos{color:#ee4646}#page-home .neg{color:#3d81f5}#page-home .st{color:#726e6b}
+
+/* ── 큰 그래프 설명·범례 수익률·점선 안내 */
+#page-home .chart-explain{display:flex;flex-direction:column;gap:2px;padding:2px 3px 8px}
+#page-home .chart-explain b{font-size:14px;color:#303947}
+#page-home .chart-explain span{font-size:12px;color:#617186}
+#page-home .legend-item .lg-pos{color:#ee4646}#page-home .legend-item .lg-neg{color:#3d81f5}
+#page-home .main-chart-foot{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px;color:#617186}
+#page-home .main-chart-foot .foot-solid{border-bottom:3px solid #526d91}
+#page-home .main-chart-foot .foot-dash{border-bottom:3px dashed #526d91}
+
+/* ── 기간 버튼 */
+#page-home .chart-periods{display:flex;align-items:center;gap:6px;padding:0 3px 6px}
+#page-home .chart-periods button{border:1px solid #cbd8e5;background:#fff;color:#52657b;border-radius:14px;padding:3px 12px;font-size:12px;font-weight:650;cursor:pointer}
+#page-home .chart-periods button.on{background:#526d91;color:#fff;border-color:#526d91}
+#page-home .chart-periods small{margin-left:6px;color:#8793a3;font-size:11px}
+
+/* ── 마우스 올릴 때 떠다니는 값 상자, 범례 선택 표시 */
+#page-home .chart-tip{position:absolute;z-index:6;pointer-events:none;background:rgba(32,42,56,.94);color:#fff;border-radius:9px;padding:8px 11px;font-size:12px;min-width:190px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#page-home .chart-tip[hidden]{display:none}
+#page-home .chart-tip .tip-date{font-size:11px;color:#b9c6d6;margin-bottom:4px}
+#page-home .chart-tip .tip-row{display:grid;grid-template-columns:10px 1fr auto auto;gap:7px;align-items:center;padding:2px 0}
+#page-home .chart-tip .tip-row i{width:9px;height:9px;border-radius:50%}
+#page-home .chart-tip .tip-row b.pos{color:#ff8a8a}#page-home .chart-tip .tip-row b.neg{color:#8fb5ff}
+#page-home .chart-tip .tip-row em{font-style:normal;color:#dbe4ef;min-width:70px;text-align:right}
+#page-home .chart-tip .tip-row.dim{opacity:.45}
+#page-home .investment-legend .legend-item.active:not([data-investment="all"]){background:#fff;border-radius:12px;padding:3px 10px;box-shadow:0 0 0 2px #526d91 inset}
+
+/* ── 홈 상단 요약(캐치프레이즈 + 숫자 3개) */
+#page-home .home-hero{background:linear-gradient(135deg,#eef3f9,#f6f0fa);border:1px solid #dbe4ef;border-radius:16px;padding:18px 22px 14px;margin-bottom:12px}
+#page-home .hero-catch{margin:0 0 10px;font-size:22px;letter-spacing:-.5px;color:#2d3b52}
+#page-home .hero-chips{display:flex;flex-wrap:wrap;gap:10px}
+#page-home .hero-chip{display:flex;flex-direction:column;background:#fff;border:1px solid #e2e9f2;border-radius:12px;padding:8px 16px;min-width:130px}
+#page-home .hero-chip small{font-size:11px;color:#7a8799}
+#page-home .hero-chip b{font-size:20px;color:#2d3b52}
+#page-home .hero-chip b.lg-pos{color:#ee4646}#page-home .hero-chip b.lg-neg{color:#3d81f5}
+#page-home .hero-note{margin:10px 0 0;font-size:11px;color:#8793a3}
+
+/* ── 하나로 합친 상단 패널: 요약 → 선택 탭 → 자산 현황 → 큰 그래프·자산구성을 한 카드 안에 */
+#page-home .home-unified{background:#fff;border:1px solid #dbe4ef;border-radius:18px;padding:18px 20px 16px;margin-bottom:16px;box-shadow:0 6px 22px rgba(64,52,35,.06)}
+#page-home .home-unified .home-hero{background:none;border:0;padding:0;margin:0 0 12px}
+#page-home .home-unified .hero-catch{font-size:24px}
+#page-home .home-unified .hero-chips{margin-bottom:2px}
+#page-home .home-unified .hero-chip{background:#f4f7fb;border-color:#e2e9f2}
+/* 선택 탭: 한 줄 카드(이름·수익률·금액) */
+#page-home .home-unified .investment-mini-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#page-home .home-unified .mini-investment-card{min-height:0;flex:1 1 170px;max-width:260px;padding:9px 13px;gap:2px;border-radius:12px}
+#page-home .home-unified .mini-investment-card .mini-sparkline,#page-home .home-unified .mini-investment-card .mini-caption{display:none}
+#page-home .home-unified .mini-investment-card .mini-return{font-size:15px;font-weight:800}
+#page-home .home-unified .mini-investment-card .mini-current{font-size:12px;font-weight:600;color:#617186;letter-spacing:0}
+#page-home .home-unified .mini-investment-card.active{box-shadow:0 0 0 2px #526d91 inset}
+/* 안쪽 카드들은 테두리·그림자를 없애고 구분선으로만 */
+#page-home .home-unified .hs-panel{background:#fafbfd;border:1px solid #edf1f6;border-radius:12px;margin:0 0 12px;padding:12px 14px}
+#page-home .home-unified .investment-dashboard-layout{margin:0}
+#page-home .home-unified .investment-main-panel,#page-home .home-unified .home-insight-card{box-shadow:none}
+
+/* ── 자산구성: 도넛을 크게 위에, 목차(범례)는 아래에 두 줄 */
+#page-home .home-insight-card:has(#homeAllocationDonut){padding-bottom:14px}
+#page-home .home-allocation-body{flex-direction:column;align-items:center;gap:12px;margin-top:6px;min-height:0}
+#page-home .home-donut{width:190px;height:190px}
+#page-home .home-donut:before{inset:30px}
+#page-home .home-donut-hole strong{font-size:30px}
+#page-home .home-donut-hole span{font-size:11px}
+#page-home .home-allocation-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;width:100%;flex:none}
+#page-home .home-allocation-item{grid-template-columns:8px minmax(0,1fr);grid-template-rows:auto auto;column-gap:5px;row-gap:0;font-size:11px}
+#page-home .home-allocation-item i{grid-row:1/3;align-self:center}
+#page-home .home-allocation-item b{grid-column:2;font-size:12px}
+#page-home .home-allocation-item .home-insight-empty{grid-column:1/-1}
+
+/* ── 포트폴리오 자산 현황: 아래 그래프 패널과 같은 모양(연한 파랑 판, 흰 상자)으로 그래프에 바짝 붙임 */
+#page-home .home-unified .hs-panel{background:#edf3f9;border:1px solid #dbe4ef;border-radius:12px 12px 0 0;margin:0;padding:14px 16px 10px;border-bottom:0}
+#page-home .home-unified .hs-panel .hs-head h2{font-size:14px;color:#303947}
+#page-home .home-unified .hs-panel .sum-box{background:#e3ecf5}
+#page-home .home-unified .hs-panel .sum-overview-box,#page-home .home-unified .hs-panel .sum-profit-box,#page-home .home-unified .hs-panel .sum-cash-box{background:#fff}
+#page-home .home-unified .hs-panel .hs-note{color:#617186}
+#page-home .home-unified .investment-dashboard-layout{margin-top:0}
+#page-home .home-unified .investment-dashboard-layout .investment-main-panel{border-radius:0 0 0 12px}
+
+/* ── 선택한 포트폴리오 색으로 통합 패널 전체 배경을 통일(--pfbg 는 JS 가 선택에 따라 바꿈) */
+#page-home .home-unified{--pfbg:#f6efe3;--pfline:#b28a45;background:var(--pfbg);border-color:color-mix(in srgb,var(--pfbg),#000 10%);transition:background .25s ease,border-color .25s ease}
+#page-home .home-unified .home-hero .hero-chip{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.9)}
+#page-home .home-unified .hs-panel,#page-home .home-unified .investment-main-panel,#page-home .home-unified .home-insight-card{background:transparent;border:1px solid color-mix(in srgb,var(--pfbg),#000 9%)}
+#page-home .home-unified .chart-canvas-wrap,#page-home .home-unified .main-investment-chart{background:transparent}
+#page-home .home-unified .hs-panel .sum-box{background:color-mix(in srgb,var(--pfbg),#000 6%)}
+#page-home .home-unified .hs-panel .sum-overview-box,#page-home .home-unified .hs-panel .sum-profit-box,#page-home .home-unified .hs-panel .sum-cash-box{background:rgba(255,255,255,.82)}
+#page-home .home-unified .home-donut:before{background:color-mix(in srgb,var(--pfbg),#fff 55%)}
+#page-home .home-unified .home-threshold-track{background:rgba(255,255,255,.7)}
+#page-home .home-unified .home-donut-hole strong{color:#2d3b52}
+
+/* ── 홈 상단 탭(자산 / 세금·비용 / 부대비용) */
+#page-home .home-tabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:2px solid #e1e8f0}
+#page-home .home-tab{background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 20px;font-size:15px;font-weight:700;color:#6b7c90;cursor:pointer;border-radius:8px 8px 0 0}
+#page-home .home-tab:hover{background:#f2f6fa}
+#page-home .home-tab.on{color:#1f3b5c;border-bottom-color:#287fc4}
+#page-home .home-tabpane[hidden]{display:none}
+#page-home .home-tabpane .panel{background:#fff;border:1px solid #dce5ef;border-radius:14px;padding:18px;margin-bottom:14px}
+
+/* ── 부대비용 탭: 총보수·거래비용 */
+#page-home .cost-panel .cost-tiles,#page-home .cost-panel .cost-result{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+#page-home .cost-tile{background:#f4f7fb;border:1px solid #e1e8f0;border-radius:12px;padding:12px 14px}
+#page-home .cost-tile span{display:block;font-size:12px;color:#6b7c90}
+#page-home .cost-tile b{display:block;margin-top:4px;font-size:20px;color:#1f3b5c;font-variant-numeric:tabular-nums}
+#page-home .cost-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
+#page-home .cost-form label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#6b7c90}
+#page-home .cost-table td:nth-child(n+2),#page-home .cost-table th:nth-child(n+2){text-align:right}
+#page-home .fee-edit{margin-top:12px;border-top:1px solid #e1e8f0;padding-top:10px}
+#page-home .fee-edit summary{cursor:pointer;font-weight:700;color:#1f3b5c}
+#page-home .fee-table input{width:100%;min-width:70px;padding:5px 6px;border:1px solid #d5e0eb;border-radius:6px;background:#fff}
+#page-home .fee-table .fe-note{min-width:260px}
+#page-home .fee-table td:nth-child(n+2),#page-home .fee-table th:nth-child(n+2){text-align:left}
+#page-home .fee-table td:nth-child(4),#page-home .fee-table td:nth-child(5){width:110px}
+#page-home .fee-add{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+#page-home .fee-add input,#page-home .fee-add select{padding:7px 8px;border:1px solid #d5e0eb;border-radius:8px}
+#page-home .fee-edit .p27-tablewrap{overflow-x:auto}
+#page-home .fee-table{min-width:1000px;table-layout:fixed}
+#page-home .fee-table th:nth-child(1){width:110px}#page-home .fee-table th:nth-child(2){width:120px}#page-home .fee-table th:nth-child(3){width:90px}#page-home .fee-table th:nth-child(7){width:130px}
+#page-home .fee-table td:last-child{white-space:nowrap}
+#page-home .cost-chart-box{background:#f6efe3;border-radius:18px;padding:14px 8px 8px;margin:6px 0 14px}
+#page-home .cost-chart .p27-legend{margin:8px 2px}
+#page-home .cost-chart .p27-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* ── 부대비용 탭 글자 크기를 다른 탭 수준으로 축소 */
+#page-home #homeTab-extra{font-size:13px}
+#page-home #homeTab-extra .section-head h2{font-size:15px}
+#page-home #homeTab-extra .tag{font-size:11px}
+#page-home #homeTab-extra .muted-small,#page-home #homeTab-extra #costNote,#page-home #homeTab-extra #ctNote,#page-home #homeTab-extra .fee-edit p{font-size:12px;line-height:1.55}
+#page-home #homeTab-extra .cost-tile span{font-size:11px}
+#page-home #homeTab-extra .cost-tile b{font-size:16px}
+#page-home #homeTab-extra .cost-table,#page-home #homeTab-extra .cost-table th,#page-home #homeTab-extra .cost-table td{font-size:12px}
+#page-home #homeTab-extra .cost-form label{font-size:11px}
+#page-home #homeTab-extra .cost-form select,#page-home #homeTab-extra .cost-form input,#page-home #homeTab-extra .fee-add input,#page-home #homeTab-extra .fee-add select,#page-home #homeTab-extra .fee-table input{font-size:12px;padding:6px 8px}
+#page-home #homeTab-extra .fee-edit summary{font-size:13px}
+#page-home #homeTab-extra button{font-size:12px;padding:5px 10px}
+#page-home #homeTab-extra .p27-legend{font-size:12px}
+/* ── 건강보험 탭: 베이지 배경 */
+#page-home .health-beige{background:#f6efe3;border-radius:18px;padding:16px 14px 10px}
+#page-home .health-beige .retire-live{background:transparent;border-color:#e6dac4;margin:0}
+#page-home .health-beige .retire-live-controls label{background:rgba(255,255,255,.65);border-color:#e6dac4}
+#page-home .health-beige .retire-target-card{background:rgba(255,255,255,.72);border-color:#e6dac4}
+#page-home .acct-table td,#page-home .acct-table th{font-size:12px;text-align:left;vertical-align:top}
+#page-home .acct-table .ac-broker{font-size:12px;padding:5px 6px;border:1px solid #d5e0eb;border-radius:8px;background:#fff;min-width:110px}
+#page-home .rb{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:10px;background:#eef2f7;color:#5b6b7f;margin-left:4px;white-space:nowrap}
+#page-home .rb.ok{background:#e3f1e8;color:#2f6b47}
+#page-home .rb.un{background:#fbeede;color:#9a6a2c}
+
+/* ── 거래비용 탭 글자 크기를 다른 탭 수준으로 축소 */
+#page-home #homeTab-cost{font-size:13px}
+#page-home #homeTab-cost .section-head h2{font-size:15px}
+#page-home #homeTab-cost .tag{font-size:11px}
+#page-home #homeTab-cost .muted-small,#page-home #homeTab-cost #costNote,#page-home #homeTab-cost #ctNote,#page-home #homeTab-cost .fee-edit p{font-size:12px;line-height:1.55}
+#page-home #homeTab-cost .cost-tile span{font-size:11px}
+#page-home #homeTab-cost .cost-tile b{font-size:16px}
+#page-home #homeTab-cost .cost-table,#page-home #homeTab-cost .cost-table th,#page-home #homeTab-cost .cost-table td{font-size:12px}
+#page-home #homeTab-cost .cost-form label{font-size:11px}
+#page-home #homeTab-cost .cost-form select,#page-home #homeTab-cost .cost-form input,#page-home #homeTab-cost .fee-add input,#page-home #homeTab-cost .fee-add select,#page-home #homeTab-cost .fee-table input{font-size:12px;padding:6px 8px}
+#page-home #homeTab-cost .fee-edit summary{font-size:13px}
+#page-home #homeTab-cost button{font-size:12px;padding:5px 10px}
+#page-home #homeTab-cost .p27-legend{font-size:12px}
+
+/* ── 탭 공통 배경: 베이지(건강보험 탭과 동일) */
+#page-home .home-tabpane .panel{background:#f6efe3;border-color:#e6dac4}
+#page-home .home-tabpane .cost-tile{background:rgba(255,255,255,.65);border-color:#e6dac4}
+#page-home .home-tabpane .p27-table{background:transparent}
+#page-home .home-tabpane .p27-table th{background:rgba(255,255,255,.5)}
+#page-home .rb.ev{background:#e8e0f3;color:#5a4a86}
+#page-home .acct-table tfoot td{font-size:12px;border-top:2px solid #e6dac4}
+#page-home .ac-ev{font-size:11px;white-space:nowrap;display:flex;align-items:center;gap:4px}
+#page-home .ev-form{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}
+#page-home .ev-form input,#page-home .ev-form select{padding:6px 8px;border:1px solid #d5e0eb;border-radius:8px;font-size:12px;background:#fff}
+#page-home #evList{margin-top:6px;font-size:12px}
+
+/* ── 건강보험 탭 그래프: 베이지 배경 */
+#page-home .health-beige .retire-tv-chart{background:#f6efe3;border-radius:14px}
+#page-home .health-beige .retire-target-card{background:#f6efe3;border-color:#e6dac4}
+#page-home .health-beige .retire-tv-legend{border-top-color:#e6dac4;color:#7a6f5c}
+#page-home .health-beige .retire-tv-labels{color:#7a6f5c}
+#page-home .health-beige .retire-target-title{color:#4a4132}
+#page-home .hero-real-sel{max-width:230px;padding:3px 6px;font-size:12px;font-weight:700;color:#7a6a4a;border:1px solid #e0d3b8;border-radius:8px;background:rgba(255,255,255,.75)}
+
+/* ── 선택된 포트폴리오 카드 테두리: 두껍고 진한 선 → 얇고 연한 선 */
+#page-home .home-unified .mini-investment-card.active,#page-home .home-unified .mini-investment-card.actual-card.active,#page-home .home-unified .mini-investment-card.v1-card.active,#page-home .home-unified .mini-investment-card.v2-card.active,#page-home .home-unified .mini-investment-card.v3-card.active{outline:0;box-shadow:none;filter:none;border:1px solid rgba(122,106,74,.35);background:rgba(255,255,255,.78)}
+
+/* ── 홈: 모든 슬라이드·전환·움직임 효과 제거 */
+body.ifo-noanim *,body.ifo-noanim *::before,body.ifo-noanim *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.ifo-noanim :where(button,a,label,[class*="card"],[class*="tile"],[class*="btn"],[class*="item"],[class*="row"]):hover{transform:none!important}
+
+/* ── 자산구성·소득 기준 카드: 직선 외곽선, 그래프 패널 옆에 틈 없이 붙임 */
+#page-home .home-unified .investment-dashboard-layout{gap:0}
+#page-home .home-unified .investment-side-column{gap:0;margin-left:-1px}
+#page-home .home-unified .investment-dashboard-layout .investment-main-panel,#page-home .home-unified .home-insight-card{border-radius:0}
+#page-home .home-unified .investment-side-column .home-insight-card+.home-insight-card{margin-top:-1px}
+@media(max-width:760px){#page-home .home-unified .investment-side-column{margin-left:0;margin-top:-1px}}
+/* 오늘의 내 상태 */
+.today-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.today-strip[hidden]{display:none}
+.ts-card{background:#f6efe3;border-radius:10px;padding:11px 14px;min-width:0}
+.ts-card span{display:block;font-size:11.5px;color:#7a6f5c}
+.ts-card b{display:block;font-size:17px;margin:3px 0;color:#2c2619;white-space:nowrap}
+.ts-card em{display:block;font-style:normal;font-size:11px;color:#8a7f6a;line-height:1.35}
+.ts-card em a,.ts-todo a{color:#4a6c91;text-decoration:none}
+.ts-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.ts-todo ul{margin:4px 0 0;padding-left:16px;font-size:12px;color:#4a4132;line-height:1.5}
+@media(max-width:1100px){.today-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ── 2026-11-18: 세금 탭 영역 그래프를 아래 표만큼 크게(폭 100%·높이 확대), 모든 탭 패널·카드 베이지 통일 */
+#page-home #areabox{padding:14px 0 0}
+#page-home #area{height:480px}
+#page-home #chart{height:420px}
+#page-home .p27-box,#page-home .p27-tablewrap{width:100%}
+#page-home .home-tabpane .panel .section-head{margin-bottom:10px}
+#page-home .card,#page-home .home-insight-card,#page-home .investment-main-panel,#page-home .mini-investment-card{background:#f6efe3;border-color:#e6dac4}
+
+/* 2026-11-18: TradingView 로고 숨김, 건강보험 탭 상단 드롭다운을 일반 크기로 */
+#tv-attr-logo,a[href*="tradingview.com"][id*="attr"]{display:none!important}
+#page-home .retire-live-controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#page-home .retire-live-controls label{padding:8px 12px;min-height:42px;font-size:13px;border-radius:10px}
+#page-home .retire-live-controls select{font-size:14px;font-weight:600}
+#page-home .retire-health-status{min-height:42px;font-size:13px}
+#page-home .retire-health-status strong{font-size:14px}
+@media(max-width:760px){#page-home .retire-live-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V2: 홈은 탭 없이 한 화면, 수수료/연보수는 같은 파일의 다른 보기 */
+body.v2-home #homeTab-health,body.v2-home #homeTab-cost{display:none}
+body.v2-home #homeTab-tax,body.v2-home #homeTab-extra{display:block;margin-top:18px}
+body.v2-fees #homeTab-assets,body.v2-fees #homeTab-tax,body.v2-fees #homeTab-health,body.v2-fees .investment-heading,body.v2-fees #homeOnboardingDetail,body.v2-fees #homeStartOptions{display:none!important}
+body.v2-fees #homeTab-cost{display:block;margin-top:18px}
+body.v2-fees #homeTab-extra{display:block}
+.v2-progress{background:#f6efe3;border:1px solid #e6dac4;border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.v2p-head{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:10px}.v2p-head span{color:#6b7c90;font-size:12px}
+.v2p-steps{display:flex;gap:8px;flex-wrap:wrap}.v2p-step{display:flex;flex-direction:column;align-items:center;min-width:92px;padding:8px 10px;border:1px solid #e6dac4;border-radius:10px;background:rgba(255,255,255,.6);color:#6b7c90;text-decoration:none;font-size:12px}
+.v2p-step i{font-style:normal;font-weight:800;font-size:13px}.v2p-step.done{background:#dfeadf;border-color:#b9d3c2;color:#2f5d3f}.v2p-step.next{border-color:#287fc4;color:#1f3b5c;background:#fff}
+.v2p-next{margin:10px 0 0;font-size:12px;color:#6b7c90}
+
+/* ===== V2 홈 레이아웃 (탭 없음) ===== */
+body.v2-home:not(.v2-fees) #page-home .investment-home{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start}
+body.v2-home:not(.v2-fees) #page-home #homeTab-assets,
+body.v2-home:not(.v2-fees) #page-home #homeUnified,
+body.v2-home:not(.v2-fees) #page-home .investment-dashboard-layout,
+body.v2-home:not(.v2-fees) #page-home .investment-side-column,
+body.v2-home:not(.v2-fees) #page-home #todayStrip{display:contents!important}
+/* (숨김 규칙 제거: 히어로·상태·부가문구·해볼일 카드 모두 표시) */
+/* 1줄: 제목 + 소득기준 남은 금액(오른쪽 위) */
+body.v2-home:not(.v2-fees) #page-home .investment-heading{grid-column:1/9;grid-row:1}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{grid-column:9/13;grid-row:1;min-height:0;padding:10px 14px}
+/* (소득 기준 확인 카드 숨김 규칙 제거: 전부 표시) */
+/* 2줄: 총자산 · 예상 분배금 · 입력 단계 진행 */
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(1){grid-column:1/4;grid-row:4}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(3){grid-column:4/7;grid-row:4}
+body.v2-home:not(.v2-fees) #page-home #v2Progress{grid-column:7/13;grid-row:4;margin:0}
+/* 3줄: 수익률 비교(5) : 세금(5) */
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel{grid-column:1/7;grid-row:5;min-width:0}
+body.v2-home:not(.v2-fees) #page-home #homeTab-tax{grid-column:7/13;grid-row:5;margin:0;min-width:0;display:block}
+/* 4줄: 자산 구성(5) : 보유종목 연보수(5) */
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"]{grid-column:1/7;grid-row:6;min-width:0}
+body.v2-home:not(.v2-fees) #page-home #homeTab-extra{grid-column:7/13;grid-row:6;margin:0;min-width:0;display:block}
+body.v2-home:not(.v2-fees) #page-home #homeTab-health,
+body.v2-home:not(.v2-fees) #page-home #homeTab-cost{display:none!important}
+/* 세금: 합계 카드 3개 + 막대 그래프(현재/직장)만 */
+body.v2-home:not(.v2-fees) .v2-taxhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}
+body.v2-home:not(.v2-fees) .v2-taxhead h2{font-size:15px;margin:0}
+body.v2-home:not(.v2-fees) .v2-taxhead a{font-size:12px;color:#287fc4}
+.v2-taxcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.v2-taxcard{background:#f6efe3;border:1px solid #e6dac4;border-radius:10px;padding:10px 12px}
+.v2-taxcard span{display:block;font-size:11.5px;color:#7a6f5c}.v2-taxcard b{display:block;font-size:16px;margin-top:3px;color:#2c2619}
+/* (세금 영역 숨김 규칙 제거: 조건 입력·그래프·표 전부 표시) */
+/* 연보수: 오른쪽 위에 합계만 */
+/* (연보수 숨김 규칙 제거: 합계 4개·그래프·표·안내 전부 표시) */
+@media(max-width:1100px){body.v2-home:not(.v2-fees) #page-home .investment-home{grid-template-columns:1fr}
+ body.v2-home:not(.v2-fees) #page-home .investment-home>*,body.v2-home:not(.v2-fees) #page-home #v2Progress,body.v2-home:not(.v2-fees) #page-home .ts-card,body.v2-home:not(.v2-fees) #page-home .investment-main-panel,body.v2-home:not(.v2-fees) #page-home .home-insight-card{grid-column:1/-1!important;grid-row:auto!important}}
+
+body.v2-home:not(.v2-fees) #page-home #investmentMiniList{grid-column:1/-1;grid-row:2;margin:0}
+body.v2-home:not(.v2-fees) #page-home #v2Holdings{grid-column:1/-1;grid-row:3;margin:0}
+body.v2-fees #v2Holdings{display:none}
+.v2-holdings{background:#f6efe3;border:1px solid #e6dac4;border-radius:14px;padding:12px 16px}
+.v2h-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.v2h-head h2{font-size:15px;margin:0}
+.v2h-more,.v2h-foot a{font-size:12px;color:#287fc4;text-decoration:none;font-weight:700}.v2h-foot{margin-top:6px;font-size:12px;color:#7a6f5c;text-align:right}
+.v2-holdings .p27-table{width:100%}
+
+/* ===== V2 홈: 모든 영역을 같은 색·같은 둥근 상자로 통일 ===== */
+body.v2-home:not(.v2-fees) #page-home .investment-home{align-items:stretch;gap:14px}
+body.v2-home:not(.v2-fees) #page-home .ts-card,
+body.v2-home:not(.v2-fees) #page-home #v2Progress,
+body.v2-home:not(.v2-fees) #page-home #v2Holdings,
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel,
+body.v2-home:not(.v2-fees) #page-home #homeTab-tax,
+body.v2-home:not(.v2-fees) #page-home #homeTab-extra,
+body.v2-home:not(.v2-fees) #page-home .home-insight-card{background:#f6efe3!important;border:1px solid #e6dac4!important;border-radius:14px!important;padding:14px 16px!important;box-shadow:none!important;box-sizing:border-box;margin:0!important}
+body.v2-home:not(.v2-fees) #page-home #homeTab-tax .panel,
+body.v2-home:not(.v2-fees) #page-home #homeTab-extra .panel{background:transparent!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+body.v2-home:not(.v2-fees) #page-home .v2-taxcard{background:rgba(255,255,255,.6);border:1px solid #e6dac4;border-radius:10px}
+body.v2-home:not(.v2-fees) #page-home .ts-card{display:flex;flex-direction:column;justify-content:center}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{padding:10px 16px!important;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-head{margin:0}
+body.v2-home:not(.v2-fees) #page-home .investment-mini-list .mini-investment-card{border-radius:14px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-head h2,body.v2-home:not(.v2-fees) .v2-taxhead h2,body.v2-home:not(.v2-fees) .v2h-head h2,body.v2-home:not(.v2-fees) .v2p-head b{font-size:15px;color:#2c2619}
+
+/* V2: 포트폴리오 카드 4개를 한 줄로, 각 카드 아래 미니 그래프 표시 */
+body.v2-home:not(.v2-fees) #page-home #investmentMiniList:not([hidden]){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+body.v2-home:not(.v2-fees) #page-home .home-unified .mini-investment-card{min-height:170px;gap:4px}
+body.v2-home:not(.v2-fees) #page-home .home-unified .mini-investment-card .mini-sparkline{display:block!important;height:96px;margin-top:4px;overflow:hidden;border-radius:8px}
+body.v2-home:not(.v2-fees) #page-home .home-unified .mini-investment-card .mini-sparkline>div{height:96px;width:100%}
+body.v2-home:not(.v2-fees) #page-home .home-unified .mini-investment-card .mini-caption{display:block!important}
+
+/* V2 홈 순서 정리: 1 제목+소득기준 / 2 총자산·분배금·입력 단계 / 3 수익률 비교|세금 / 4 포트폴리오 카드 4개 / 5 자산 구성|연보수 / 6 보유종목 TOP5 */
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(1){grid-column:1/4;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(3){grid-column:4/7;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home #v2Progress{grid-column:7/13;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel{grid-column:1/7;grid-row:3}
+body.v2-home:not(.v2-fees) #page-home #homeTab-tax{grid-column:7/13;grid-row:3}
+body.v2-home:not(.v2-fees) #page-home #investmentMiniList{grid-column:1/-1;grid-row:4}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"]{grid-column:1/7;grid-row:5}
+body.v2-home:not(.v2-fees) #page-home #homeTab-extra{grid-column:7/13;grid-row:5}
+body.v2-home:not(.v2-fees) #page-home #v2Holdings{grid-column:1/-1;grid-row:6}
+/* 세금: 지역가입자/직장가입자 버튼 숨김 */
+/* (가입자 구분 버튼 숨김 제거) */
+
+/* V2 홈 수정: 2줄=총자산·분배금·소득기준 / 3~4줄 오른쪽=세금(두 줄 높이) / 4줄 왼쪽=작은 그래프 4개(큰 그래프 폭만큼) / 5줄 왼쪽=자산 구성+보유종목 TOP5 */
+body.v2-home:not(.v2-fees) #page-home .investment-heading{grid-column:1/13;grid-row:1}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(1){grid-column:1/4;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(2){grid-column:4/6;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(3){grid-column:6/9;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(4){grid-column:9/11;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{grid-column:11/13;grid-row:2;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-foot{justify-content:flex-start}
+body.v2-home:not(.v2-fees) #page-home #v2Progress{display:none!important}
+body.v2-home:not(.v2-fees) #page-home #homeTab-tax{grid-column:7/13;grid-row:3/5}
+body.v2-home:not(.v2-fees) #page-home #investmentMiniList{grid-column:1/7;grid-row:4;gap:8px}
+body.v2-home:not(.v2-fees) #page-home .home-unified .mini-investment-card{min-height:0;padding:10px 10px}
+body.v2-home:not(.v2-fees) #page-home .mini-investment-card .mini-current{font-size:14px}
+body.v2-home:not(.v2-fees) #page-home .mini-investment-card .mini-return{font-size:12px}
+/* 작은 카드도 다른 상자와 같은 베이지 배경·외곽선 */
+body.v2-home:not(.v2-fees) #page-home .investment-mini-list .mini-investment-card{background:#f6efe3!important;border:1px solid #e6dac4!important;border-radius:14px!important}
+/* 자산 구성 상자 안: 왼쪽 도넛, 오른쪽 보유종목 TOP5 */
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:16px;align-content:start;grid-column:1/7;grid-row:5}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-insight-head{grid-column:1/-1}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-body{grid-column:1;grid-row:2;min-width:0}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card #v2Holdings{grid-column:2;grid-row:2;background:transparent!important;border:0!important;padding:0!important;min-width:0}
+body.v2-home:not(.v2-fees) #v2Holdings .p27-table{font-size:11.5px}
+body.v2-home:not(.v2-fees) #v2Holdings .p27-table th,body.v2-home:not(.v2-fees) #v2Holdings .p27-table td{padding:5px 6px;text-align:left}
+body.v2-home:not(.v2-fees) #v2Holdings .p27-table th:first-child,body.v2-home:not(.v2-fees) #v2Holdings .p27-table td:first-child{width:22px;text-align:center}
+@media(max-width:1100px){body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"]{grid-template-columns:1fr}
+ body.v2-home:not(.v2-fees) #page-home .home-insight-card #v2Holdings{grid-column:1;grid-row:3}}
+
+/* 보유종목 TOP5는 오른쪽 '보유종목 연보수' 상자에 보수와 같이: 종목·평가금액·총보수율·연 보수 5줄 + more */
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"]{display:block!important}
+body.v2-home:not(.v2-fees) #costFees .p27-tablewrap{display:block;overflow-x:auto}
+body.v2-home:not(.v2-fees) #costFees .v2h-foot{display:block;text-align:right;margin-top:6px}
+/* 소득 기준 확인 카드: 원래 모양 그대로(세로) */
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{display:block!important}body.v2-fees #costFees .v2h-foot{display:none}
+
+/* ===== V2 홈 수정 2: 문구·작은 그래프를 큰 그래프 상자 안으로, 세금 팝업, 파이 확대 ===== */
+/* 줄 배치: 3줄=수익률 비교(작은 그래프 포함) | 세금, 4줄=자산 구성 | 연보수 */
+body.v2-home:not(.v2-fees) #page-home #homeTab-tax{grid-column:7/13;grid-row:3;position:relative}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"]{grid-column:1/7;grid-row:4}
+body.v2-home:not(.v2-fees) #page-home #homeTab-extra{grid-column:7/13;grid-row:4}
+/* 내 포트폴리오 문구: 그래프 상자 안, 글자 조금 작게 */
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel #homeHero{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 8px!important}
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel #homeHero .hero-catch{font-size:13px!important;margin:0 0 4px!important}
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel #homeHero .hero-note{font-size:10.5px!important;line-height:1.5!important;margin:0!important}
+/* 작은 그래프 4개: 큰 그래프 상자 안, 2줄(2×2), 크게 */
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel #investmentMiniList:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:14px 0 0!important}
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel .mini-investment-card{min-height:0!important;padding:12px 14px!important}
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel .mini-current{font-size:20px!important}
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel .mini-investment-card .mini-sparkline{height:190px!important}
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel .mini-investment-card .mini-sparkline>div,
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel .mini-investment-card .mini-chart-canvas{height:190px!important}
+/* 금융소득·상세비교: 자세히 옆 버튼 → 그 자리에 레이어 팝업 */
+body.v2-home:not(.v2-fees) .v2-taxhead{justify-content:flex-start!important;gap:12px}
+.v2-taxbtn{font-size:11.5px;padding:4px 10px;border:1px solid #c9b88f;border-radius:8px;background:#fff;color:#5b4a28;cursor:pointer}
+.v2-taxbtn:hover{background:#fbf6ea}
+body.v2-home:not(.v2-fees) #homeTab-tax .v2-taxpop{position:absolute;left:0;right:0;top:46px;z-index:60;background:#f6efe3;border:1px solid #c9b88f;border-radius:14px;box-shadow:0 18px 40px rgba(60,45,20,.28);padding:12px 14px;max-height:80vh;overflow:auto;visibility:hidden;opacity:0;pointer-events:none}
+body.v2-home:not(.v2-fees) #homeTab-tax.v2-popopen .v2-taxpop{visibility:visible;opacity:1;pointer-events:auto}
+.v2-taxpop-bar{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.v2-taxpop-bar b{font-size:14px;color:#2c2619}
+.v2-taxpop-bar button{font-size:12px;padding:3px 9px;border:1px solid #c9b88f;border-radius:8px;background:#fff;cursor:pointer}
+body.v2-home:not(.v2-fees) #homeTab-tax .v2-taxpop .panel{margin:0 0 14px!important}
+/* 자산 구성: 파이 크게, 설명은 해당 조각 좌우로 */
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-body{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:20px;row-gap:16px;align-items:center;min-height:300px;margin-top:14px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{width:270px;height:270px;grid-column:2;grid-row:1/span 6}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut:before{inset:52px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole strong{font-size:30px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole span{font-size:12px}
+body.v2-home:not(.v2-fees) #page-home .home-allocation-legend{display:contents!important}
+body.v2-home:not(.v2-fees) #page-home .home-allocation-legend .home-insight-empty{grid-column:1/-1}
+body.v2-home:not(.v2-fees) #page-home .home-allocation-item{grid-template-columns:10px minmax(0,1fr) auto!important;font-size:13px!important;column-gap:8px;row-gap:2px}
+body.v2-home:not(.v2-fees) #page-home .home-allocation-item:nth-child(odd){grid-column:1}
+body.v2-home:not(.v2-fees) #page-home .home-allocation-item:nth-child(even){grid-column:3}
+body.v2-home:not(.v2-fees) #page-home .home-allocation-item i{width:10px!important;height:10px!important}
+body.v2-home:not(.v2-fees) #page-home .home-allocation-item b{font-size:13px!important}
+body.v2-home:not(.v2-fees) #page-home .home-allocation-item small{grid-column:2/4;font-size:11px;color:#7a6f5c}
+@media(max-width:1100px){
+ body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-body{grid-template-columns:1fr}
+ body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{grid-column:1;grid-row:auto;justify-self:center}
+ body.v2-home:not(.v2-fees) #page-home .home-allocation-item:nth-child(odd),body.v2-home:not(.v2-fees) #page-home .home-allocation-item:nth-child(even){grid-column:1}
+}
+
+/* ===== V2 홈 수정 3 ===== */
+/* 금융소득·상세비교 버튼은 따로, 세금 제목 줄 오른쪽 끝 */
+.v2-taxbtns{margin-left:auto;display:flex;gap:6px}
+body.v2-home:not(.v2-fees) #v2AreaSec{display:block}
+body.v2-home:not(.v2-fees) #homeTab-tax:not(.v2-pop-fin) #v2AreaSec{height:0;overflow:hidden;margin:0!important;padding:0!important}
+body.v2-home:not(.v2-fees) #homeTab-tax:not(.v2-pop-cmp) #v2CmpSec{display:none}
+/* 세금 직장/지역가입자 버튼: 글자 크기·모양 */
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-toggle button{font-family:inherit!important;font-size:13px!important;font-weight:700!important;letter-spacing:-.2px;padding:6px 14px!important;line-height:1.2}
+/* 보유종목 연보수: 제목 줄 오른쪽 끝 '자세히' 버튼 → 아래 표가 그 자리에 팝업 */
+body.v2-home:not(.v2-fees) #homeTab-extra{position:relative}
+body.v2-home:not(.v2-fees) #costFees .section-head{display:flex;align-items:center;gap:10px}
+body.v2-home:not(.v2-fees) #costFees .section-head #v2CostBtn{margin-left:auto}
+body.v2-fees #v2CostBtn{display:none}
+body.v2-home:not(.v2-fees) #costFees .p27-tablewrap{position:absolute;left:0;right:0;top:52px;z-index:60;background:#f6efe3;border:1px solid #c9b88f;border-radius:14px;box-shadow:0 18px 40px rgba(60,45,20,.28);padding:12px 14px;max-height:70vh;overflow:auto;visibility:hidden;opacity:0;pointer-events:none}
+body.v2-home:not(.v2-fees) #homeTab-extra.v2-costopen #costFees .p27-tablewrap{visibility:visible;opacity:1;pointer-events:auto}
+/* 세금 '조건 입력' 줄: 제목·가입자 버튼·안내 글자 크기와 글꼴 통일 */
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px}
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-head h2{font-family:inherit!important;font-size:16px!important;font-weight:800!important;margin:0!important;color:#2c2619}
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-head .p27-toggle button{font-family:inherit!important;font-size:14px!important;font-weight:700!important;padding:7px 16px!important;border-radius:9px!important;line-height:1.2}
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-head .tag{font-family:inherit!important;font-size:12.5px!important;font-weight:600!important;color:#7a6f5c;background:transparent!important;padding:0!important}
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-head .status{font-family:inherit!important;font-size:12.5px!important}
+/* 조건 입력 / 지역가입자 / 직장가입자: 눈에 띄게 더 크고 둥근 알약 모양 */
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-head h2{font-size:11.5px!important;font-weight:700!important;letter-spacing:-.2px;color:#5b5140!important}
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-head .p27-toggle{display:inline-flex;gap:5px}
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-head .p27-toggle button{font-family:"Noto Sans KR",Inter,sans-serif!important;font-size:11px!important;font-weight:700!important;padding:3px 10px!important;border-radius:999px!important;border:1px solid #b79a5e!important;background:#fff!important;color:#6b5528!important;letter-spacing:-.2px;line-height:1.3}
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-head .p27-toggle button.p27-on{background:#8a6d3b!important;border-color:#8a6d3b!important;color:#fff!important}
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-head .tag{font-size:10.5px!important;font-weight:600!important}
+/* 연보수 표 팝업을 더 크게(오른쪽 끝 기준으로 왼쪽으로 넓게, 글자·여백 확대) */
+body.v2-home:not(.v2-fees) #costFees .p27-tablewrap{left:auto;right:0;width:min(940px,92vw);max-height:78vh;padding:18px 20px}
+body.v2-home:not(.v2-fees) #costFees #costTable{font-size:15px!important;width:100%}
+body.v2-home:not(.v2-fees) #costFees #costTable th,body.v2-home:not(.v2-fees) #costFees #costTable td{font-size:15px!important;padding:12px 14px!important}
+body.v2-home:not(.v2-fees) #costFees #costTable th{font-size:14px!important;font-weight:800}
+/* 수익률 비교 그래프 '시작' 글자: 세로선의 가장 가운데 */
+body.v2-home:not(.v2-fees) #page-home .chart-start-overlay span{top:50%!important;transform:translate(-50%,-50%)!important}
+
+/* ===== V2 홈 상단 카드 5개: 같은 폭(5등분)·같은 스타일 =====
+   12칸 격자로는 5등분이 안 되므로 60칸 격자로 바꾸고 아래 자리를 모두 5배 칸수로 다시 지정한다. */
+@media(min-width:1101px){
+body.v2-home:not(.v2-fees) #page-home .investment-home{grid-template-columns:repeat(60,minmax(0,1fr))}
+body.v2-home:not(.v2-fees) #page-home .investment-heading{grid-column:1/61;grid-row:1}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(1){grid-column:1/13;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(2){grid-column:13/25;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(3){grid-column:25/37;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(4){grid-column:37/49;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{grid-column:49/61;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel{grid-column:1/31;grid-row:3}
+body.v2-home:not(.v2-fees) #page-home #homeTab-tax{grid-column:31/61;grid-row:3}
+body.v2-home:not(.v2-fees) #page-home #investmentMiniList{grid-column:1/31;grid-row:4}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"]{grid-column:1/31;grid-row:4}
+body.v2-home:not(.v2-fees) #page-home #homeTab-extra{grid-column:31/61;grid-row:4}
+}
+/* 다섯 카드 공통: 같은 안쪽 여백·같은 글자 크기(이름 11.5px / 값 17px / 설명 11px) */
+body.v2-home:not(.v2-fees) #page-home .ts-card,
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:3px!important;padding:12px 14px!important;min-height:0}
+body.v2-home:not(.v2-fees) #page-home .ts-card b{white-space:normal;word-break:keep-all}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-head{display:block;margin:0}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-head h2{font-size:11.5px!important;font-weight:400;color:#7a6f5c!important;line-height:1.3;letter-spacing:0;display:inline}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-head p{display:inline;font-size:11px;color:#8a7f6a;margin:0 0 0 6px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-icon{display:inline-block;font-size:11px;margin-left:6px;vertical-align:baseline}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-value{margin:3px 0;gap:5px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-value strong{font-size:17px;letter-spacing:0;color:#2c2619}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-value span{font-size:11px;color:#8a7f6a}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-track{height:6px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-foot{margin-top:4px;font-size:11px;color:#8a7f6a}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-foot b{font-size:11px;color:#8a7f6a}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-note{font-size:11px;color:#8a7f6a;line-height:1.35;margin:2px 0 0}
+body.v2-home:not(.v2-fees) #page-home .ts-todo ul{font-size:11px;line-height:1.4;margin:3px 0 0}
+
+/* 최상단 5개 카드: 한 줄 · 해볼 일은 맨 뒤 · 글은 제목/금액/기준 한 줄만(전문은 마우스오버) */
+#v2tip{position:fixed;z-index:9999;display:none;max-width:460px;padding:12px 15px;background:#2f2616;color:#fff8e8;border-radius:10px;font-size:15px;line-height:1.6;white-space:pre-line;box-shadow:0 8px 26px rgba(0,0,0,.35);pointer-events:none}
+@media(min-width:1101px){
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{grid-column:37/49;grid-row:2}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(4){grid-column:49/61;grid-row:2}
+}
+body.v2-home:not(.v2-fees) #page-home .ts-card em,body.v2-home:not(.v2-fees) #page-home .home-insight-note,body.v2-home:not(.v2-fees) #page-home .home-threshold-foot span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
+body.v2-home:not(.v2-fees) #page-home .ts-todo li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 소득 기준 확인 카드를 다른 카드와 같은 높이로(제목·금액·기준만) */
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{padding:11px 14px;gap:0;justify-content:center}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-head{margin:0}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-head p,body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-icon{display:none}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] h2{font-size:11.5px;font-weight:400;color:#7a6f5c;margin:0}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-value{margin:3px 0}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-value strong{font-size:17px;letter-spacing:0}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-track{height:5px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-foot{margin-top:4px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-note{display:none}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(2) b{font-size:19px}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(2) em{font-size:10.5px}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(3) em{white-space:normal}
+
+/* 포트폴리오 비교: 설명은 마우스오버, 아래 작은 그래프 4개는 이름(범례)에 마우스를 올리면 */
+body.v2-home #page-home .chart-explain span,body.v2-home #page-home .hero-note,body.v2-home #page-home .chart-periods small,body.v2-home #page-home .main-chart-foot{display:none!important}
+body.v2-home #page-home .hero-catch{font-size:15px;margin:0 0 6px}
+body.v2-home #page-home .hero-link{font-size:12px;margin-left:6px}
+body.v2-home #page-home .investment-main-panel{position:relative}
+body.v2-home #page-home .investment-main-panel .investment-mini-list{position:absolute;left:0;right:0;top:128px;z-index:30;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;background:#fffdf8;border:1px solid #d9cdb4;border-radius:12px;box-shadow:0 12px 30px rgba(60,45,20,.25);visibility:hidden;opacity:0;pointer-events:none;transition:opacity .12s}
+body.v2-home #page-home .investment-main-panel.v2-minis-open .investment-mini-list{visibility:visible;opacity:1;pointer-events:auto}
+/* 세금: 작은 카드 3개는 마우스오버로, 그 자리에 큰 카드 3개 / 조건 입력은 접기 */
+#homeTab-tax .v2-taxcards{display:none!important}
+#homeTab-tax .p27-chg,#homeTab-tax #v2Kpis{margin:0 0 8px}
+.v2-cond{margin:0 0 8px}
+.v2-cond>summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 2px;list-style:revert}
+.v2-cond .p27-head>h2{display:none}
+
+/* 3차 정리 */
+body.v2-home #page-home .chart-explain{display:none!important}
+body.v2-home #page-home .investment-main-panel .investment-mini-list{left:calc(100% + 10px);right:auto;top:0;width:470px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.v2-home #page-home #investmentLegend{display:flex!important;flex-wrap:nowrap;gap:6px;overflow:hidden;white-space:nowrap}
+body.v2-home #page-home #investmentLegend .legend-item{font-size:11px;padding:3px 7px;white-space:nowrap;flex:0 0 auto}
+#homeTab-tax #changes,#homeTab-tax #alerts{display:none!important}
+#homeTab-tax .p27-sub-h .tag,#homeTab-tax .p27-sub .muted-small,#homeTab-tax #selNote{display:none!important}
+#page-home #chart{height:336px}
+#homeTab-extra .cost-panel{position:relative}
+#homeTab-extra .cost-panel .section-head .tag,#homeTab-extra #costNote{display:none!important}
+#homeTab-extra .cost-panel #costChart{position:absolute;left:0;right:0;top:44px;z-index:40;background:#fffdf8;border:1px solid #d9cdb4;border-radius:12px;box-shadow:0 12px 30px rgba(60,45,20,.25);padding:10px;visibility:hidden;opacity:0;pointer-events:none}
+#homeTab-extra .cost-panel #costChart[hidden]{display:none!important}
+#homeTab-extra .cost-panel #costChart:not([hidden]){display:block!important}
+#homeTab-extra .cost-panel .section-head:hover ~ #costChart,#homeTab-extra .cost-panel #costChart:hover{visibility:visible;opacity:1;pointer-events:auto}
+body.v2-home #page-home #investmentLegend{gap:3px}
+body.v2-home #page-home #investmentLegend .legend-item{font-size:10px;padding:2px 4px;gap:3px;letter-spacing:-.3px}
+body.v2-home #page-home #investmentLegend .legend-item i.legend-swatch{width:7px;height:7px}
+
+/* 4차: 글자 크기 통일(제목 15 · 값 17 · 라벨 12 · 본문/버튼 12 · 보조 11) + 설계서 기준은 마우스오버 */
+#homeTab-tax #notes{display:none!important}
+body.v2-home #page-home .investment-heading h1{font-size:23px}
+body.v2-home #page-home h2,body.v2-home #page-home .hero-catch,body.v2-home #page-home .home-insight-head h2,body.v2-home #page-home .section-head h2,body.v2-home #page-home .v2-taxhead h2,body.v2-home #page-home .p27-sub-h h2,body.v2-home #page-home .v2-cond>summary{font-size:15px!important;font-weight:700}
+body.v2-home #page-home .ts-card span:first-child,body.v2-home #page-home .p27-kpi .k1 span,body.v2-home #page-home .home-threshold-value span,body.v2-home #page-home .home-insight-card h2{font-size:12px!important}
+body.v2-home #page-home .ts-card b,body.v2-home #page-home .ts-card:nth-child(2) b,body.v2-home #page-home .p27-kpi .k1 b,body.v2-home #page-home .home-threshold-value strong{font-size:17px!important;letter-spacing:0}
+body.v2-home #page-home .ts-card em,body.v2-home #page-home .ts-card:nth-child(2) em,body.v2-home #page-home .p27-kpi small,body.v2-home #page-home .p27-kd,body.v2-home #page-home .p27-kd b,body.v2-home #page-home .home-threshold-foot,body.v2-home #page-home .home-threshold-foot b,body.v2-home #page-home .demo-label,body.v2-home #page-home .ts-todo ul,body.v2-home #page-home .p27-tb,body.v2-home #page-home .rl{font-size:11px!important}
+body.v2-home #page-home .chart-periods button,body.v2-home #page-home .hero-link,body.v2-home #page-home .v2-taxbtn,body.v2-home #page-home .p27-toggle button,body.v2-home #page-home .p27-head button,body.v2-home #page-home .p27-alt,body.v2-home #page-home .p27-only{font-size:12px!important}
+body.v2-home #page-home #investmentLegend .legend-item,body.v2-home #page-home #investmentLegend .legend-item b{font-size:11px!important}
+body.v2-home #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] h2{font-size:12px!important;font-weight:400}
+body.v2-home #page-home .p27-seg,body.v2-home #page-home .p27-seg b,body.v2-home #page-home .p27-nm,body.v2-home #page-home .p27-nm b,body.v2-home #page-home .home-allocation-item,body.v2-home #page-home .home-allocation-item b,body.v2-home #page-home .home-allocation-item span,body.v2-home #page-home .ts-card b small,body.v2-home #page-home .cost-table,body.v2-home #page-home .cost-table td,body.v2-home #page-home .cost-table th{font-size:12px!important}
+body.v2-home #page-home .cost-tiles b,body.v2-home #page-home .cost-tiles strong{font-size:17px!important}
+body.v2-home #page-home .home-insight-icon,body.v2-home #page-home .chart-start-overlay span,body.v2-home #page-home .chart-today-overlay span,body.v2-home #page-home .home-allocation-item small{font-size:11px!important}
+body.v2-home #page-home #investmentLegend{gap:2px}
+body.v2-home #page-home #investmentLegend .legend-item{padding:2px 3px!important;letter-spacing:-.4px}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] h2,body.v2-home:not(.v2-fees) #page-home .home-allocation-item,body.v2-home:not(.v2-fees) #page-home .home-allocation-item b,body.v2-home:not(.v2-fees) #page-home .home-allocation-item span{font-size:12px!important}
+body.v2-home:not(.v2-fees) #page-home #homeAllocationBasis,body.v2-home:not(.v2-fees) #page-home .home-insight-head p,body.v2-home:not(.v2-fees) #page-home .home-allocation-item small{font-size:11px!important}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-head h2{font-size:12px!important}
+body.v2-home:not(.v2-fees) #homeTab-tax .p27-head h2{font-size:15px!important}
+body.v2-home:not(.v2-fees) #page-home .p27-d,body.v2-home:not(.v2-fees) #page-home .p27-kd *{font-size:11px!important}
+body.v2-home:not(.v2-fees) #page-home .p27-xlabels,body.v2-home:not(.v2-fees) #page-home .p27-xlabels *,body.v2-home:not(.v2-fees) #page-home .xn,body.v2-home:not(.v2-fees) #page-home .xn span{font-size:12px!important}
+/* 5차: 섹션 제목 4개(내 포트폴리오 비교·소득세와 건보료·자산 구성·보유종목 총보수) 15px 통일 / 하부 제목 13px / 하부 메뉴(칩·버튼) 12px */
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel #homeHero .hero-catch,body.v2-home #page-home #homeHero .hero-catch,body.v2-home:not(.v2-fees) #page-home #homeAllocationTitle,body.v2-home #page-home .v2-taxhead h2,body.v2-home:not(.v2-fees) #page-home #costFees .section-head h2{font-size:15px!important;font-weight:700!important;letter-spacing:-.2px!important;line-height:1.3!important}
+body.v2-home:not(.v2-fees) #page-home .v2-cond>summary,body.v2-home:not(.v2-fees) #homeTab-tax .p27-head h2,body.v2-home:not(.v2-fees) #page-home .p27-sub-h h2{font-size:13px!important;font-weight:700!important;letter-spacing:-.2px!important}
+body.v2-home:not(.v2-fees) #page-home .chart-periods button,body.v2-home:not(.v2-fees) #page-home .v2-taxbtn,body.v2-home:not(.v2-fees) #page-home .hero-link,body.v2-home:not(.v2-fees) #page-home .p27-toggle button,body.v2-home:not(.v2-fees) #page-home .p27-only,body.v2-home:not(.v2-fees) #page-home .v2-taxhead a,body.v2-home:not(.v2-fees) #page-home .v2h-foot a,body.v2-home:not(.v2-fees) #page-home #costFees .tag{font-size:12px!important}
+/* 5차: 카드 색상 베이지 통일 · 포트폴리오 비교 하부 버튼(기간·종목 칩) 글자 크기·선택 색 통일 */
+body.v2-home:not(.v2-fees) #page-home .ts-card,body.v2-home:not(.v2-fees) #page-home .p27-kpi,body.v2-home:not(.v2-fees) #page-home .cost-tile,body.v2-home:not(.v2-fees) #page-home .home-tabpane .cost-tile{background:#faf6ee!important;border:1px solid #e6dac4!important;border-radius:12px!important;box-shadow:none!important}
+body.v2-home:not(.v2-fees) #page-home .p27-kpi{border-left:1px solid #e6dac4!important}
+body.v2-home:not(.v2-fees) #page-home .chart-periods button,body.v2-home:not(.v2-fees) #page-home #investmentLegend .legend-item{font-size:11px!important;font-weight:650!important;line-height:1.2!important;height:24px!important;padding:0 7px!important;border:1px solid #e6dac4!important;border-radius:14px!important;background:#faf6ee!important;color:#52657b!important;box-shadow:none!important;display:inline-flex!important;align-items:center!important;gap:3px!important;letter-spacing:0!important;white-space:nowrap!important}
+body.v2-home:not(.v2-fees) #page-home .chart-periods button.on,body.v2-home:not(.v2-fees) #page-home #investmentLegend .legend-item.active{background:#e9eff6!important;border-color:#526d91!important;color:#2f4a6e!important;font-weight:800!important;box-shadow:none!important}
+body.v2-home:not(.v2-fees) #page-home #investmentLegend .legend-item b,body.v2-home:not(.v2-fees) #page-home #investmentLegend .legend-item span{font-size:11px!important}
+body.v2-home:not(.v2-fees) #page-home #investmentLegend{gap:4px!important}
+
+/* 7차: 막대 범례 색 칸 제거, 좌우 패널 5:5 */
+body.v2-home:not(.v2-fees) #page-home .p27-legend i{display:none!important}
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel,body.v2-home:not(.v2-fees) #page-home #homeTab-tax{min-width:0}
+
+/* w3 반영: 비교 기간 버튼은 "1. 내 포트폴리오 비교" 제목 줄 오른쪽 */
+#page-home .hero-catch{display:flex;align-items:center;gap:10px}
+#page-home .hero-catch .chart-periods{margin-left:auto;padding:0}
+/* w3 반영: 큰 그래프 칸 높이(그래프는 이 칸 크기에 맞춰 그려진다) */
+html body.v2-home #page-home .main-investment-chart,html body.v2-home #page-home .investment-dashboard-layout .main-investment-chart{height:385px!important;min-height:385px!important}
+
+/* ===== 2026-11-21 홈 정리 ===== */
+/* 나의 투자 아래 카드: 2줄(제목+값 / 설명 한 줄) */
+html body.v2-home #page-home .today-strip .ts-card,
+html body.v2-home #page-home .investment-side-column .home-insight-card[aria-labelledby="homeIncomeTitle"]{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:10px;row-gap:4px;padding:10px 14px!important;min-height:0!important;height:auto!important;position:relative}
+html body.v2-home #page-home .today-strip .ts-card>span{grid-column:1;grid-row:1;white-space:nowrap;margin:0!important}
+html body.v2-home #page-home .today-strip .ts-card>b{grid-column:2;grid-row:1;text-align:right;white-space:nowrap;margin:0!important}
+html body.v2-home #page-home .today-strip .ts-card>em{grid-column:1/-1;grid-row:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0!important;display:block}
+html body.v2-home #page-home .investment-side-column .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-head{grid-column:1;grid-row:1;margin:0!important;padding:0!important}
+html body.v2-home #page-home .investment-side-column .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-head p,
+html body.v2-home #page-home .investment-side-column .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-icon,
+html body.v2-home #page-home .investment-side-column .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-note{display:none!important}
+html body.v2-home #page-home .investment-side-column .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-value{grid-column:2;grid-row:1;margin:0!important;text-align:right;white-space:nowrap}
+html body.v2-home #page-home .investment-side-column .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-foot{grid-column:1/-1;grid-row:2;margin:0!important;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+html body.v2-home #page-home .investment-side-column .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-track{position:absolute;left:14px;right:14px;bottom:5px;height:3px;margin:0!important}
+
+/* 2. 소득세와 건보료: 조건 입력은 '자세히' 옆 버튼, 접힌 줄은 없앤다 */
+html body.v2-home #page-home .v2-taxhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html body.v2-home #page-home .v2-taxhead .v2-taxbtns{margin-left:auto}
+html body.v2-home #page-home .v2-condbtn.on{background:#e4ebf5}
+html body.v2-home #page-home details.v2-cond>summary{display:none!important}
+html body.v2-home #page-home details.v2-cond:not([open]){height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden}
+
+/* 3. 자산 구성: 왼쪽 메뉴 아래(좁은 폭에 맞춘 세로 배치) */
+html body.v2-home .sidebar{overflow-y:auto}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"]{margin:10px 12px 0!important;padding:10px 10px 8px!important;width:auto!important;grid-column:auto!important;grid-row:auto!important;box-sizing:border-box}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-insight-head p,
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-insight-icon{display:none!important}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-insight-head>div{display:block!important}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-body{display:flex!important;flex-direction:column!important;align-items:center;row-gap:6px!important;min-height:0!important}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{width:120px!important;height:120px!important;grid-column:auto!important;grid-row:auto!important;justify-self:center!important}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut:before{inset:26px!important}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole strong{font-size:16px!important}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-legend{display:block!important;width:100%}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item:nth-child(odd),
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item:nth-child(even){grid-column:auto!important}
+/* 2. 소득세와 건보료 그래프: 위로 올리고 높이를 줄여 옆의 1. 내 포트폴리오 그래프와 아래 끝을 맞춘다 */
+html body.v2-home:not(.v2-fees) #page-home #chartbox{height:232px!important;min-height:232px!important}
+html body.v2-home:not(.v2-fees) #page-home #chartbox #chart,html body.v2-home:not(.v2-fees) #page-home #chartbox .p27-chart{height:218px!important;min-height:218px!important}
+/* 3. 자산 구성(왼쪽 메뉴 아래): 도넛 가운데 글자 위치·범례 한 줄 정리 */
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{position:relative!important;width:104px!important;height:104px!important}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut:before{inset:22px!important}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole strong{font-size:14px!important;line-height:1.1}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole span{font-size:10px!important}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item{display:grid!important;grid-template-columns:10px minmax(0,1fr) auto;column-gap:6px;align-items:center;padding:3px 0!important;margin:0!important;border:0!important}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item>i{width:8px!important;height:8px!important;border-radius:50%}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item>span{font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item>b{font-size:12px!important}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item>small{grid-column:2/-1;font-size:10px!important;color:#8a8f98;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 자산 구성이 빠진 자리: 4. 보유종목 총보수를 한 줄 전체 폭으로 */
+html body.v2-home:not(.v2-fees) #page-home #homeTab-extra{grid-column:1/-1!important}
+
+/* 3. 자산 구성 도넛(왼쪽 메뉴로 옮기면 #page-home 안이 아니어서 도넛 모양 규칙이 빠졌다 → 같은 규칙을 메뉴용으로 둔다) */
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{border-radius:50%!important;display:grid!important;place-items:center;flex:none;position:relative!important;width:110px!important;height:110px!important;overflow:hidden}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut:before{content:"";position:absolute;inset:26px!important;border-radius:50%;background:#fff;z-index:0}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole{position:relative!important;inset:auto!important;z-index:1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole strong{font-size:15px!important;line-height:1.1;color:#33465b;font-variant-numeric:tabular-nums}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole span{font-size:9px!important;color:#8492a3;margin-top:2px}
+html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-insight-head h2{font-size:13px;margin:0 0 6px}
+/* 4. 보유종목 총보수는 홈에서 보이지 않게(월 보수 합계 카드 계산에 필요한 요소는 남겨 둔다). 수수료/연보수 화면(.v2-fees)은 그대로 */
+html body.v2-home:not(.v2-fees) #page-home #homeTab-extra{display:none!important}
+
+/* 작은 화면: 왼쪽 메뉴가 넘쳐 스크롤되지 않게 세로 높이에 맞춰 줄인다 */
+@media (max-height:1120px){html body.v2-home .sidebar .sidefoot{display:none!important}}
+@media (max-height:940px){
+ html body.v2-home .sidebar .brand{padding-top:4px!important;padding-bottom:4px!important;margin-bottom:0!important;transform-origin:left top}
+ html body.v2-home .sidebar .brand small,html body.v2-home .sidebar .brand .tag{display:none!important}
+ html body.v2-home .sidebar .navlabel{display:none!important}
+ html body.v2-home .sidebar .nav{gap:2px!important}
+ html body.v2-home .sidebar .nav>button,html body.v2-home .sidebar .nav>a{padding:7px 12px!important}
+ html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"]{margin-top:6px!important}
+}
+@media (max-height:860px){
+ html body.v2-home .sidebar .nav>button,html body.v2-home .sidebar .nav>a{padding:5px 12px!important}
+ html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item>small{display:none!important}
+ html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{width:84px!important;height:84px!important}
+ html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut:before{inset:20px!important}
+ html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole strong{font-size:12px!important}
+}
+@media (max-height:700px){
+ html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-legend{display:none!important}
+}
+@media (max-height:1120px){html body.v2-home .sidebar .nav>button,html body.v2-home .sidebar .nav>a{padding-top:9px!important;padding-bottom:9px!important}}
+@media (max-height:640px){
+ html body.v2-home .sidebar .nav>button,html body.v2-home .sidebar .nav>a{padding-top:3px!important;padding-bottom:3px!important}
+ html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{width:70px!important;height:70px!important}
+ html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut:before{inset:17px!important}
+ html body.v2-home .sidebar .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-insight-head{display:none!important}
+}
+html body.v2-home .sidebar .sidefoot{margin-bottom:0!important}
+
+/* ===== 세로 배치(2026-11-21): 메뉴는 위쪽 가로 막대, 본문은 위→아래 한 줄 =====
+   순서: 나의 투자 카드 줄 → 1. 내 포트폴리오 → 2. 소득세와 건보료 → 3. 자산 구성. 그래프 높이는 폭 비율. */
+html body.v2-home .sidebar{position:sticky!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;height:auto!important;display:flex!important;flex-direction:row!important;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:6px 24px!important;border-right:0!important;border-bottom:1px solid var(--line)!important;overflow:visible!important;z-index:40}
+html.ifo-has-samplebar body.v2-home .sidebar{top:44px!important;bottom:auto!important}
+html body.v2-home .sidebar .brand{padding:0!important;margin:0!important}
+html body.v2-home .sidebar .navlabel,html body.v2-home .sidebar .navsep,html body.v2-home .sidebar .sidefoot{display:none!important}
+html body.v2-home .sidebar .nav{display:flex!important;flex-wrap:wrap;gap:2px!important;margin:0!important}
+html body.v2-home .sidebar .nav>button,html body.v2-home .sidebar .nav>a{padding:8px 12px!important;white-space:nowrap}
+html body.v2-home .main{width:100%!important;margin:0 auto!important;max-width:1600px!important;padding:0 32px 50px!important;box-sizing:border-box!important}
+@media(max-width:760px){html body.v2-home .sidebar{padding:8px 12px!important}html body.v2-home .sidebar .nav{flex-wrap:nowrap;overflow-x:auto;width:100%}html body.v2-home .main{padding:0 12px 30px!important}}
+
+/* 본문 격자: 10칸. 위치는 order 로만 정하고 줄 번호는 자동 */
+body.v2-home:not(.v2-fees) #page-home .investment-home{grid-template-columns:repeat(10,minmax(0,1fr))!important;align-items:stretch}
+body.v2-home:not(.v2-fees) #page-home .investment-home>*,body.v2-home:not(.v2-fees) #page-home .ts-card,body.v2-home:not(.v2-fees) #page-home .home-insight-card,body.v2-home:not(.v2-fees) #page-home .investment-main-panel,body.v2-home:not(.v2-fees) #page-home #homeTab-tax{grid-row:auto!important}
+body.v2-home:not(.v2-fees) #page-home .investment-heading{grid-column:1/11!important;order:0}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(1){grid-column:span 2!important;order:1}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(2){grid-column:span 2!important;order:2}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(3){grid-column:span 2!important;order:3}
+body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(4){grid-column:span 2!important;order:4}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{grid-column:span 2!important;order:5}
+body.v2-home:not(.v2-fees) #page-home .investment-main-panel{grid-column:1/11!important;order:6}
+body.v2-home:not(.v2-fees) #page-home #homeTab-tax{grid-column:1/11!important;order:7}
+body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"]{grid-column:1/11!important;order:8}
+html body.v2-home:not(.v2-fees) #page-home .investment-home .investment-main-panel #investmentMiniList:not([hidden]),html body.v2-home:not(.v2-fees) #page-home .investment-home #investmentMiniList[hidden]{display:none!important}
+@media(max-width:1100px){
+ body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(n),body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{grid-column:span 5!important}
+}
+@media(max-width:560px){
+ body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(n),body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{grid-column:1/11!important}
+}
+/* 그래프 높이: 폭 비율 */
+html body.v2-home:not(.v2-fees) #page-home .main-investment-chart,html body.v2-home:not(.v2-fees) #page-home .investment-dashboard-layout .main-investment-chart{height:auto!important;aspect-ratio:16/6;min-height:240px!important;max-height:540px}
+html body.v2-home:not(.v2-fees) #page-home #chartbox{height:auto!important;aspect-ratio:16/4;min-height:200px;max-height:360px}
+
+@media(max-width:1100px){html body.v2-home .sidebar{gap:4px 12px;padding:6px 14px!important}html body.v2-home .sidebar .nav>button,html body.v2-home .sidebar .nav>a{padding:6px 8px!important;font-size:12px}html body.v2-home .sidebar .nav .ico{display:none}}
+
+/* ===== 한 화면 배치(2026-11-21): 1100px 넘는 화면에서 카드 줄 아래에 1·2·3 을 나란히, 높이는 화면 높이에 맞춤 ===== */
+@media(min-width:1101px){
+ html body.v2-home:not(.v2-fees){--fit:max(360px,calc(100vh - 370px))}
+ html body.v2-home .topbar{height:44px!important;margin-bottom:6px!important}
+ html body.v2-home:not(.v2-fees) #page-home .investment-heading{margin:0}
+ html body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(n),html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{align-self:stretch}
+ html body.v2-home:not(.v2-fees) #page-home .investment-main-panel{grid-column:span 4!important;order:6;height:var(--fit);display:flex!important;flex-direction:column;min-height:0}
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax{grid-column:span 4!important;order:7;height:var(--fit);display:flex!important;flex-direction:column;min-height:0}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"]{grid-column:span 2!important;order:8;height:var(--fit);display:flex!important;flex-direction:column;min-height:0;overflow:hidden}
+ /* 1. 포트폴리오 그래프가 남는 높이를 채운다 */
+ html body.v2-home:not(.v2-fees) #page-home .investment-main-panel .main-chart-wrap{flex:1;min-height:0;display:flex;flex-direction:column}
+ html body.v2-home:not(.v2-fees) #page-home .investment-main-panel .chart-canvas-wrap{flex:1;min-height:0}
+ html body.v2-home:not(.v2-fees) #page-home .main-investment-chart,html body.v2-home:not(.v2-fees) #page-home .investment-dashboard-layout .main-investment-chart{height:100%!important;aspect-ratio:auto!important;min-height:0!important;max-height:none!important}
+ /* 2. 소득세·건보료 막대가 남는 높이를 채운다 */
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax>.p27-cond{flex:1;min-height:0;display:flex;flex-direction:column}
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax>.p27-cond>.p27-sub{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:10px}
+ html body.v2-home:not(.v2-fees) #page-home #chartbox{flex:1;min-height:0!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important}
+ /* 3. 자산 구성: 도넛 위, 목록 아래 */
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-body{display:flex!important;flex-direction:column;align-items:center;gap:10px;flex:1;min-height:0}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{width:150px!important;height:150px!important;flex:none}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut:before{inset:36px!important}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-legend{display:block!important;width:100%;flex:1;min-height:0;overflow-y:auto}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item:nth-child(n){grid-column:auto!important}
+
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{order:1!important}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-legend{order:2!important;align-self:stretch!important;width:auto!important;grid-column:auto!important;grid-row:auto!important}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item{display:grid!important;grid-template-columns:10px minmax(0,1fr) auto;column-gap:6px;align-items:center;padding:4px 0}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item>small{grid-column:2/-1}
+ /* 제목 줄이 좁으면 기간 버튼이 다음 줄로 */
+ html body.v2-home:not(.v2-fees) #page-home .investment-main-panel .hero-catch{flex-wrap:wrap;row-gap:6px}
+ html body.v2-home:not(.v2-fees) #page-home #v2Kpis b,html body.v2-home:not(.v2-fees) #page-home #v2Kpis strong{white-space:nowrap}
+}
+
+/* ===== 비대칭 2×2 (2026-11-21): 왼쪽 25% = 나의 투자 카드 5개(위) + 3. 자산 구성(아래), 오른쪽 75% = 1. 포트폴리오(위) + 2. 소득세와 건보료(아래) ===== */
+@media(min-width:1101px){
+ html body.v2-home:not(.v2-fees){--r2:clamp(320px,calc(100vh - 580px),430px)}
+ html body.v2-home:not(.v2-fees) #page-home .investment-home{grid-template-columns:minmax(0,1fr) minmax(0,3fr)!important;grid-template-rows:repeat(6,auto) var(--r2)!important;gap:8px 14px!important;align-items:stretch}
+ html body.v2-home:not(.v2-fees) #page-home .investment-heading{grid-column:1!important;grid-row:1!important;order:0}
+ html body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(1){grid-column:1!important;grid-row:2!important;order:1}
+ html body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(2){grid-column:1!important;grid-row:3!important;order:2}
+ html body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(3){grid-column:1!important;grid-row:4!important;order:3}
+ html body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(4){grid-column:1!important;grid-row:5!important;order:4}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{grid-column:1!important;grid-row:6!important;order:5}
+ html body.v2-home:not(.v2-fees) #page-home .investment-main-panel{grid-column:2!important;grid-row:1/7!important;order:6;height:auto!important;min-height:0}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"]{grid-column:1!important;grid-row:7!important;order:7;height:auto!important;min-height:0}
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax{grid-column:2!important;grid-row:7!important;order:8;height:auto!important;min-height:0}
+ /* 왼쪽 칸이 좁으므로 카드 안 글을 줄인다 */
+ html body.v2-home:not(.v2-fees) #page-home .ts-card,body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"]{min-width:0}
+ /* 자산 구성: 넓은 칸이 아니므로 도넛 크기를 칸 높이에 맞춘다 */
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{width:120px!important;height:120px!important}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut:before{inset:28px!important}
+ html body.v2-home:not(.v2-fees) #page-home .investment-main-panel{contain:size;overflow:hidden}
+
+ /* 2. 소득세와 건보료: 칸이 넓고 낮으므로 요약 3개는 왼쪽에 세로로, 막대는 오른쪽에 크게 */
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax{display:grid!important;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:14px}
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax>.v2-taxhead{grid-column:1/3;grid-row:1}
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax>#v2Kpis{grid-column:1;grid-row:2;margin:0;align-self:start}
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax>#v2Kpis>*{display:block}
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax>.p27-cond{grid-column:2;grid-row:2;min-height:0}
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax>.v2-taxpop{grid-column:1/3}
+
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax #chartbox{display:flex;flex-direction:column}
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax #chartbox #chart,html body.v2-home:not(.v2-fees) #page-home #homeTab-tax #chartbox .p27-chart{flex:1;height:auto!important;min-height:0!important}
+
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax>.p27-cond>.p27-sub{padding:8px 12px 6px!important;margin-top:0!important}
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax #chartbox{padding:2px 6px!important}
+ html body.v2-home:not(.v2-fees) #page-home #homeTab-tax #xlabels{margin-top:0!important}
+}
+/* 세로가 짧은 화면(860px 이하): 카드 설명 줄을 감추고 낮춰 한 화면에 가깝게 */
+@media(min-width:1101px) and (max-height:860px){
+ html body.v2-home:not(.v2-fees){--r2:clamp(280px,calc(100vh - 470px),340px)}
+ html body.v2-home:not(.v2-fees) #page-home .ts-card em,html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-foot,html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-insight-note{display:none!important}
+ html body.v2-home:not(.v2-fees) #page-home .ts-card:nth-child(n){padding-top:8px!important;padding-bottom:8px!important;min-height:0!important;height:auto!important}
+}
+@media(max-width:1400px){html body.v2-home .sidebar{gap:4px 12px;padding:6px 14px!important}html body.v2-home .sidebar .nav>button,html body.v2-home .sidebar .nav>a{padding:6px 8px!important;font-size:12px}html body.v2-home .sidebar .nav .ico{display:none}html body.v2-home .sidebar .brand small{display:none!important}}
+
+html body.v2-home .sidebar .nav .ico{display:none!important}
+
+/* 상단 정렬(2026-11-21): 샘플 안내 막대·로고+메뉴 가운데 정렬, "나의 투자" 제목 숨김, 데이터 상태 표시는 맨 위 오른쪽 끝 */
+html body.v2-home .sidebar{justify-content:center!important}
+html body.v2-home:not(.v2-fees) #page-home .investment-heading-title{display:none!important}
+html body.v2-home:not(.v2-fees) #page-home .investment-heading{min-height:0;padding:0;margin:0}
+html body.v2-home:not(.v2-fees) #page-home .investment-heading-meta{position:fixed;top:10px;right:16px;margin:0!important;z-index:2147483001}
+
+/* 상단·자산 구성 다듬기(2026-11-21) */
+html body.v2-home .sidebar{justify-content:flex-start!important;padding-left:max(24px,calc((100% - 1240px)/2 + 24px))!important;padding-right:max(24px,calc((100% - 1240px)/2 + 24px))!important}
+html body.v2-home .sidebar .nav{margin:0 auto!important;gap:6px!important}
+html body.v2-home .sidebar .nav>button,html body.v2-home .sidebar .nav>a{padding:8px 15px!important;font-size:13px}
+@media(max-width:1100px){html body.v2-home .sidebar{padding-left:14px!important;padding-right:14px!important}html body.v2-home .sidebar .nav{gap:2px!important}html body.v2-home .sidebar .nav>button,html body.v2-home .sidebar .nav>a{padding:6px 8px!important;font-size:12px}}
+/* 3. 자산 구성: 도넛은 조금 크게·글자는 작게, 목록은 한 줄(이름 · 비율) + 아래 금액 */
+html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{width:180px!important;height:180px!important}
+html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut:before{inset:44px!important}
+html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole strong{font-size:17px!important}
+html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut-hole span{font-size:10px!important}
+html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item{grid-template-columns:10px minmax(0,1fr) auto!important;padding:3px 0!important}
+html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item>i{grid-column:1;grid-row:1}
+html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item>span{grid-column:2;grid-row:1;font-size:11.5px!important}
+html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item>b{grid-column:3;grid-row:1;font-size:11.5px!important}
+html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-allocation-item>small{grid-column:2/4;grid-row:2;font-size:10px!important}
+html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-insight-head p{font-size:10px!important;line-height:1.3}
+@media(min-width:1101px) and (max-height:860px){
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut{width:120px!important;height:120px!important}
+ html body.v2-home:not(.v2-fees) #page-home .home-insight-card[aria-labelledby="homeAllocationTitle"] .home-donut:before{inset:30px!important}
+}
+
+/* 로그인·테마는 메뉴 줄 오른쪽으로 합치고, 경로 줄(빈 줄)은 없앰(2026-11-21) */
+html body.v2-home .topbar{display:none!important}
+html body.v2-home .sidebar>.topright{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
+html body.v2-home .sidebar .nav{margin:0 auto!important}
+html body.v2-home:not(.v2-fees){--r2:clamp(320px,calc(100vh - 530px),430px)}
+@media(min-width:1101px) and (max-height:860px){html body.v2-home:not(.v2-fees){--r2:clamp(280px,calc(100vh - 420px),340px)}}
+
+/* 소득 기준 확인 카드: 둘째 줄 = 건보료 기준 1,000만 원과 현재 소득(금융+일반소득)(2026-11-21) */
+html body.v2-home #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-health{grid-column:1/-1!important;grid-row:2!important;display:flex;align-items:baseline;justify-content:flex-end;gap:5px;margin:2px 0 0!important}
+html body.v2-home #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-health .hl-label{margin-right:auto;font-style:normal;font-size:12px;color:#8a7f6a}
+html body.v2-home #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-foot{grid-row:3!important}
+html body.v2-home #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-track{grid-column:1/-1;grid-row:4}
+
+/* 소득 기준 확인 카드: "기준 이내 / 남은 금액" 줄 삭제(2026-11-21). 값 갱신 코드가 요소를 찾으므로 요소는 두고 숨긴다 */
+html body.v2-home #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-foot{display:none!important}
+html body.v2-home #page-home .home-insight-card[aria-labelledby="homeIncomeTitle"] .home-threshold-track{grid-row:3}
+
+
+/* Home main container: 1600px max */
+html body.v2-home .main{width:100%!important;margin:0 auto!important;max-width:1600px!important;padding:0 32px 50px!important;box-sizing:border-box!important}
+@media(max-width:1100px){html body.v2-home .main{padding:0 24px 40px!important}}
+@media(max-width:760px){html body.v2-home .main{padding:0 16px 30px!important}}
+
+/* 2026-11-22 홈·수수료 상단 메뉴를 포트폴리오 관리(app-shell.css)와 같은 모양·폭으로 통일 */
+@media(min-width:761px){html body.v2-home .sidebar{width:calc(100% - 64px)!important;max-width:1536px!important;margin:0 auto!important;box-sizing:border-box!important;padding-top:6px!important;padding-bottom:6px!important;padding-left:0!important;padding-right:0!important;justify-content:flex-start!important;gap:6px 18px!important}}
+@media(min-width:1401px){html body.v2-home .sidebar .nav>button,html body.v2-home .sidebar .nav>a{padding:8px 10px!important;font-size:13px!important}}
+@media(min-width:761px) and (max-width:1400px){html body.v2-home .sidebar{gap:4px 12px!important}html body.v2-home .sidebar .nav>button,html body.v2-home .sidebar .nav>a{padding:6px 8px!important;font-size:12px!important}}

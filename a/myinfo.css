@@ -1,0 +1,22 @@
+.sc-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;z-index:1000;padding:4vh 16px 16px}
+.sc-modal[hidden]{display:none}
+.sc-dialog{background:Canvas;color:CanvasText;border-radius:12px;width:min(980px,100%);height:88vh;display:flex;flex-direction:column}
+.sc-dhead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(128,128,128,.3)}
+.sc-dhead h2{flex:1;margin:0;font-size:18px}
+.sc-dbody{overflow:auto;padding:12px 16px}
+.sc-dfoot{display:flex;gap:8px;justify-content:flex-end;padding:10px 16px;border-top:1px solid rgba(128,128,128,.3)}
+.sc-dbody table{width:100%;border-collapse:collapse}
+.sc-dbody th,.sc-dbody td{padding:7px 10px;border-bottom:1px solid rgba(128,128,128,.25);text-align:right}
+.sc-dbody th:first-child,.sc-dbody td:first-child{text-align:left}
+.sc-chart{height:300px;margin:10px 0}
+.sc-ytable{max-height:300px;overflow:auto}
+.sc-bad{font-weight:700}
+@media print{body>*:not(.sc-modal){display:none!important}.sc-modal{position:static;background:none}.sc-dhead button,.sc-dfoot{display:none}.sc-dialog{max-height:none}}
+.sc-tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.sc-sec[hidden]{display:none}
+.sc-list table{width:100%;border-collapse:collapse}
+.sc-list th,.sc-list td{padding:7px 8px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left;vertical-align:top}
+.sc-list td.n,.sc-list th.n{text-align:right}
+.sc-acts{display:flex;gap:4px;flex-wrap:wrap}
+.sc-chart{height:320px;margin:12px 0}
+.sc-diff{font-weight:700}

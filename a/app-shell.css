@@ -1,0 +1,203 @@
+/* Shared navigation shell copied from the approved home screen layout. */
+:root{--shell-bg:#f3eee5;--shell-paper:#fffdf8;--shell-line:#e9e1d5;--shell-ink:#292d35;--shell-muted:#777b82;--shell-blue:#526d91;--shell-purple:#8072a5;--shell-shadow:0 12px 34px rgba(64,52,35,.07)}
+body.ifo-shell{margin:0!important;min-height:100vh;background:var(--shell-bg)!important;color:var(--shell-ink);font-family:Inter,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;line-height:1.55}
+.ifo-sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#f8f4ec;border-right:1px solid var(--shell-line);padding:25px 17px;z-index:50;display:flex;flex-direction:column}
+.ifo-brand{display:flex;gap:10px;align-items:center;padding:0 10px 27px;text-decoration:none;color:inherit}.ifo-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#647e9d,#8275a8);display:grid;place-items:center;color:white;font-weight:800;font-size:14px;letter-spacing:-.5px}.ifo-brand b{font-size:20px;letter-spacing:-.7px}.ifo-brand small{display:block;font-size:9px;letter-spacing:1.6px;color:#888}
+.ifo-navlabel{font-size:10px;letter-spacing:1.5px;color:#a09a90;padding:7px 12px 9px;font-weight:800}.ifo-nav{display:grid;gap:4px}.ifo-nav a{border:0;background:transparent;color:#646872;text-decoration:none;text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:11px;font-size:12px;font-weight:650}.ifo-nav a:hover{background:#eee8dd}.ifo-nav a.active{background:#e8edf3;color:#405c7f}.ifo-nav .ico{width:20px;text-align:center;font-size:15px}.ifo-navsep{height:1px;background:var(--shell-line);margin:15px 8px}.ifo-sidefoot{margin-top:auto;padding:14px;border-radius:14px;background:#eee8dd;color:#77736c;font-size:10px}.ifo-sidefoot b{display:block;color:#45484e;font-size:11px;margin-bottom:4px}
+.ifo-main{width:100%!important;max-width:1600px!important;margin:0 auto!important;padding:0!important;min-width:0;box-sizing:border-box}.ifo-topbar{height:70px!important;min-height:70px;box-sizing:border-box;padding:0!important;background:transparent!important;color:var(--shell-ink)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;border:0!important;border-bottom:1px solid rgba(220,211,198,.8)!important;border-radius:0!important;margin:0 0 27px!important;gap:16px!important;box-shadow:none!important}.ifo-crumb{font-size:11px;color:#89877f}.ifo-topright{display:flex;align-items:center;gap:12px}.ifo-topright a,.ifo-topright button{border:0;background:transparent;color:#777;font-size:11px;text-decoration:none}.ifo-avatar{width:32px;height:32px;border-radius:50%;background:#ded8eb;color:#665b86;display:grid;place-items:center;font-size:11px;font-weight:800}.ifo-page-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0 0 22px;padding:0}.ifo-page-intro h1{font-size:29px;letter-spacing:-1.2px;margin:0 0 7px}.ifo-page-intro p{font-size:12px;color:var(--shell-muted);margin:0}.ifo-page-intro .badges{display:flex;gap:8px;flex-wrap:wrap}.ifo-page-intro .badges span{font-size:11px;color:#52657b;background:#f1f5f9;padding:8px 11px;border-radius:9px}
+.ifo-shell main{width:100%!important;max-width:1600px!important;margin:22px auto!important;padding:22px 32px!important;box-sizing:border-box!important}.ifo-shell .toolbar{flex-wrap:wrap}.ifo-shell .panel,.ifo-shell .contentpanel{background:var(--shell-paper);border-color:var(--shell-line);border-radius:19px;box-shadow:var(--shell-shadow)}
+.ifo-topbar .ifo-crumb{padding:0!important;margin:0!important;background:transparent!important}.ifo-topbar .ifo-topright{padding:0!important;margin:0!important;background:transparent!important}.ifo-topbar a{padding:0!important}.ifo-mobile-toggle{display:none}
+@media(max-width:760px){.ifo-sidebar{position:sticky;inset:auto;width:auto;padding:12px 14px;display:block;border:0;border-bottom:1px solid var(--shell-line)}.ifo-brand{padding:0}.ifo-navlabel,.ifo-navsep,.ifo-sidefoot{display:none}.ifo-nav{display:flex;overflow:auto;margin-top:10px}.ifo-nav a{white-space:nowrap;padding:8px 10px;font-size:10px}.ifo-nav .ico{display:none}.ifo-main{width:100%!important;max-width:1600px!important;margin:0 auto!important;padding:0!important}.ifo-topbar{height:50px;margin-bottom:20px}.ifo-page-intro{display:block}.ifo-page-intro .badges{margin-top:12px}.ifo-page-intro h1{font-size:24px}}
+/* Reset legacy page-wide header rules on the generated shared top bar. */
+body.ifo-shell header.ifo-topbar,
+body.ifo-shell .ifo-topbar {
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--shell-ink) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(220,211,198,.8) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 0 27px !important;
+  min-height: 70px;
+  height: 70px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  box-sizing: border-box;
+}
+body.ifo-shell .ifo-topbar .ifo-crumb,
+body.ifo-shell .ifo-topbar .ifo-topright {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+body.ifo-shell .ifo-topbar a {
+  padding: 0 !important;
+}
+
+/* Typography follows the supplied IFOnlyI screen mockup. Link colors remain page-owned. */
+body.ifo-shell {
+  color: #292d35;
+  font-family: Inter, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.55;
+}
+
+/* Exact top-right controls from ifonlyi_all_screens_mockup.html */
+body.ifo-shell .ifo-topbar .ifo-login {
+  border: 1px solid #e9e1d5 !important;
+  background: #fffdf8 !important;
+  color: #526d91 !important;
+  border-radius: 9px !important;
+  padding: 8px 13px !important;
+  font: inherit !important;
+  font-size: 11px !important;
+  cursor: pointer;
+}
+body.ifo-shell .ifo-topbar .ifo-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #ded8eb; color: #665b86;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 800;
+}
+
+/* ===== 홈 화면(home.html) 글꼴·크기·색·버튼·마우스오버를 모든 화면에 동일하게 적용 =====
+   값은 home.html 의 스타일에서 그대로 가져왔다: 제목 29/17/13px, 본문 11px, 표 10px, 버튼 11px/750 radius 9px,
+   입력 11px, 보조 글씨 9~10px, 호버 색 #435e82, 말풍선(마우스오버 설명) 흰 카드 + 얇은 테두리. */
+body.ifo-shell{font-size:12px}
+body.ifo-shell .ifo-heading h1,body.ifo-shell .ifo-main h1{font-size:29px!important;letter-spacing:-1.2px!important;margin:0 0 7px!important;font-weight:700;color:#292d35!important}
+body.ifo-shell .ifo-main h1+p,body.ifo-shell .ifo-heading p{font-size:12px!important;color:#777b82!important;margin:0!important}
+body.ifo-shell .ifo-main header b,body.ifo-shell .ifo-heading b{font-size:10px!important;letter-spacing:1.7px!important;font-weight:800!important;color:#b58b53!important}
+body.ifo-shell h2:not(:where(.pfn-asset *)){font-size:17px!important;letter-spacing:-.4px!important;margin:0 0 5px!important}
+body.ifo-shell h3:not(:where(.pfn-asset *)){font-size:13px!important;margin:0 0 6px!important}
+body.ifo-shell .muted:not(:where(.pfn-asset *)),body.ifo-shell .muted-small:not(:where(.pfn-asset *)){font-size:11px!important;color:#777b82!important}
+body.ifo-shell .badges span:not(:where(.pfn-asset *)),body.ifo-shell .note:not(:where(.pfn-asset *)){font-size:10px!important;color:#827b70!important;background:#fffaf1!important;border:1px solid #e9e1d5!important;padding:10px 13px!important;border-radius:11px!important;font-weight:400!important}
+body.ifo-shell .tag:not(:where(.pfn-asset *)){font-size:9px!important;font-weight:800!important;padding:4px 8px!important;border-radius:6px!important;background:#f5eddf!important;color:#987544!important;border:0!important}
+body.ifo-shell .status:not(:where(.pfn-asset *)){font-size:11px!important}
+body.ifo-shell label:not(:where(.pfn-asset *)){font-size:11px!important;font-weight:750!important;color:#292d35}
+body.ifo-shell label>select:not(:where(.pfn-asset *)),body.ifo-shell label>input:not(:where(.pfn-asset *)){margin-top:7px}
+body.ifo-shell input:not(:where(.pfn-asset *)),body.ifo-shell select:not(:where(.pfn-asset *)),body.ifo-shell textarea:not(:where(.pfn-asset *)){padding:10px 11px!important;border:1px solid #e4ddd2!important;border-radius:9px!important;background:#fffefa!important;color:#42464d!important;font-size:11px!important;font-weight:400}
+body.ifo-shell input:focus:not(:where(.pfn-asset *)),body.ifo-shell select:focus:not(:where(.pfn-asset *)),body.ifo-shell textarea:focus:not(:where(.pfn-asset *)){border-color:#9baac0!important;box-shadow:none!important;outline:none}
+body.ifo-shell button:not(:where(.pfn-asset *)){border:0;border-radius:9px!important;padding:10px 15px!important;font-size:11px!important;font-weight:750!important;background:#526d91;color:#fff;cursor:pointer;transition:background .16s}
+body.ifo-shell button:hover:not(:disabled):not(:where(.pfn-asset *)){background:#435e82}
+body.ifo-shell button.secondary:not(:where(.pfn-asset *)){background:#f0ece4!important;color:#68655f!important;border:0!important}
+body.ifo-shell button.secondary:hover:not(:disabled):not(:where(.pfn-asset *)){background:#e8e3d9!important}
+body.ifo-shell button:disabled:not(:where(.pfn-asset *)){opacity:.5;cursor:not-allowed}
+body.ifo-shell .ifo-nav a,body.ifo-shell .ifo-nav button{font-size:12px}
+body.ifo-shell .ifo-topbar .ifo-login{padding:8px 13px!important;font-weight:400!important}
+body.ifo-shell table:not(:where(.pfn-asset *)){font-size:10px}
+body.ifo-shell table th:not(:where(.pfn-asset *)){color:#969188!important;font-weight:650!important;padding:10px 8px!important;border-bottom:1px solid #e9e1d5!important;background:transparent!important;text-align:left}
+body.ifo-shell table td:not(:where(.pfn-asset *)){padding:11px 8px!important;border-bottom:1px solid #f1ede6!important}
+body.ifo-shell .panel:not(:where(.pfn-asset *)),body.ifo-shell .contentpanel:not(:where(.pfn-asset *)){padding:22px}
+body.ifo-shell .panel:hover:not(:where(.pfn-asset *)){border-color:#e9e1d5!important}
+/* 마우스오버 설명: 홈 화면의 흰 카드 말풍선과 같은 모양 */
+body.ifo-shell .help-layer:not(:where(.pfn-asset *)),.ifo-tip{background:#fffdf8!important;color:#292d35!important;border:1px solid #e9e1d5!important;border-radius:10px!important;box-shadow:0 6px 18px rgba(60,50,30,.12)!important;padding:10px 12px!important;font-size:11px!important;line-height:1.55!important;max-width:310px}
+.ifo-tip{position:fixed;z-index:2000;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
+.ifo-tip.on{opacity:1;visibility:visible}
+/* AG Grid 표도 홈 화면 표와 같은 글꼴·크기·색 */
+body.ifo-shell .ag-theme-quartz:not(:where(.pfn-asset *)){--ag-font-family:Inter,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;--ag-font-size:11px;--ag-foreground-color:#292d35;--ag-background-color:#fffdf8;--ag-header-background-color:#faf6ee;--ag-header-foreground-color:#969188;--ag-header-font-weight:650;--ag-border-color:#e9e1d5;--ag-row-border-color:#f1ede6;--ag-row-hover-color:#faf6ee;--ag-odd-row-background-color:#fffdf8;--ag-selected-row-background-color:#e9eff6;--ag-input-focus-border-color:#9baac0;--ag-wrapper-border-radius:12px}
+body.ifo-shell .ag-theme-quartz button:not(:where(.pfn-asset *)){padding:6px 10px!important;font-size:10px!important}
+body.ifo-shell .ag-theme-quartz .sc-acts:not(:where(.pfn-asset *)){gap:4px}
+/* 홈 화면과 동일한 로그인(글자만) · 빈 상태줄 숨김 */
+body.ifo-shell .ifo-topbar .ifo-login{border:0!important;background:transparent!important;color:#777!important;padding:0!important;font-size:11px!important;font-weight:400!important}
+body.ifo-shell .ifo-topbar .ifo-login:hover:not(:disabled){background:transparent!important;color:#526d91!important}
+body.ifo-shell .status:empty:not(:where(.pfn-asset *)),body.ifo-shell .toolbar:empty:not(:where(.pfn-asset *)){display:none!important}
+
+/* 금융상품 검색 이하 화면: 깜박임·미끄러지는 효과 제거(선택자 우선순위를 높여 라이브러리·화면별 효과보다 앞서게 한다) */
+body.ifo-noanim.ifo-noanim.ifo-noanim.ifo-noanim.ifo-noanim *,body.ifo-noanim.ifo-noanim.ifo-noanim.ifo-noanim.ifo-noanim *::before,body.ifo-noanim.ifo-noanim.ifo-noanim.ifo-noanim.ifo-noanim *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* 포트폴리오 리스트(로컬 새 화면): 포트폴리오 카드는 크게, 버튼은 작게. 자산 현황은 3열 */
+body.ifo-shell .pfg .ac-grid:has(.pf-big){grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+body.ifo-shell .pfg .ac-card.pf-big{padding:11px 13px;min-height:0;border-radius:10px}
+body.ifo-shell .pfg .ac-card.pf-big .ac-name{font-size:14px;font-weight:800;margin-bottom:2px}
+body.ifo-shell .pfg .ac-card.pf-big .ac-count{font-size:11px;margin-bottom:6px}
+body.ifo-shell .pfg .ac-card.pf-big .ac-btns button:not(.b-del){padding:2px 9px!important;font-size:10px!important;font-weight:600!important;border-radius:5px!important;background:transparent}
+body.ifo-shell .pfg .ac-card.pf-big .b-act.on{background:rgba(23,183,128,.15)}
+body.ifo-shell .pfg .ac-card.pf-big .b-edit{background:rgba(99,102,240,.12)}
+body.ifo-shell .pfg .sum-grid.sum3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1200px){body.ifo-shell .pfg .sum-grid.sum3{grid-template-columns:1fr}}
+
+/* 포트폴리오 카드: 템플릿 저장(초록)·템플릿 가져오기(주황) 한 줄, 활성·이름수정 줄과 같은 폭으로 줄 맞춤 */
+body.ifo-shell .pfg .ac-card.pf-big .ac-btns{display:flex;flex-wrap:nowrap;gap:4px;margin-top:7px}
+body.ifo-shell .pfg .ac-card.pf-big .ac-btns button:not(.b-del){flex:1 1 0;min-width:0;white-space:nowrap;text-align:center;padding:2px 4px!important}
+body.ifo-shell .pfg .b-imp{border:1px solid #e08a1e!important;background:rgba(224,138,30,.14)!important;color:#c26a00!important;padding:2px 9px!important;font-size:10px!important;font-weight:600!important;border-radius:5px!important}
+body.ifo-shell .pfg .ac-card.pf-big .b-open{border:1px solid #17b780!important;background:rgba(23,183,128,.12)!important;color:#0f8f63!important}
+
+/* 내 포트폴리오 제목 줄: 포트폴리오 추가 */
+body.ifo-shell .pfg .ph .pf-addrow{display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end;flex-wrap:wrap;margin:0 12px}
+body.ifo-shell .pfg .ph .pf-addrow input{width:190px;padding:5px 9px}
+body.ifo-shell .pfg .ph .pf-addrow button{padding:5px 14px!important}
+body.ifo-shell .pfg .ph .pf-addrow .err{font-size:11px}
+
+/* ── 포트폴리오 카드: 이름수정·삭제를 오른쪽 위에 나란히, 종류(간단/전문)·실제 배지 */
+body.ifo-shell .pfg .ac-card .pf-topbtns{position:absolute;top:7px;right:10px;display:flex;gap:10px;align-items:center}
+body.ifo-shell .pfg .ac-card .pf-topbtns button{position:static!important;border:0!important;background:none!important;padding:0!important;font-size:10px!important;font-weight:600!important;cursor:pointer;font-family:inherit;color:#ee4646}
+body.ifo-shell .pfg .ac-card .pf-topbtns button.b-edit{color:#5b6b86}
+.pfg .pf-kind{display:inline-block;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:8px;vertical-align:middle;margin-left:4px}
+.pfg .pf-kind.simple{background:#e6f0ff;color:#2f6fed}.pfg .pf-kind.pro{background:#efe7ff;color:#7b3fe4}.pfg .pf-kind.real{background:#ffe9d6;color:#d9680a}
+body.ifo-shell .pfg .ac-card.pf-big .ac-btns .b-real{color:#d9680a;border:1px solid #f0b27a}
+body.ifo-shell .pfg .ac-card.pf-big .ac-btns .b-real.on{background:#d9680a!important;color:#fff!important;border-color:#d9680a}
+body.ifo-shell .pfg .ac-card .ac-row .pf-amt{width:120px;padding:3px 6px!important;font-size:12px!important;text-align:right;border:1px solid #d6d4d2;border-radius:5px;background:#fff}
+body.ifo-shell .pfg .ac-card .ac-row:has(.pf-amt) span{white-space:nowrap}
+
+/* 모든 페이지에서 호버 시 위로 뜨거나 밀리는 이동 효과 제거 */
+body.ifo-noanim :where(button,a,label,[class*="card"],[class*="tile"],[class*="btn"],[class*="item"],[class*="row"]):hover{transform:none!important}
+/* 계좌 자산 현황 카드: 버튼 5개를 한 줄에 같은 크기로 작게 정렬 */
+body.ifo-shell .pfg #accCards .ac-btns{display:flex!important;flex-wrap:nowrap!important;gap:3px!important;margin-top:8px!important;align-items:stretch}
+body.ifo-shell .pfg #accCards .ac-btns button:not(.b-del),body.ifo-shell .pfg #accCards .ac-btns .b-badge{flex:1 1 0!important;min-width:0!important;height:20px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 2px!important;font-size:9.5px!important;font-weight:600!important;line-height:1;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:clip;border:1px solid #cfcac3!important;border-radius:4px!important;background:#f3f0ea;color:#6b665f}
+body.ifo-shell .pfg #accCards .ac-btns .b-act.on{border-color:#17b780!important;background:rgba(23,183,128,.14);color:#0f8f63}
+body.ifo-shell .pfg #accCards .ac-btns .b-edit{border-color:#a3a5ee!important;background:rgba(99,102,240,.10);color:#5457d6}
+body.ifo-shell .pfg #accCards .ac-btns .b-start{border-color:#f0b862!important;background:rgba(244,156,19,.12);color:#c97a06}
+body.ifo-shell .pfg #accCards .ac-btns .b-reset{border-color:#ee9a9a!important;background:rgba(238,70,70,.08);color:#d63a3a}
+body.ifo-shell .pfg #accCards .ac-btns .b-badge{border-color:#17b780!important;background:rgba(23,183,128,.10);color:#0f8f63;flex:1.3 1 0!important}
+body.ifo-shell .pfg #accCards .ac-btns .b-unlink{background:#f3f0ea;color:#6b665f}
+body.ifo-shell .pfg #accCards .b-del{padding:0!important;background:none!important;color:#e0504f!important;font-size:10px!important;border:0!important}
+body.ifo-shell .pfg .ph .ac-all{padding:2px 10px!important;font-size:10.5px!important;border-radius:5px!important;font-weight:600!important;height:22px;background:#eeeae2;color:#221f1d;border:1px solid #d8d3ca!important}
+body.ifo-shell .pfg .ph .ac-all.on{background:#d8dfee;color:#3d6fd1;border-color:#3d81f5!important}
+body.ifo-shell .pfg #accCards .ac-count select.ac-type{padding:1px 4px!important;font-size:10px!important;height:20px}
+
+/* 포트폴리오 종류 선택·변경 */
+body.ifo-shell .pfg .pf-kindbtn{cursor:pointer;border:0!important;padding:1px 7px!important;font-size:9.5px!important;border-radius:8px!important;height:auto}
+body.ifo-shell .pfg .pf-kindbtn.simple{background:#e6f0ff!important;color:#2f6fed!important}body.ifo-shell .pfg .pf-kindbtn.pro{background:#efe7ff!important;color:#7b3fe4!important}
+body.ifo-shell .pfg .pf-kindlbl{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#6b665f}
+body.ifo-shell .pfg .pf-kindlbl select{padding:4px 6px}
+body.ifo-shell .pfg .pf-addrow input{width:260px}
+
+/* wails3: 계좌·거래·배당·템플릿 목록 화면이 portfolio.css 를 불러오지 않아 표(AG Grid) 칸 높이가 0 이 되던 문제 → 같은 규칙을 공용 CSS 에 둔다 */
+.pfn-asset{min-width:0}
+.pfn-asset #universeView{display:flex;flex-direction:column;height:calc(100vh - 210px);min-height:520px}
+
+/* ===== 홈 화면과 같은 상단 메뉴(2026-11-21): 왼쪽 메뉴를 위쪽 한 줄로. 홈 규칙(home.css)과 같은 값 ===== */
+html body.ifo-shell .ifo-sidebar{position:sticky!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;inset:auto!important;width:auto!important;height:auto!important;display:flex!important;flex-direction:row!important;align-items:center;flex-wrap:nowrap;gap:6px 18px;padding:6px 40px!important;max-width:1600px!important;margin:0 auto!important;box-sizing:border-box!important;border-right:0!important;border-bottom:1px solid var(--shell-line)!important;overflow:visible!important;z-index:40}
+html.ifo-has-samplebar body.ifo-shell .ifo-sidebar{top:44px!important}
+html body.ifo-shell .ifo-brand{padding:0!important;flex:none}
+html body.ifo-shell .ifo-brand small{white-space:nowrap}
+html body.ifo-shell .ifo-nav{display:flex!important;flex-direction:row!important;gap:4px;margin:0 auto!important;flex:0 1 auto;min-width:0}
+html body.ifo-shell .ifo-nav a{white-space:nowrap;padding:8px 10px;font-size:13px}
+html body.ifo-shell .ifo-nav .ico{display:none!important}
+html body.ifo-shell .ifo-sidebar>.ifo-topright{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
+html body.ifo-shell .ifo-main{margin:0!important;max-width:none!important;width:100%!important;padding:0 40px 50px!important;box-sizing:border-box}
+.ifo-subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.ifo-subtabs a{padding:6px 12px;border-radius:9px;border:1px solid var(--shell-line);background:var(--shell-paper);color:#646872;text-decoration:none;font-size:12px;font-weight:650}
+.ifo-subtabs a.on{background:#e9eef5;color:#292d35;border-color:#c9d5e4}
+@media(max-width:1400px){html body.ifo-shell .ifo-sidebar{gap:4px 12px;padding-left:14px!important;padding-right:14px!important}html body.ifo-shell .ifo-nav a{padding:6px 8px;font-size:12px}html body.ifo-shell .ifo-brand small{display:none}}
+@media(max-width:760px){html body.ifo-shell .ifo-sidebar{flex-wrap:wrap;padding:8px 12px!important}html body.ifo-shell .ifo-nav{width:100%;overflow-x:auto;margin:0!important;order:3}html body.ifo-shell .ifo-main{padding:0 12px 30px!important}}
+
+
+html body.ifo-shell .ifo-main { width:100%!important; max-width:1600px!important; margin-left:auto!important; margin-right:auto!important; padding:0!important; box-sizing:border-box!important; min-width:0!important; }
+html body.ifo-shell .ifo-topbar, html body.ifo-shell .ifo-page-intro { padding-left:32px!important; padding-right:32px!important; box-sizing:border-box!important; }
+html body.ifo-shell main, html body.ifo-shell .ifo-content { width:100%!important; max-width:1600px!important; margin-left:auto!important; margin-right:auto!important; padding:22px 32px!important; box-sizing:border-box!important; min-width:0!important; }
+@media(max-width:1100px){html body.ifo-shell .ifo-topbar,html body.ifo-shell .ifo-page-intro{padding-left:24px!important;padding-right:24px!important;} html body.ifo-shell main,html body.ifo-shell .ifo-content{padding:22px 24px!important;}}
+@media(max-width:760px){html body.ifo-shell .ifo-topbar,html body.ifo-shell .ifo-page-intro{padding-left:16px!important;padding-right:16px!important;} html body.ifo-shell .ifo-main{padding:0!important;} html body.ifo-shell main,html body.ifo-shell .ifo-content{padding:20px 16px 30px!important;}}
+
+/* Single page width rule: 1600px maximum */
+html body.ifo-shell .ifo-main{width:100%!important;max-width:1600px!important;margin:0 auto!important;padding:0!important;box-sizing:border-box!important;min-width:0!important}
+html body.ifo-shell .ifo-topbar,html body.ifo-shell .ifo-page-intro{padding-left:32px!important;padding-right:32px!important;box-sizing:border-box!important}
+html body.ifo-shell main{width:100%!important;max-width:1600px!important;margin:22px auto!important;padding:22px 32px!important;box-sizing:border-box!important;min-width:0!important}
+@media(max-width:1100px){html body.ifo-shell .ifo-topbar,html body.ifo-shell .ifo-page-intro{padding-left:24px!important;padding-right:24px!important}html body.ifo-shell main{padding:22px 24px!important}}
+@media(max-width:760px){html body.ifo-shell .ifo-topbar,html body.ifo-shell .ifo-page-intro{padding-left:16px!important;padding-right:16px!important}html body.ifo-shell main{padding:20px 16px 30px!important}}
+
+/* 2026-11-22 상단 메뉴 바 좌우 여백을 본문 카드 여백과 맞춤(32/24/16px), 폭은 본문과 같은 1600px */
+html body.ifo-shell .ifo-sidebar{width:calc(100% - 64px)!important;max-width:1536px!important;margin:0 auto!important;box-sizing:border-box!important;padding-left:0!important;padding-right:0!important}
+

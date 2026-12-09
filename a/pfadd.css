@@ -1,0 +1,53 @@
+/* 포트폴리오 화면(.h4) 안의 계좌 보유종목 목록·종목 추가 입력. 색·글자 크기는 화면(h4.css) 토큰과 같은 값을 쓴다. */
+.pfc{--c-line:var(--line,#e4dac6);--c-forest:var(--forest,#1f4d3a);--c-sage:var(--sage-soft,#e2ebe2);--c-s2:var(--surface-2,#f7f1e4);--c-surface:var(--surface,#fffcf5);--c-ink:var(--ink,#1c2b23);--c-quiet:var(--quiet,#686d61);--c-bad:var(--bad,#b4553b);--c-good:var(--good,#356a50);--c-clay:var(--clay-soft,#f3dfd6);
+  margin:8px 0 0;color:var(--c-ink);font-size:11px;line-height:1.5}
+.pfc *{box-sizing:border-box}
+/* 보유종목 목록 */
+.pfc-hl{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.pfc-hl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--c-line);border-radius:10px;background:color-mix(in srgb,var(--c-s2) 25%,transparent)}
+.pfc-hl li.edit{display:block}
+.pfc-hl .n b{display:block;font-size:11px;font-weight:500;color:var(--c-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfc-hl .n small{color:var(--c-quiet);font-size:9px}
+.pfc-hl .v{text-align:right;font-variant-numeric:tabular-nums}.pfc-hl .v span{display:block;font-size:11.5px;font-weight:600}
+.pfc-hl .v small{font-size:9.5px;color:var(--c-quiet)}.pfc-hl .v small.up{color:var(--c-good)}.pfc-hl .v small.dn{color:var(--c-bad)}
+.pfc-hl .a{display:flex;gap:2px}
+/* 카드의 "이름 수정 / 삭제"와 같은 작은 글자 버튼 */
+.pfc-mini{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:0;border-radius:6px;background:transparent;color:var(--c-quiet);font:inherit;font-size:9px;cursor:pointer}
+.pfc-mini:hover{background:var(--c-s2)}.pfc-mini.del:hover{background:var(--c-clay);color:var(--c-bad)}
+.pfc-mini svg{width:10px;height:10px;flex:none}
+/* 종목 정보 입력 */
+.pfc-form{display:grid;gap:10px;margin:8px 0 0;padding:12px;border:1px solid var(--c-line);border-radius:12px;background:color-mix(in srgb,var(--c-s2) 25%,transparent)}
+.pfc-form h3{margin:0;display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:12px;font-weight:600}
+.pfc-form h3 small{color:var(--c-quiet);font-size:9px;font-weight:400}
+.pfc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pfc-f{display:grid;gap:4px;color:var(--c-quiet);font-size:9.5px;font-weight:500;position:relative}
+.pfc-f input{width:100%;height:34px;padding:0 10px;border:1px solid var(--c-line);border-radius:9px;background:var(--c-surface);color:var(--c-ink);font:inherit;font-size:12px}
+.pfc-f input[readonly]{background:var(--c-sage)}
+.pfc-f input:focus{outline:0;border-color:var(--c-forest);box-shadow:0 0 0 2px var(--c-sage)}
+.pfc-btn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;border:1px solid var(--c-line);border-radius:9px;background:var(--c-surface);color:var(--c-ink);font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.pfc-btn:hover{background:var(--c-s2)}
+.pfc-btn.primary{width:100%;height:38px;border-color:var(--c-forest);background:var(--c-forest);color:var(--paper-2,#fffaf0);font-size:12px}.pfc-btn.primary:hover{filter:brightness(1.08)}.pfc-btn:disabled{opacity:.55;cursor:not-allowed}
+.pfc-ha{display:flex;gap:6px;margin-top:8px}
+.pfc-sug{position:absolute;left:0;right:0;top:100%;z-index:30;margin:3px 0 0;padding:3px;list-style:none;max-height:220px;overflow:auto;border:1px solid var(--c-line);border-radius:10px;background:var(--c-surface);box-shadow:0 10px 24px -12px rgba(0,0,0,.3)}
+.pfc-sug li{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:7px;cursor:pointer;font-size:11.5px;color:var(--c-ink)}.pfc-sug li:hover{background:var(--c-sage)}
+.pfc-sug small{color:var(--c-quiet);font-size:9px}
+.pfc-st{min-height:14px;font-size:10px;color:var(--c-quiet)}.pfc-st.err{color:var(--c-bad)}.pfc-st.ok{color:var(--c-good)}
+.pfc-note{margin:0;color:var(--c-quiet);font-size:9px;line-height:1.55}
+@media(max-width:480px){.pfc-hl li{grid-template-columns:minmax(0,1fr) auto}.pfc-hl .a{grid-column:1/-1;justify-content:flex-end}}
+/* 계좌 행은 종목(작은 글자)보다 한 단계 크게 — 균형 */
+#portfolio-manager .pf-acc p.truncate{font-size:13.5px!important;font-weight:600!important}
+#portfolio-manager .pf-acc p.mt-0\.5{font-size:10.5px!important}
+#portfolio-manager .pf-acc p.num{font-size:14.5px!important}
+#portfolio-manager .pf-acc span.inline-flex{font-size:11px!important}
+#portfolio-manager .pf-acc button.border{font-size:11.5px!important;padding:7px 13px!important}
+#portfolio-manager .pf-acc button[aria-label]{padding:7px!important}
+#portfolio-manager .pf-acc button[aria-label] svg{width:14px;height:14px}
+#portfolio-manager .pf-acc{padding-top:16px!important;padding-bottom:16px!important}
+#portfolio-manager .pf-acc p.truncate{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* 보유종목 접기/펼치기 */
+.pfc-fold{display:inline-flex;align-items:center;gap:4px;margin:0 0 6px;padding:3px 6px 3px 2px;border:0;background:transparent;color:var(--c-quiet);font:inherit;font-size:10px;font-weight:500;cursor:pointer}
+.pfc-fold:hover{color:var(--c-ink)}
+.pfc-fold svg{width:12px;height:12px;flex:none;transition:transform .15s}
+.pfc-fold[aria-expanded="true"] svg{transform:rotate(180deg)}
+.pfc-fold:only-child{margin-bottom:0}
+@media(prefers-reduced-motion:reduce){.pfc-fold svg{transition:none}}

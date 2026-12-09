@@ -1,0 +1,19 @@
+{
+ "k001": "You are logged in. Your data is saved to your account.",
+ "k002": "If you log in, data is saved on the server so you can continue on other devices. We do not connect financial-institution accounts and never ask for their passwords.",
+ "k003": "Logged in · saved on server",
+ "k004": "You can use the service without logging in. If you log in, data is saved on the server so you can continue on other devices. We do not connect financial-institution accounts.",
+ "k005": "Portfolios are kept in your account's server storage; profile and fee settings are kept in this device's browser.",
+ "k006": "Portfolios, profile and fee assumptions are kept in this device's browser storage. You can keep browsing the sample screens without logging in.",
+ "k007": "Server storage available",
+ "k008": "Available in the browser",
+ "k009": "My portfolios & calculations",
+ "k010": "Sample calculations & portfolios",
+ "k011": "Connected",
+ "k012": "Login available",
+ "k013": "Using the currently logged-in account",
+ "k014": "Start from the Log in button at the top",
+ "k015": "Do not enter passwords or financial-institution login details",
+ "k016": "This service does not link financial-institution accounts. Whether or not you log in, never enter financial-institution login details anywhere. If you switch devices, values saved only in the browser do not follow you.",
+ "k017": "Server DB (my account)"
+}

@@ -1,0 +1,111 @@
+.easy-wrap{width:100%;max-width:1600px;margin:0 auto;box-sizing:border-box}.easy-top,.easy-card{background:#fffdf8;border:1px solid #e9e1d5;border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 8px 24px rgba(64,52,35,.04)}.easy-top{display:flex;justify-content:space-between;align-items:center}.easy-top small{display:block;color:#85827b;font-size:12px;margin-top:4px}.easy-top label,.easy-fields label,.easy-accounts label{font-size:12px;font-weight:700;color:#555b65}.easy-top input,.easy-fields input:not([type=range]):not([type=checkbox]),.easy-fields select,.easy-accounts input{display:block;width:100%;margin-top:7px;padding:10px;border:1px solid #e4ddd2;border-radius:9px;background:#fffefa;min-width:0}.easy-card h2{font-size:17px;margin:0 0 16px}.easy-card h2 small{font-size:11px;color:#888;font-weight:400;margin-left:8px}.easy-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.range-line{display:flex;gap:12px;align-items:center;margin-top:10px}.range-line input{flex:1;min-width:0}.range-line output{min-width:75px;text-align:right;color:#526d91;font-weight:800}.easy-accounts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.easy-total{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:15px;background:#edf1f6;border-radius:11px;color:#4c5f78;font-size:13px}.easy-total strong{font-size:22px}.checkline{display:flex;align-items:center;gap:8px}.easy-note{font-size:11px;color:#777b82;line-height:1.6;margin:12px 0 0}.easy-result-head{display:flex;justify-content:space-between;align-items:center}.easy-result-head h2{margin:0}.easy-result-head p{font-size:11px;color:#888;margin:5px 0 0}.scenario-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.scenario-cards article{padding:17px;border:1px solid #e8e1d6;border-radius:12px;background:#fffefa}.scenario-cards article b,.scenario-cards article small{display:block;color:#777;font-size:11px}.scenario-cards article strong{display:block;font-size:25px;color:#526d91;margin:5px 0}.scenario-cards article small{line-height:1.6}.table-scroll{overflow:auto;margin-top:20px}.table-scroll h3{margin:0 0 8px}.easy-table{width:100%;border-collapse:collapse;min-width:750px;font-size:11px}.easy-table th,.easy-table td{padding:11px 9px;border-bottom:1px solid #eee8df;text-align:right;white-space:nowrap}.easy-table th:first-child,.easy-table td:first-child{text-align:left}.easy-table th{color:#85827b;background:#faf7f0}.easy-disclaimer{padding:15px;background:#f3eee5;border-radius:12px;color:#716d65;font-size:11px;line-height:1.7;margin-bottom:25px}.easy-error{padding:14px;border:1px solid #e7b7ad;background:#fff1ed;color:#9d4034;border-radius:10px;margin-bottom:20px;font-size:12px}.easy-error[hidden]{display:none}@media(max-width:850px){.easy-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.easy-accounts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.easy-top{align-items:flex-start;gap:12px;flex-direction:column}.easy-fields,.easy-accounts,.scenario-cards{grid-template-columns:1fr}.easy-total strong{font-size:18px}.easy-card{padding:15px}}
+/* 간단 세금계산기 입력/결과 화면 정렬 보정 */
+.section-help{font-size:12px;color:#85827b;margin:-8px 0 14px}
+.easy-accounts select,.easy-top select,.easy-fields select{display:block;width:100%;margin-top:7px;padding:10px 12px;border:1px solid #ded6c9;border-radius:9px;background:#fffefa;color:#343a43;min-width:0;font:inherit}
+.easy-accounts select{font-size:13px}
+.easy-card>summary,.year-detail>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font-size:17px;font-weight:800;color:#343a43}
+.easy-card>summary::-webkit-details-marker,.year-detail>summary::-webkit-details-marker{display:none}
+.easy-card>summary::before,.year-detail>summary::before{content:'＋';display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#edf1f6;color:#526d91;font-size:15px}
+.easy-card[open]>summary::before,.year-detail[open]>summary::before{content:'−'}
+.easy-card>summary small{font-size:11px;color:#8a887f;font-weight:500;margin-left:auto}
+.input-detail[open]>summary{margin-bottom:18px}
+#resultSection{border-color:#d9d1c3}
+.scenario-cards article:first-child{background:#f1eee8;border:2px solid #756b5d;box-shadow:0 5px 16px rgba(55,45,32,.08)}
+.scenario-cards article:first-child b,.scenario-cards article:first-child strong{color:#29251f;font-weight:900}
+.scenario-cards article:first-child strong{font-size:29px}
+.compare-table{table-layout:fixed;min-width:700px}
+.compare-table th:first-child,.compare-table td:first-child{width:25%;text-align:left}
+.compare-table th:not(:first-child),.compare-table td:not(:first-child){width:25%;text-align:center}
+.compare-table th.conservative-col,.compare-table td:nth-child(2){font-weight:900;color:#29251f;background:#f1eee8}
+.compare-table thead th{vertical-align:middle;white-space:normal;line-height:1.4}
+.compare-table tbody td{white-space:normal;line-height:1.45}
+.year-detail{margin-top:18px;padding:14px 16px;border:1px solid #e8e1d6;border-radius:12px;background:#fffefa}
+.year-detail>summary{font-size:14px}
+.year-table{min-width:1000px;table-layout:auto}
+.year-table th,.year-table td{text-align:right}
+.year-table th:first-child,.year-table td:first-child,.year-table th:nth-child(2),.year-table td:nth-child(2){text-align:center}
+.year-table tbody tr:nth-child(even){background:#faf8f3}
+@media(max-width:700px){.easy-card>summary{align-items:flex-start;font-size:15px}.easy-card>summary small{display:none}.easy-accounts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 시나리오 선택 및 핵심 지표 강조 */
+.scenario-cards article{cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;outline:none}
+.scenario-cards article:focus-visible{outline:3px solid #8aa0bd;outline-offset:2px}
+.scenario-cards article.active{border:2px solid #455b78;background:#e9eef5;box-shadow:0 7px 20px rgba(47,65,91,.16)}
+.scenario-cards article.active b{color:#1f3047;font-weight:900}
+.scenario-cards article b .rate-label{display:inline;font-size:11px;color:#85827b;font-weight:600}
+.scenario-metrics{display:grid;grid-template-columns:1fr;gap:3px;margin:12px 0}
+.metric-label{font-size:11px;color:#777; font-weight:700}
+.scenario-metrics .income-metric{font-size:27px;line-height:1.25;color:#263b56;font-weight:900;margin:0 0 8px}
+.scenario-metrics .depletion-metric{font-size:20px;line-height:1.3;color:#242a33;font-weight:900;margin:0}
+.scenario-cards article.active .income-metric,.scenario-cards article.active .depletion-metric{color:#182b44}
+.compare-table th.selected-col,.compare-table td.selected-col{font-weight:900;color:#182b44;background:#e9eef5;box-shadow:inset 1px 0 #9aaac0,inset -1px 0 #9aaac0}
+.field-hint{display:block;margin-top:6px;color:#a34b3e;font-size:11px;font-weight:500}
+#monthlyWageWrap[hidden]{display:none}
+/* 계좌 금액 슬라이더 */
+.easy-accounts .account-control{display:block;padding:13px 12px;border:1px solid #e7e0d5;border-radius:11px;background:#fffefa;min-width:0}
+.account-control>span{display:block;font-size:13px;font-weight:800;color:#39485c}
+.account-control .range-line{display:flex;align-items:center;gap:10px;margin-top:8px}
+.account-control input[type=range]{display:block;flex:1;min-width:0;width:100%;accent-color:#526d91;cursor:pointer}
+.account-control output{display:block;min-width:88px;text-align:right;font-size:12px;font-weight:900;color:#263c59;white-space:nowrap}
+.account-tax-help{margin-top:14px;padding:12px 14px;border:1px solid #e8e1d6;border-radius:10px;background:#faf8f3}
+.account-tax-help>summary{cursor:pointer;font-size:12px;font-weight:800;color:#526d91}
+.account-tax-help>div{padding-top:8px;font-size:11px;line-height:1.65;color:#62666d}
+.account-tax-help p{margin:6px 0}
+.account-tax-warning{padding:9px 10px;border-radius:8px;background:#fff0e8;color:#944b35;font-weight:700}
+
+.easy-accounts-four{grid-template-columns:repeat(4,minmax(0,1fr))}.easy-assumption{margin-top:16px;padding:15px 17px;border:1px solid #dce3eb;border-radius:11px;background:#f5f8fb;color:#3c4c60;font-size:12px}.easy-assumption>b{display:block;margin-bottom:10px;font-size:13px}.assumption-grid{display:grid;grid-template-columns:150px 1fr;gap:8px 14px}.assumption-grid span{color:#788391}.assumption-grid strong{font-weight:800}.easy-assumption small{display:block;margin-top:10px;color:#7d8792;line-height:1.5}.advanced-tax{margin-top:14px;padding:14px;border:1px solid #e8e1d6;border-radius:12px;background:#fffefa}.advanced-tax>summary{cursor:pointer;list-style:none;font-weight:800;color:#526d91}.advanced-tax>summary::-webkit-details-marker{display:none}.advanced-tax[open]>summary{margin-bottom:16px}.advanced-tax input,.advanced-tax select{display:block;width:100%;margin-top:7px;padding:10px;border:1px solid #ded6c9;border-radius:8px;background:white;color:#343a43;font:inherit}@media(max-width:850px){.easy-accounts-four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.easy-accounts-four{grid-template-columns:1fr}.assumption-grid{grid-template-columns:1fr;gap:3px}.assumption-grid strong{margin-bottom:8px}}
+/* 계좌 슬라이더: 금액은 위, 슬라이더는 카드 폭 전체 사용 */
+.easy-accounts-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.account-control .range-line{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:9px}
+.account-control output{order:0;min-width:0;text-align:left;font-size:15px;font-weight:900;color:#263c59}
+.account-control input[type=range]{order:1;width:100%;min-height:24px;margin:0;accent-color:#526d91}
+.easy-assumption{margin-top:0;margin-bottom:14px}
+.advanced-tax>.easy-assumption,.advanced-tax>.account-tax-help{margin-top:12px}
+@media(max-width:560px){.easy-accounts-four{grid-template-columns:1fr}}
+
+
+/* 한 화면 결과 표시를 위한 밀도 조정 */
+.easy-card{padding:14px;margin-bottom:10px}
+.easy-card h2{font-size:15px;margin-bottom:9px}
+.account-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.header-total{display:flex;align-items:baseline;gap:8px;margin-left:auto;color:#66758a;font-size:11px;font-weight:600;white-space:nowrap}
+.header-total strong{font-size:15px;color:#263c59;font-weight:900}
+.section-help{font-size:10px;margin:-3px 0 8px}
+.easy-accounts-four{gap:9px}
+.account-control{padding:9px 10px!important}
+.account-control>span{font-size:11px}
+.account-control output{font-size:13px}
+.account-control .range-line{gap:4px;margin-top:5px}
+.advanced-tax{margin-top:9px;padding:10px}
+.advanced-tax>summary{font-size:12px}
+.easy-result-head h2{font-size:15px}
+.easy-result-head p{font-size:10px;line-height:1.35}
+.scenario-cards{gap:8px;margin:10px 0}
+.scenario-cards article{padding:10px 11px}
+.scenario-cards article:first-child strong{font-size:20px}
+.scenario-cards article strong{font-size:19px;margin:3px 0}
+.scenario-cards article b,.scenario-cards article small{font-size:10px}
+.scenario-metrics{gap:2px;margin:7px 0}
+.metric-label{font-size:9px}
+.scenario-metrics .income-metric{font-size:19px;margin:0 0 4px}
+.scenario-metrics .depletion-metric{font-size:14px;line-height:1.2}
+.table-scroll{margin-top:10px}
+.easy-table{font-size:10px}
+.easy-table th,.easy-table td{padding:7px 6px}
+.year-detail{margin-top:10px;padding:9px 11px}
+.year-detail>summary{font-size:12px}
+.easy-card>summary{font-size:14px}
+.easy-card>summary::before{width:20px;height:20px;font-size:12px}
+.easy-disclaimer{padding:10px;font-size:10px;line-height:1.5}
+@media(max-width:700px){.account-title{align-items:flex-start}.header-total{font-size:10px}.header-total strong{font-size:13px}}
+@media(max-width:480px){.account-title{flex-wrap:wrap}.header-total{margin-left:0;width:100%;justify-content:flex-end}}
+/* 계좌 금액을 카드 제목 오른쪽에 배치하고 제목 손잡이로 순서 변경 */
+.account-control .account-head{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:grab;user-select:none}
+.account-control .account-head:active{cursor:grabbing}
+.account-control .account-head>span{font-size:12px;font-weight:800;color:#39485c}
+.account-control .account-head output{min-width:0;text-align:right;font-size:14px;font-weight:900;color:#263c59}
+.account-control .range-line{display:block;margin-top:8px}
+.account-control input[type=range]{width:100%}
+.compare-table tbody td:not(:first-child){cursor:pointer}
+.compare-table tbody tr:hover td:not(:first-child){filter:brightness(.97)}
+.compare-table tbody td.selected-col{background:#e9eef5}

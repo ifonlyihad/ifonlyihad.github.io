@@ -1,0 +1,74 @@
+/* 2026-11-22 상단 메뉴: 홈 화면 상단 메뉴를 기준으로 모든 화면 통일 (홈·셸 공통). 홈 측정값: 바 높이 64, 메뉴 13px/650, 로고 38px */
+html body .sidebar{background:#f8f4ec!important;gap:6px 18px!important;height:auto!important;min-height:64px;align-items:center!important;box-sizing:border-box!important}
+html body .sidebar .brand{display:flex!important;gap:10px!important;align-items:center!important;padding:0!important;margin:0!important;text-decoration:none!important;color:#292d35!important;flex:none!important}
+html body .sidebar .brand .mark,html body .sidebar .brand .ifo-mark{width:38px!important;height:38px!important;border-radius:13px!important;font-size:13px!important;font-weight:800!important;display:grid!important;place-items:center!important;color:#fff!important;background:linear-gradient(145deg,#647e9d,#8275a8)!important;padding:0!important;margin:0!important;flex:none}
+html body .sidebar .brand b{display:block!important;font-size:22px!important;font-weight:700!important;line-height:1.1!important;color:#292d35!important;white-space:nowrap}
+html body .sidebar .brand small{display:block!important;font-size:11px!important;font-weight:400!important;color:#888!important;white-space:nowrap;line-height:1.4!important}
+html body .sidebar .nav{display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;margin:0 auto!important;flex:0 1 auto!important;padding:0!important;overflow:visible!important;min-width:0}
+html body .sidebar .nav .navitem{position:relative;display:flex}
+html body .sidebar .nav>a,html body .sidebar .nav>button,html body .sidebar .nav .navitem>a,html body .sidebar .nav .navitem>button{display:flex!important;align-items:center!important;gap:0!important;padding:8px 10px!important;margin:0!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#646468!important;font-family:inherit!important;font-size:13px!important;font-weight:650!important;line-height:1.3!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer}
+html body .sidebar .nav .ico{display:none!important}
+html body .sidebar .nav>a:hover,html body .sidebar .nav>button:hover,html body .sidebar .nav .navitem:hover>a,html body .sidebar .nav .navitem:hover>button{background:#eee8dd!important;color:#292d35!important}
+html body .sidebar .nav .active,html body .sidebar .nav .navitem>.active{background:#e8edf3!important;color:#405c7f!important}
+/* 하위 메뉴: 상위 메뉴 아래로 드롭다운 (배경은 상단 바와 같은 색) */
+html body .sidebar .nav .dd{position:absolute;top:100%;left:0;display:none;flex-direction:column;gap:2px;min-width:170px;padding:6px;margin-top:0;background:#f8f4ec!important;border:1px solid #e9e1d5;border-radius:12px;box-shadow:0 10px 24px rgba(40,44,52,.12);z-index:60}
+html body .sidebar .nav .navitem::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;display:none}
+html body .sidebar .nav .navitem:hover .dd,html body .sidebar .nav .navitem:focus-within .dd{display:flex}
+html body .sidebar .nav .navitem:hover::after,html body .sidebar .nav .navitem:focus-within::after{display:block}
+html body .sidebar .nav .dd a{display:block!important;padding:8px 12px!important;border-radius:9px!important;font-size:13px!important;font-weight:650!important;color:#646468!important;text-decoration:none!important;white-space:nowrap!important;background:transparent!important}
+html body .sidebar .nav .dd a:hover{background:#eee8dd!important;color:#292d35!important}
+html body .sidebar .nav .dd a.active{background:#e8edf3!important;color:#405c7f!important}
+/* 오른쪽: 로그인 · 테마 · MY (홈과 같은 위치·모양) */
+html body .sidebar .topright{display:flex!important;align-items:center!important;gap:12px!important;margin-left:auto!important;flex:none!important;padding:0!important}
+html body .sidebar .ifo-login{background:transparent!important;border:0!important;box-shadow:none!important;color:#777!important;font-size:11px!important;font-weight:400!important;padding:1px 6px!important;cursor:pointer}
+html body .sidebar .ifo-login:hover{color:#526d91!important;background:transparent!important}
+html body .sidebar .ifo-theme-btn{background:transparent!important;border:0!important;box-shadow:none!important;color:#777!important;font-size:11px!important;font-weight:400!important;padding:1px 6px!important}
+html body .sidebar .avatar,html body .sidebar .ifo-avatar{width:32px!important;height:32px!important;border-radius:50%!important;background:#ded8eb!important;color:#665b86!important;font-size:11px!important;font-weight:800!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important;flex:none}
+/* 제목 글씨: 홈 화면과 같은 크기·굵기 (페이지 제목 22px/800, 섹션 제목 15px/700) */
+html body.ifo-shell .ifo-content h1,html body.ifo-shell .ifo-heading h1{font-size:22px!important;font-weight:800!important;line-height:1.3!important;color:#2d3440!important;letter-spacing:0!important}
+html body.ifo-shell .ifo-content h2{font-size:15px!important;font-weight:700!important;line-height:1.35!important;color:#34465a!important}
+/* 본문: 홈 화면과 같은 카드 모양(둥근 모서리 14px, 안쪽 여백 14px 16px)과 버튼 모양(둥근 모서리 14px, 11px 650) */
+html body.ifo-shell .ifo-content .panel,html body.ifo-shell .ifo-content .card{border-radius:14px!important;padding:14px 16px!important;box-shadow:0 5px 18px rgba(36,48,66,.035)}
+html body.ifo-shell .ifo-content button{border-radius:14px!important;font-size:11px!important;font-weight:650!important;line-height:1.3!important}
+html body.ifo-shell .ifo-content input,html body.ifo-shell .ifo-content select{border-radius:10px!important}
+/* 입력칸·선택칸: 홈과 같은 글씨 12px, 둥근 모서리 8px, 여백 6px 8px, 테두리 #d5e0eb, 흰 배경 */
+html body.ifo-shell .ifo-content input:not([type=checkbox]):not([type=radio]):not([type=range]),html body.ifo-shell .ifo-content select{font-size:12px!important;border-radius:8px!important;padding:6px 8px!important;border:1px solid #d5e0eb!important;background:#fff!important;color:#292d35!important}
+/* 표: 홈과 같은 글씨 12px, 제목 줄 700·진한 글씨, 셀 글씨 진한 색 */
+html body.ifo-shell .ifo-content th{font-size:12px!important;font-weight:700!important;color:#292d35!important;padding:10px 8px!important}
+html body.ifo-shell .ifo-content td{font-size:12px!important;color:#292d35!important}
+/* 격자 표(ag-grid, 템플릿 화면): 홈 표와 같은 글씨 12px·진한 색·제목 700 */
+html body.ifo-shell .ag-root-wrapper,html body.ifo-shell .ag-styled-root{--ag-font-size:12px!important;--ag-foreground-color:#292d35!important}
+html body.ifo-shell .ag-cell{font-size:12px!important;color:#292d35!important}
+html body.ifo-shell .ag-header-cell-text{font-weight:700!important}
+/* 27년 절세: 작은 설명 글씨 13px → 홈과 같은 12px (큰 숫자 강조는 유지) */
+html body.ifo-shell .ifo-content .p27-flat,html body.ifo-shell .ifo-content .p27-none,html body.ifo-shell .ifo-content .p27-chg-t{font-size:12px!important}
+/* 업데이트 화면 버튼: 홈 버튼 색 (베이지 배경, 진한 파랑 글씨) */
+html body.ifo-shell .ifo-content #save,html body.ifo-shell .ifo-content #run{background:#faf6ee!important;color:#52657b!important;border:1px solid #e6dac4!important;font-size:11px!important;font-weight:650!important}
+/* 화면 로딩 깜빡임 제거: 모든 애니메이션·전환 효과 끄기 */
+html body *,html body *::before,html body *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* 페이지 제목: 이전보다 30% 작게 (22px → 15.4px) */
+html body.ifo-shell .ifo-content h1,html body.ifo-shell .ifo-heading h1{font-size:15.4px!important}
+/* 챕터 번호: 섹션 제목 앞 번호는 topbar.js가 붙인다 */
+html body.ifo-shell .ifo-content h2.ifo-chap::before{content:none}
+html body.ifo-shell h1{font-size:15.4px!important}
+/* 제목 크기 최종(30% 축소, 15.4px): 셸 제목 영역 전부, 홈 구조 화면(홈·수수료) 제목 */
+html body.ifo-shell .ifo-main h1,html body.ifo-shell .ifo-page-intro h1,html body.ifo-shell .ifo-heading h1,html body.ifo-shell .ifo-content h1{font-size:15.4px!important}
+html body.v2-home h1{font-size:15.4px!important}
+/* 간단 세금계산기: 카드 배경·테두리를 홈 카드와 같게 (페이지 배경은 이미 홈과 같음) */
+html body .easy-card,html body .easy-top{background:#f6efe3!important;border-color:#e6dac4!important}
+/* 간단 세금계산기: 파란색 배경·테두리·글씨와 흰 입력칸을 베이지로 (홈 버튼·카드 색) */
+html body[data-page="easy_tax"] input:not([type=range]),html body[data-page="easy_tax"] select,html body[data-page="easy_tax"] .account-control,html body[data-page="easy_tax"] article,html body[data-page="easy_tax"] details{background:#faf6ee!important;border-color:#e6dac4!important}
+html body[data-page="easy_tax"] .easy-assumption{background:#f6efe3!important;border-color:#e6dac4!important}
+html body[data-page="easy_tax"] .easy-assumption *,html body[data-page="easy_tax"] summary,html body[data-page="easy_tax"] h2,html body[data-page="easy_tax"] strong,html body[data-page="easy_tax"] b,html body[data-page="easy_tax"] output,html body[data-page="easy_tax"] .header-total,html body[data-page="easy_tax"] .acct-value,html body[data-page="easy_tax"] .income-metric,html body[data-page="easy_tax"] .depletion-metric,html body[data-page="easy_tax"] .account-title{color:#292d35!important}
+html body[data-page="easy_tax"] article.active,html body[data-page="easy_tax"] .active{border-color:#b58b53!important}
+html body[data-page="easy_tax"] input[type=range]{background-color:#faf6ee!important}
+html body[data-page="easy_tax"] input[type=range]{accent-color:#b58b53!important}
+html body[data-page="easy_tax"] td.selected-col,html body[data-page="easy_tax"] .selected-col{background:#f6efe3!important}
+/* 샘플 단계 선택(L1~L5) 칩: 파란 배경 → 베이지 (선택 표시는 진한 베이지 + 갈색 테두리) */
+html body #ifoSampleBar .ifo-smp-chip.on,html body #ifoLvLine .ifo-smp-chip.on{background:#e6dac4!important;border-color:#b58b53!important;color:#292d35!important}
+/* 선택(활성) 배경 파랑 → 베이지: 상단 메뉴 활성, 27년 절세 선택 버튼·막대, 포트폴리오 선택 탭·전체 버튼 */
+html body .sidebar .nav .active,html body .sidebar .nav .navitem>.active,html body .sidebar .nav .dd a.active{background:#e6dac4!important;color:#292d35!important}
+html body .p27-on,html body .p27-tb{background:#e6dac4!important;color:#292d35!important}
+html body .ac-all.on,html body .tab.on{background:#e6dac4!important;color:#292d35!important}
+/* 홈: 선택된 범례 항목·선택된 기간 버튼 파랑 → 베이지 */
+html body.v2-home .legend-item.active,html body.v2-home button.on{background:#e6dac4!important;color:#292d35!important}

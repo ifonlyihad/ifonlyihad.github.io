@@ -1,0 +1,147 @@
+/* PROJECT-V29-V3-STATIC-REORG-20260723 */
+/* ──────────────────────────────────────────────
+   dash.css — 대시보드 전용 스타일
+   shared.css 이후 로드. 테마 변수는 shared.css에 있음.
+   ────────────────────────────────────────────── */
+
+/* body 최소 폭 (대시보드만) */
+body { min-width: 360px; }
+
+/* ── 상태 바 ── */
+.status-bar { margin-left:auto; font-size:11px; color:var(--text-secondary); display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.s-ok  { color:#10b981; font-weight:600; }
+.s-warn{ color:#f59e0b; font-weight:600; }
+.s-err { color:#ef4444; font-weight:600; }
+
+/* ── 시장지수 뱃지 ── */
+/* [원본] .market-idx { ... font-size:11px; ... } */
+/* [수정(UI) 2026-07-02] 폰트 11px→13px (+2pt), 값(가격+등락률)은 dash.js에서 <b>로 감싸 볼드 */
+.market-idx { color:var(--text-primary); padding:4px 10px; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:6px; font-size:13px; font-family:monospace; }
+.market-idx b { font-weight:700; }
+
+/* ── 카드뷰 4컬럼 그리드 ── */
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+@media(max-width:1400px) { .grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:768px)  { .grid { grid-template-columns:1fr; } }
+
+/* ── 그룹 박스 ── */
+.box { border:1px solid var(--border-color); background:var(--bg-secondary); padding:16px; border-radius:12px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.05); }
+.box-title { font-size:13px; font-weight:600; border-bottom:1px solid var(--border-color); padding-bottom:10px; margin-bottom:12px; color:var(--text-primary); cursor:pointer; display:flex; justify-content:space-between; align-items:center; user-select:none; }
+.box-title .tog { color:var(--text-muted); font-size:11px; }
+
+/* ── 종목 테이블 (카드뷰) ── */
+.ticker-list { overflow-x:auto; }
+.tk-table { width:100%; min-width:340px; border-collapse:collapse; }
+.tk-table tr:nth-child(odd)  td { background:var(--bg-tertiary); }
+.tk-table tr:nth-child(even) td { background:var(--table-alt); }
+.tk-table tr:hover td { background:var(--border-color)!important; }
+.tk-table td { padding:6px 8px; font-size:12px; white-space:nowrap; border-bottom:1px solid var(--border-color); vertical-align:middle; }
+
+.td-nm { min-width:110px; max-width:180px; overflow:hidden; text-overflow:ellipsis; cursor:pointer; font-weight:500; }
+.td-nm:hover { text-decoration:underline; color:var(--accent); }
+.td-cd { color:var(--text-muted); font-family:monospace; font-size:10px; text-align:right; padding-right:6px; }
+.td-val { text-align:right; white-space:nowrap; font-family:monospace; }
+
+/* pnl: 매입가 대비 수익률 (카드뷰 소자) */
+.pnl-p { color:#f87171; font-size:11px; margin-left:4px; }
+.pnl-n { color:#60a5fa; font-size:11px; margin-left:4px; }
+
+/* ── 등락률 강조 행 ── */
+.rate-3  td { border-left:3px solid rgba(139,92,246,0.9) !important; background-color:rgba(139,92,246,0.15) !important; }
+.rate-5  td { border-left:3px solid rgba(59,130,246,0.9) !important; background-color:rgba(59,130,246,0.15) !important; }
+.rate-10 td { border-left:3px solid rgba(234,179,8,0.9)  !important; background-color:rgba(234,179,8,0.18)  !important; }
+
+/* ── AG Grid 행 flash ── */
+@keyframes grid-flash-up { 0%{background-color:rgba(239,68,68,0.35)!important;}  100%{background-color:transparent;} }
+@keyframes grid-flash-dn { 0%{background-color:rgba(59,130,246,0.35)!important;} 100%{background-color:transparent;} }
+.grid-flash-up { animation:grid-flash-up 1s ease-out!important; }
+.grid-flash-dn { animation:grid-flash-dn 1s ease-out!important; }
+
+/* ── 툴팁 (마우스 호버 이력) ── */
+.tooltip { position:fixed; background:var(--tooltip-bg); border:1px solid var(--border-color); border-radius:8px; padding:12px; font-size:11px; font-family:monospace; z-index:9999; white-space:pre-wrap; max-width:380px; color:var(--text-primary); box-shadow:0 10px 15px -3px rgba(0,0,0,0.3); line-height:1.4; }
+.tooltip.hidden { display:none; }
+
+/* ── 종목 히스토리 모달 (shared.css .modal-overlay 오버라이드) ──
+   대시보드 모달은 클릭 위치 근처에 위치 (portfolio와 다른 방식) */
+.modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; z-index:10000; background:transparent; }
+.modal-overlay.show { display:block; }
+.modal-box { position:fixed; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px; width:320px; max-width:90vw; max-height:60vh; overflow-y:auto; padding:16px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.4); border-top:4px solid var(--accent); }
+.modal-box h3 { font-size:14px; margin-bottom:4px; color:var(--text-primary); font-weight:600; }
+.modal-sub { font-size:11px; color:var(--text-muted); margin-bottom:12px; }
+.modal-close { position:absolute; top:12px; right:12px; cursor:pointer; color:var(--text-muted); font-size:16px; background:none; border:none; line-height:1; }
+.modal-close:hover { color:var(--text-primary); }
+.modal-table { width:100%; border-collapse:collapse; font-size:12px; }
+.modal-table th { text-align:right; color:var(--text-secondary); font-weight:600; padding:6px 4px; border-bottom:1px solid var(--border-color); font-size:11px; background:var(--bg-tertiary); }
+.modal-table th:first-child, .modal-table td:first-child { text-align:left; }
+/* [원본] .modal-table td { text-align:right; padding:6px 4px; border-bottom:1px solid var(--border-color); font-family:monospace; background:none; } */
+/* [수정(UI) 2026-07-02] white-space:nowrap 추가 — 날짜 등 필드가 좁을 때 두 줄로 꺾이는 문제 해결 */
+.modal-table th, .modal-table td { white-space:nowrap; }
+.modal-table td { text-align:right; padding:6px 4px; border-bottom:1px solid var(--border-color); font-family:monospace; background:none; }
+.modal-empty { text-align:center; color:var(--text-muted); padding:24px 0; font-size:12px; }
+
+/* ── 그리드 뷰 ── */
+#cardView {}
+#gridView { display:none; height:calc(100vh - 90px); min-height:400px; flex-direction:column; }
+#gridView.show { display:flex; }
+#myGrid { flex:1; min-height:0; width:100%; }
+body.grid-view-active { padding-left:0; padding-right:0; padding-bottom:0; }
+body.grid-view-active nav { padding-left:16px; padding-right:16px; }
+
+/* ── 검색/필터 바 (그리드 뷰) ── */
+.grid-search-bar { flex-shrink:0; padding:6px 12px 8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.grid-market-select { padding:6px 10px; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:8px; color:var(--text-primary); font-size:12px; cursor:pointer; outline:none; flex-shrink:0; font-family:inherit; }
+.grid-market-select:focus { border-color:var(--accent); }
+.grid-search-input { width:240px; padding:6px 12px 6px 32px; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:8px; color:var(--text-primary); font-size:13px; outline:none; transition:border-color 0.15s; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:10px center; }
+.grid-search-input:focus { border-color:var(--accent); }
+.grid-search-input::placeholder { color:var(--text-muted); }
+.grid-search-count { font-size:11px; color:var(--text-muted); }
+#grid-market { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+
+/* ── 그리드 셀 렌더러 ── */
+.cell-ticker { display:flex; flex-direction:column; gap:1px; line-height:1.3; }
+.cell-code   { font-family:monospace; font-size:11px; font-weight:700; color:var(--text-primary); }
+.cell-name   { font-size:12px; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cell-sub    { font-size:10px; color:var(--text-muted); margin-left:3px; }
+.arr-up      { color:#ef4444; font-size:11px; margin-right:2px; }
+.arr-dn      { color:#3b82f6; font-size:11px; margin-right:2px; }
+.cell-mono   { font-family:monospace; font-size:11px; }
+.cell-right  { text-align:right; width:100%; }
+
+/* ── 정렬 패널 ── */
+.grid-sort-wrap { position:relative; flex-shrink:0; }
+.grid-sort-btn { padding:6px 10px; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:8px; color:var(--text-primary); font-size:12px; cursor:pointer; outline:none; font-family:inherit; transition:all 0.15s; }
+.grid-sort-btn:hover, .grid-sort-btn.open { border-color:var(--accent); color:var(--accent); }
+#sortPanel { display:none; position:absolute; top:calc(100% + 6px); left:0; z-index:300; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:10px; padding:14px; min-width:290px; box-shadow:0 8px 24px rgba(0,0,0,0.4); }
+#sortPanel.show { display:block; }
+.sort-panel-title { font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; }
+.sort-row { display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+.sort-rank { font-size:11px; font-weight:700; color:var(--text-muted); width:22px; flex-shrink:0; }
+.sort-col-sel { flex:1; padding:5px 8px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:6px; color:var(--text-primary); font-size:12px; outline:none; cursor:pointer; font-family:inherit; }
+.sort-dir-sel { width:76px; padding:5px 6px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:6px; color:var(--text-primary); font-size:12px; outline:none; cursor:pointer; font-family:inherit; }
+.sort-col-sel:focus, .sort-dir-sel:focus { border-color:var(--accent); }
+.sort-panel-btns { display:flex; gap:6px; margin-top:12px; }
+.sort-apply-btn { flex:1; padding:6px 0; background:var(--accent); border:none; border-radius:6px; color:#fff; font-size:12px; cursor:pointer; font-family:inherit; font-weight:600; }
+.sort-reset-btn { flex:1; padding:6px 0; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:6px; color:var(--text-secondary); font-size:12px; cursor:pointer; font-family:inherit; }
+.sort-apply-btn:hover { opacity:0.85; }
+.sort-reset-btn:hover { border-color:var(--text-muted); }
+
+/* ── 알림 팝업 ── */
+#alertPopup { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:300px; background:var(--bg-secondary); border:1px solid var(--border-color); border-top:3px solid var(--accent); border-radius:12px; z-index:20000; box-shadow:0 20px 50px rgba(0,0,0,0.6); flex-direction:column; display:none; }
+#alertPopup.show { display:flex; }
+.alert-header { padding:10px 14px; border-bottom:1px solid var(--border-color); display:flex; align-items:center; gap:8px; background:var(--bg-tertiary); flex-shrink:0; }
+.alert-title   { font-weight:700; font-size:14px; flex:1; }
+.alert-countdown { font-size:11px; color:var(--text-muted); font-family:monospace; }
+.alert-close-btn { background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:20px; line-height:1; padding:0 2px; }
+.alert-close-btn:hover { color:var(--text-primary); }
+.alert-section-new  { overflow-x:hidden; padding:8px 12px; border-bottom:1px solid var(--border-color); }
+.alert-section-cont { overflow-x:hidden; padding:8px 12px; background:var(--bg-primary); }
+.alert-sect-label { font-size:10px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; }
+.alert-item-new { padding:5px 0; border-bottom:1px solid var(--border-color); overflow:hidden; }
+.alert-item-new:last-child { border-bottom:none; }
+.alert-rate-big  { font-size:20px; font-weight:800; }
+.alert-name-big  { font-size:13px; font-weight:700; margin-top:1px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.alert-code-small{ font-size:10px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.alert-item-cont { padding:4px 0; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); gap:8px; }
+.alert-item-cont:last-child { border-bottom:none; }
+.alert-cont-name { font-size:12px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:1; }
+.alert-cont-rate { font-size:14px; font-weight:700; flex-shrink:0; }

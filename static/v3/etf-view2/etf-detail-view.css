@@ -1,0 +1,75 @@
+/* ETF 상세 보기(공통): 기존 앱 테마 색·카드. 화면·팝업 어디에 붙여도 .edv 안에서만 적용된다. */
+.edv{--p:#fffdf8;--p2:#faf6ee;--ink:#292d35;--mut:#777b82;--line:#e9e1d5;--blue:#526d91;--blue2:#e9eff6;--gold:#b58b53;--green:#668778;--up:#c5584f;--down:#526d91;color:var(--ink);font-size:13px}
+.edv *{box-sizing:border-box}
+.edv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;background:var(--p);border:1px solid var(--line);border-radius:19px;padding:16px 20px;margin-bottom:12px}
+.edv-head h2{display:inline;margin:0 8px 0 0;font-size:20px;letter-spacing:-.4px}
+.edv-code{color:var(--mut);font-size:12px;margin-right:6px}
+.edv-badge{display:inline-block;border:1px solid var(--line);background:var(--blue2);color:var(--blue);border-radius:10px;padding:1px 8px;font-size:10px;margin-right:4px}
+.edv-warn{color:#b04a4a;background:#fbeeee;border-color:#efd2d2}
+.edv-price strong{font-size:24px;letter-spacing:-.5px;margin-right:8px}
+.edv-price span{font-size:14px;font-weight:700;margin-right:8px}
+.edv-price small{color:var(--mut)}
+.edv-up{color:var(--up)}.edv-down{color:var(--down)}
+.edv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}
+.edv-kpi{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.edv-kpi small{display:block;color:var(--mut);font-size:10px;margin-bottom:4px}
+.edv-kpi strong{font-size:15px}
+.edv-nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;background:var(--p2);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:12px}
+.edv-nav button{border:0;background:transparent;color:var(--mut);border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.edv-nav button:hover{background:var(--blue2);color:var(--blue)}
+.edv-sec{background:var(--p);border:1px solid var(--line);border-radius:19px;padding:16px 20px;margin-bottom:12px;box-shadow:0 12px 34px rgba(64,52,35,.05)}
+.edv-sec h3{margin:0 0 12px;font-size:15px}
+.edv-sec h4{margin:14px 0 8px;font-size:12px;color:var(--mut)}
+.edv-range{display:inline-flex;background:#eee8dd;border-radius:11px;padding:2px;margin-bottom:8px}
+.edv-range button{border:0;background:transparent;color:var(--mut);border-radius:9px;padding:4px 10px;font-size:11px;cursor:pointer}
+.edv-range button.on{background:var(--p);color:var(--blue);font-weight:800}
+.edv-svg{width:100%;height:auto;display:block}
+.edv-chart .edv-svg{height:260px}
+.edv-tech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.edv-tech>div{border:1px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--p2)}
+.edv-tech b{font-size:11px;color:var(--mut)}
+.edv-tech .edv-svg{height:130px}
+.edv-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.edv-span2{grid-column:span 2}
+.edv-info{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+.edv-info>div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #f2ece1;font-size:12px}
+.edv-info span{color:var(--mut)}
+.edv-info b{text-align:right;font-weight:700}
+.edv-info em{color:#b9b2a4;font-style:normal}
+.edv-cols .edv-info{grid-template-columns:1fr}
+.edv-w{display:flex;flex-direction:column;gap:6px}
+.edv-wrow{position:relative;display:grid;grid-template-columns:90px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:11px}
+.edv-wrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edv-wrow i{display:block;height:8px;border-radius:4px;background:var(--blue);opacity:.8}
+.edv-wrow b{text-align:right}
+.edv-table{overflow:auto;margin-top:8px}
+.edv-table table{width:100%;border-collapse:collapse;font-size:12px}
+.edv-table th{background:var(--p2);color:var(--mut);font-size:11px;font-weight:700;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.edv-table td{padding:6px 8px;border-bottom:1px solid #f2ece1;white-space:nowrap}
+.edv-scroll{max-height:none}
+.edv-scroll .edv-more{display:none}
+.edv-scroll.open{max-height:560px}
+.edv-scroll.open .edv-more{display:table-row}
+.edv-toggle{margin-top:8px;border:1px solid var(--line);background:var(--p2);color:var(--mut);border-radius:14px;padding:5px 14px;font-size:11px;cursor:pointer}
+.edv-toggle:hover{color:var(--blue);border-color:var(--blue)}
+.edv-empty{padding:16px 4px;color:var(--mut);font-size:12px}
+.edv-note{color:var(--mut);font-size:10px}
+@media(max-width:900px){.edv-cols{grid-template-columns:1fr}.edv-span2{grid-column:auto}.edv-tech{grid-template-columns:1fr}}
+
+.edv-legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px;font-size:12px}
+.edv-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.edv-cmp td.edv-best{background:#e8f1ec;color:#3d6b55;font-weight:700}
+.edv-cmp th small{color:var(--mut);font-weight:400}
+
+/* 가격 차트(TradingView lightweight-charts): 왼쪽 메인 + 오른쪽 옆 작은 지표 차트 4개(세로) */
+.edv-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.edv-ctl .edv-range{margin-bottom:0}
+.edv-pricewrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px;align-items:stretch}
+.edv-pmain{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--p2);padding:6px}
+.edv-tv{height:448px;width:100%}
+.edv-pside{display:flex;flex-direction:column;gap:6px;min-width:0}
+.edv-pside>div{flex:1;border:1px solid var(--line);border-radius:12px;background:var(--p2);padding:4px 6px 2px;min-height:106px}
+.edv-pside b{font-size:10px;color:var(--mut)}
+.edv-tvs{height:84px;width:100%}
+.edv-pside .edv-svg{height:84px}
+@media(max-width:1000px){.edv-pricewrap{grid-template-columns:1fr}.edv-pside{flex-direction:row;flex-wrap:wrap}.edv-pside>div{flex:1 1 45%}}
