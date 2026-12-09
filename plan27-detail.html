@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><script src="static_api.js"></script><style id="ifo-wm">html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-repeat:repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Ctext x='150' y='95' text-anchor='middle' transform='rotate(-24 150 90)' font-family='sans-serif' font-size='22' fill='%23808690' fill-opacity='0.16'%3Eifonly.mooo.com%3C/text%3E%3C/svg%3E")}</style><script src="i18n.js?v=4" data-page="plan27d" data-ns="plan27,hx"></script><script src="theme.js?v=5"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>27년 절세계획 · IFOnlyI</title><link rel="stylesheet" href="local.css"><link rel="stylesheet" href="whatif_hidden.css"><link rel="stylesheet" href="app-theme.css?v=20261118">
+<link rel="stylesheet" href="app-shell.css?v=20261122d"><link rel="stylesheet" href="plan27.css?v=23"><style>/* 2026-11-22 본문 최대 폭 1600px 통일 */html body.ifo-shell .ifo-content{max-width:1600px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important}</style></head>
+<body data-theme="ifonlyi" data-page="plan27">
+<header><div><b>IFOnlyI · 2027 TAX PLAN</b><h1 data-i18n="plan27d.k002">27년 절세계획</h1><p data-i18n="plan27d.k003">금융소득·공적연금·사적연금을 바꿔 보면서 실수령액, 소득세, 건강보험료가 얼마나 달라지는지 확인합니다. 모든 수치는 추정치입니다.</p></div><div class="badges"><span id="ruleBadge" data-i18n="plan27d.k004">기준표 확인 중</span></div></header>
+<main>
+<section class="panel p27-cond">
+<div class="p27-head"><h2 data-i18n="plan27d.k005">조건 입력</h2>
+<div class="p27-toggle" role="group" aria-label="가입자 구분" data-i18n-attr="aria-label:plan27d.k006"><button id="mLocal" class="p27-on" type="button" data-i18n="plan27d.k007">지역가입자</button><button id="mEmp" class="secondary" type="button" data-i18n="plan27d.k008">직장가입자</button></div>
+<span class="tag" data-i18n="plan27d.k009">금액은 연 기준 · 만원 단위</span><span id="status" class="status"></span>
+<div class="p27-picks"><div class="p27-pick" id="finWrap"><button id="finBtn" type="button" data-i18n="plan27d.k010">절세 조합 찾기</button><div id="fin" class="p27-pop p27-fin" hidden></div></div><div class="p27-pick" id="pickWrap"><button id="pickBtn" type="button" aria-haspopup="true" aria-expanded="false"></button><div id="pop" class="p27-pop" hidden></div></div></div></div>
+<div class="p27-sliders" id="sliders"></div>
+<div class="p27-badges" id="alerts"></div>
+<div id="changes"></div>
+<div class="p27-sub">
+<div class="p27-sub-h"><h2 data-i18n="plan27d.k011">세 가지 비교 (막대)</h2><span class="tag alt" data-i18n="plan27d.k012">세로축: 현재설정 총수입 = 100% · 금액</span><label class="p27-only"><input type="checkbox" id="onlySame" checked> <span data-i18n="plan27d.k013">선택한 가입자 유형만 보기</span></label></div>
+<div class="p27-selnote" id="selNote"></div>
+<p class="muted-small" style="margin:0 0 6px" data-i18n="plan27d.k014">1년 총수입(세금·건보료 내기 전) 중 실수령액·소득세·건강보험료가 차지하는 비중입니다. 조각에 마우스를 올려 보세요.</p>
+<div class="p27-box" id="chartbox"><div id="chart" class="p27-chart"></div><div id="seglabels" class="p27-ov"></div><div id="tip" class="p27-tip" hidden></div></div>
+<div id="xlabels" class="p27-xlabels"></div>
+</div>
+</section>
+<section class="panel"><div class="section-head"><h2 id="areaTitle" data-i18n="plan27d.k015">금융소득이 달라지면</h2><span class="tag alt" data-i18n="plan27d.k016">영역 그래프 · 지금 설정 기준 2027</span></div>
+<div class="toolbar"><label style="max-width:240px"><span data-i18n="plan27d.k017">가로축으로 볼 항목</span><select id="axisSel"></select></label><span class="muted-small" data-i18n="plan27d.k018">그래프를 클릭하면 그 값으로 슬라이더가 이동합니다. 파선은 세금·건보료가 급격히 달라지는 기준선입니다.</span></div>
+<div class="p27-legend"><span><i style="background:#b9d3c2"></i><span data-i18n="plan27d.k019">세후 실수령액</span></span><span><i style="background:#ecd6a8"></i><span data-i18n="plan27d.k020">소득세</span></span><span><i style="background:#e4b8ab"></i><span data-i18n="plan27d.k021">건강보험료</span></span><span class="muted-small" data-i18n="plan27d.k022">세로축: 1년 금액</span></div>
+<div class="p27-box" id="areabox"><div id="area" class="p27-chart"></div><div id="areaov" class="p27-ov"></div><div id="atip" class="p27-tip" hidden></div></div>
+<div id="axlabels" class="p27-xlabels s"></div></section>
+<section class="panel"><div class="section-head"><h2 data-i18n="plan27d.k023">상세 비교</h2></div><div class="p27-tablewrap"><table class="p27-table" id="cmp"></table></div><p class="muted-small" id="ruleNote"></p></section>
+<p class="muted-small" id="notes"></p>
+</main>
+<script src="static/dash/dashboard/static/lightweight-charts-5.2.0.standalone.production.js"></script>
+<script src="plan27.js?v=31"></script><script src="sync-pill.js?v=4"></script><script src="app-shell.js?v=20261240"></script></body></html>

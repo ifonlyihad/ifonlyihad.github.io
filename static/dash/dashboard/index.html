@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>금융상품 검색</title>
+    <script>(function(){var p=new URLSearchParams(location.search),w=p.get('workspace')||'';if(location.pathname==='/workspace/detail')w='detail';if(w){document.documentElement.classList.add('workspace-embedded','workspace-'+w);document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('workspace-embedded','workspace-'+w)});}})();</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/static/shared/css/shared.css">
+  <link rel="stylesheet" href="/static/shared/css/dashboard-base.css?v=260806_v33">
+  <link rel="stylesheet" href="/static/shared/css/embed.css?v=260805_v4_compactgrid">
+  <link rel="stylesheet" href="/static/shared/css/dash.css">
+  <link rel="stylesheet" href="/static/shared/universe/universe.css">
+  <link rel="stylesheet" href="/static/dash/dashboard/dashboard.css?v=260806_v33w&b=260806_v34">
+  <script defer src="/static/dash/dashboard/static/ag-grid-community.min.js?v=36.0.0" onerror="this.onerror=null;console.warn('로컬 AG Grid 누락 - CDN 긴급 대체');this.src='https://cdn.jsdelivr.net/npm/ag-grid-community@36.0.0/dist/ag-grid-community.min.js'"></script>
+  <script src="/static/dash/dashboard/static/lightweight-charts-5.2.0.standalone.production.js?v=5.2.0"></script>
+  <link rel="stylesheet" href="/static/shared/css/workspace-integrated.css?v=260807_v55">
+</head>
+<body>
+<div class="global-topnav-compat" hidden><button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🎨 DARK</button></div>
+<div class="global-topnav-page-status"><div class="status-bar" id="sb"></div></div>
+
+
+<div id="universeView">
+  <div class="grid-search-bar">
+    <select id="universeFilter" class="grid-market-select" onchange="setUniverseFilter(this.value)">
+      <option value="all">전체 (유니버스 + 관심종목)</option>
+      <optgroup label="관심종목">
+        <option value="watchlist">관심종목 전체</option>
+        <option value="watchlist:kr">국내 관심종목</option>
+        <option value="watchlist:us">해외 관심종목</option>
+      </optgroup>
+      <optgroup id="dash3UniverseOptions" label="유니버스"></optgroup>
+      <optgroup id="dash3GroupOptions" label="관심그룹"></optgroup>
+    </select>
+    <input id="universeSearch" class="grid-search-input" type="text"
+           placeholder="종목명 / Ticker 검색..."
+           oninput="setUniverseSearch(this.value)"
+           onkeydown="if(event.key==='Escape'){this.value='';setUniverseSearch('');}">
+    <button type="button" id="dash3SortBtn" class="dash3-sort-btn" onclick="cycleDash3Sort()">정렬: 등락률↑</button>
+    <span id="universeSearchCount" class="grid-search-count"></span>
+    <div class="dash3-market-strip" id="dash3MarketStrip"></div>
+  </div>
+  <div id="universeGrid"></div>
+</div>
+
+<!-- 종목 hover: dash-old 구현 그대로 사용 -->
+<div id="hoverPanel" class="hover-panel" hidden></div>
+
+<!-- 상단 지표 hover: dash2 원본 UI -->
+<div id="sparkTT" style="display:none;position:fixed;z-index:9999;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;box-shadow:0 8px 32px rgba(0,0,0,0.5);min-width:320px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+    <div style="display:flex;gap:4px;flex-shrink:0">
+      <button id="sparkBtn1d" onclick="setSparkPeriod('1d')" style="font-size:10px;padding:2px 7px;border-radius:4px;border:1px solid var(--border-color);background:var(--bg-tertiary);color:var(--text-muted);cursor:pointer">오늘</button>
+      <button id="sparkBtn7d" onclick="setSparkPeriod('7d')" style="font-size:10px;padding:2px 7px;border-radius:4px;border:1px solid var(--border-color);background:var(--accent);color:#fff;cursor:pointer">7일</button>
+    </div>
+    <span id="sparkLabel" style="font-size:12px;font-weight:700;color:var(--text-primary);flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+  </div>
+  <div id="sparkBox" style="width:296px;height:120px"></div>
+</div>
+
+<!-- 종목 상세 모달 (시간별/일별/그래프) -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box modal-box-wide">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title-row"><h3 id="modalTitle"></h3><button type="button" class="modal-watch" id="modalWatchBtn" onclick="toggleModalWatch()" hidden></button></div>
+    <div class="modal-sub" id="modalSub"></div>
+    <div class="universe-modal-tabs">
+      <button class="u-tab-btn active" id="uTabChart" onclick="switchUniverseTab('chart')">그래프</button>
+      <button class="u-tab-btn" id="uTabIntraday" onclick="switchUniverseTab('intraday')">시간별</button>
+      <button class="u-tab-btn" id="uTabDaily" onclick="switchUniverseTab('daily')">일별</button>
+      <button class="u-tab-btn" id="uTabFull" onclick="switchUniverseTab('full')">전체 상세</button>
+    </div>
+    <div class="universe-period-row" id="uPeriodRow">
+      <button class="u-period-btn active" data-days="7" onclick="setUniverseDays(7)">7일</button>
+      <button class="u-period-btn" data-days="90" onclick="setUniverseDays(90)">3개월</button>
+      <button class="u-period-btn" data-days="180" onclick="setUniverseDays(180)">6개월</button>
+      <button class="u-period-btn" data-days="365" onclick="setUniverseDays(365)">1년</button>
+      <button class="u-period-btn" data-days="1825" onclick="setUniverseDays(1825)">5년</button>
+    </div>
+    <div id="modalBody"></div>
+    <div id="modalFull" style="display:none"></div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/v3/etf-view2/etf-detail-view.css?v=1">
+<script src="/static/v3/etf-view2/etf-detail-view.js?v=14"></script>
+<script src="/static/shared/js/shared.js"></script>
+<script src="/static/shared/js/workspace.js?v=260807_v57"></script>
+<script src="/static/dash/dashboard/dashboard.js?v=ifonlyi_20261203_watch"></script>
+<script type="module" src="/static/shared/js/hover.js?v=ifonlyi_20261127_popfix"></script>
+<script src="/static/shared/js/embed.js?v=260805_v4_compactgrid"></script><script src="/static/shared/js/live-quotes.js?v=ifonlyi_20261127_popfix"></script>
+</body>
+</html>

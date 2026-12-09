@@ -1,0 +1,70 @@
+<!doctype html><html lang="ko"><head><script src="static_api.js"></script><style id="ifo-wm">html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-repeat:repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Ctext x='150' y='95' text-anchor='middle' transform='rotate(-24 150 90)' font-family='sans-serif' font-size='22' fill='%23808690' fill-opacity='0.16'%3Eifonly.mooo.com%3C/text%3E%3C/svg%3E")}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데이터 업데이트</title>
+<link rel="stylesheet" href="local.css"><link rel="stylesheet" href="app-shell.css?v=20261122d"><link rel="stylesheet" href="app-theme.css?v=20261118"><style>
+body{font:15px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif;margin:0;background:#f3efe8;color:#1f2430;min-height:100vh}
+nav.side{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f7f2ea;border-bottom:1px solid #e6ddcf;padding:6px 24px;box-sizing:border-box;position:sticky;top:0;z-index:40}
+nav.side .brand{font-size:20px;font-weight:800;margin:0 14px 0 0}nav.side .brand small{display:none}
+nav.side .links{display:flex;gap:4px;margin:0 auto;flex-wrap:wrap}
+nav.side a{display:block;padding:8px 10px;border-radius:10px;color:#3a4150;text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
+nav.side a:hover{background:#ece6da}nav.side a.on{background:#e4ebf5;color:#1f2430}
+main{max-width:1600px;margin:0 auto;padding:28px 40px;box-sizing:border-box}
+h1{font-size:20px;margin:0 0 4px}.sub{color:#667085;margin:0 0 18px}
+.card{background:#fff;border:1px solid #e3e6eb;border-radius:10px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:#475467;margin:8px 0 2px}
+input,select{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cfd4dc;border-radius:6px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{padding:6px 12px;border:1px solid #e6dac4;border-radius:14px;background:#faf6ee;color:#52657b;font-size:11px;font-weight:650;cursor:pointer}
+button.sec{background:#faf6ee;color:#52657b}button:disabled{opacity:.5}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 6px;border-bottom:1px solid #eef0f3;text-align:left;vertical-align:top}
+.ok{color:#1a7f4b}.partial{color:#b26a00}.failed{color:#c0392b}
+pre{white-space:pre-wrap;background:#f0f2f6;border-radius:6px;padding:10px;font-size:13px;margin:10px 0 0}
+a{color:#2f5be7}
+</style><script src="i18n.js?v=4" data-page="update" data-ns="data_sync"></script><script src="theme.js?v=5"></script></head><body>
+
+<main>
+<h1 data-i18n="update.title">데이터 업데이트</h1>
+<p class="sub" data-i18n="update.k002">서버의 공용 데이터(종목·시세·세금 기준·수수료 등)를 이 브라우저의 IndexedDB 에 저장합니다. 서버에는 쓰지 않고, 내 포트폴리오 데이터는 건드리지 않습니다.</p>
+<div class="card"><b data-i18n="update.k003">현재 상태</b><div id="state" data-i18n="update.k004">불러오는 중…</div></div>
+<div class="card"><b data-i18n="update.k005">업데이트 설정</b>
+<div class="row"><div><label data-i18n="update.k006">시세 가져올 기간(일)</label><input id="bar_days"></div>
+<div><label data-i18n="update.k007">자동 업데이트</label><select id="auto"><option value="off" data-i18n="update.k008">끔</option><option value="on" data-i18n="update.k009">켬</option></select></div></div>
+<div class="row"><div><label data-i18n="update.k010">자동 주기(시간)</label><input id="every_hours"></div><div></div></div>
+<p><button id="save" data-i18n="update.k011">설정 저장</button> <button id="run" class="sec" data-i18n="update.k012">지금 업데이트</button></p>
+<div id="pgwrap" hidden style="margin-top:10px"><div style="height:14px;background:#e8ebf1;border-radius:7px;overflow:hidden"><div id="pgbar" style="height:100%;width:0;background:#2f5be7;transition:width .4s"></div></div><div id="pgtxt" style="font-size:13px;color:#475467;margin-top:4px"></div></div>
+<pre id="out" hidden></pre></div>
+<div class="card"><b data-i18n="update.k013">최근 업데이트 기록</b><table id="logs"></table></div>
+</main>
+<script src="data_sync.js?v=3"></script>
+<script>window.__T = window.__T || function (k, ko, p) { var s = (window.I18N && I18N.has(k)) ? I18N.t(k) : ko; return p ? String(s).replace(/\{(\w+)\}/g, function (m, a) { return p[a] != null ? p[a] : m; }) : s; };
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function load(){
+  const s=await IfoSync.status();
+  $('state').textContent=(__T('update.k014', '종목') + ' ')+s.assets+(__T('update.k015', '개, 일봉') + ' ')+s.bars+(__T('update.k014', '종목'))+(s.last_ok?(' ' + __T('update.k016', '· 마지막 성공') + ' ')+s.last_ok.replace('T',' ').slice(0,16):(' ' + __T('update.k017', '· 아직 업데이트한 적 없음')));
+  if(navigator.storage&&navigator.storage.estimate){navigator.storage.estimate().then(e=>{$('state').textContent+=(' ' + __T('update.k018', '· 저장 용량') + ' ')+(e.usage/1048576).toFixed(0)+'MB'+(e.quota?(' ' + __T('update.k019', '(사용 가능') + ' ')+(e.quota/1073741824).toFixed(0)+(__T('update.k020', 'GB 중)')):'');}).catch(()=>{});}
+  $('bar_days').value=s.cfg.days;$('auto').value=s.cfg.auto;$('every_hours').value=s.cfg.every_hours;
+  $('logs').innerHTML=('<tr><th>' + __T('update.k021', '시작') + '</th><th>' + __T('update.k022', '방식') + '</th><th>' + __T('update.k023', '결과') + '</th><th>' + __T('update.k024', '내용') + '</th></tr>')+s.logs.map(l=>'<tr><td>'+esc((l.started_at||'').replace('T',' ').slice(0,16))+'</td><td>'+esc(l.mode)+'</td><td class="'+esc(l.status)+'">'+esc(l.status)+'</td><td>'+esc(l.message).replace(/\n/g,'<br>')+'</td></tr>').join('');
+}
+function save(){IfoSync.setCfg({days:Math.max(1825,parseInt($('bar_days').value,10)||1825),auto:$('auto').value,every_hours:Math.max(1,parseInt($('every_hours').value,10)||24)});return load();}
+$('save').onclick=async()=>{await save();$('out').hidden=false;$('out').textContent=(__T('update.k025', '저장했습니다.'));};
+let pgTimer=null;
+function showProg(){
+  const p=IfoSync.progress();
+  $('pgwrap').hidden=!p.running;
+  if(p.running){$('pgbar').style.width=p.pct+'%';$('pgtxt').textContent=(__T('update.k026', '진행') + ' ')+p.pct+'% · '+(p.stage||'');$('run').disabled=true;}
+  else if(pgTimer){clearInterval(pgTimer);pgTimer=null;$('run').disabled=false;load();}
+  return p.running;
+}
+function watchProg(){if(!pgTimer)pgTimer=setInterval(showProg,1000);}
+$('run').onclick=async()=>{
+  await save();watchProg();$('run').disabled=true;$('out').hidden=false;$('out').textContent=(__T('update.k027', '업데이트 중… (시세가 많으면 몇 분 걸립니다. 다른 메뉴로 옮겨도 이어서 진행됩니다)'));
+  const r=await IfoSync.run((__T('update.k028', '수동')));
+  $('out').textContent=(__T('update.k029', '결과:') + ' ')+r.status+(r.duration?' ('+r.duration+')':'')+'\n'+(r.lines||[]).join('\n');
+  $('run').disabled=false;showProg();await load();
+};
+load();
+// 다른 화면에서 하던 업데이트를 이어받는다
+if(IfoSync.needsResume()){watchProg();IfoSync.resume().then(r=>{if(r){$('out').hidden=false;$('out').textContent=(__T('update.k029', '결과:') + ' ')+r.status+'\n'+(r.lines||[]).join('\n');}showProg();load();});}
+else if(showProg())watchProg();
+</script><script src="app-shell.js?v=20261240"></script></body></html>
